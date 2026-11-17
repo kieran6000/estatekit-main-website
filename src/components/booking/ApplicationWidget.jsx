@@ -573,13 +573,13 @@ export default function ApplicationWidget({
                     </>
                   )}
                   <p className="mt-5 text-xs" style={{ color: MUTED }}>
-                    Think that's wrong? WhatsApp us on{" "}
+                    Think that's wrong?{" "}
                     <a
-                      href="https://wa.me/264852878236"
+                      href="https://wa.me/264858149056?text=Hi%2C%20I%20think%20I%20was%20disqualified%20by%20mistake%20%E2%80%94%20can%20we%20chat%3F"
                       className="font-semibold underline"
                       style={{ color: BLUE }}
                     >
-                      +264 85 287 8236
+                      Message us on WhatsApp
                     </a>
                   </p>
                 </div>

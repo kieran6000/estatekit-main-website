@@ -4,7 +4,6 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { postActivity } from "../lib/discordCards";
 import { submitFunnelLead } from "../lib/dashboard";
 import { recallLead } from "../lib/rememberedLead";
-import logo from "../../assets/primary.svg";
 
 /**
  * Calendar-only rebooking page.
@@ -76,35 +75,30 @@ const Rebook = () => {
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] text-slate-900 antialiased">
-      <header className="px-4 pt-10 pb-2 text-center">
-        <img src={logo} alt="EstateKit" className="mx-auto h-8" />
-        <h1 className="mx-auto mt-6 max-w-lg text-2xl font-black uppercase leading-tight sm:text-3xl">
-          Pick a new time
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
-          {lead.firstName
-            ? `No problem ${lead.firstName}. Choose whatever suits you below and we'll send a fresh invite.`
-            : "Choose whatever suits you below and we'll send a fresh invite."}
+      <div className="px-4 pt-10 pb-2 text-center">
+        <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
+          Last step
         </p>
-      </header>
+        <h1 className="mx-auto mt-2 max-w-lg text-2xl font-black leading-tight sm:text-3xl">
+          {lead.firstName ? `Lock In Your New Time, ${lead.firstName}` : "Lock In Your New Time"}
+        </h1>
+        <p className="mx-auto mt-3 max-w-md text-sm text-slate-500">
+          Pick a time below and we'll send you a fresh calendar invite with the Meet link.
+        </p>
+      </div>
 
       <ApplicationWidget
         title="EstateKit Discovery Call"
-        // Nobody to prefill: ask for their details rather than booking a
-        // blank call nobody can match to a lead.
         rebookFor={lead.firstName || lead.phone ? lead : null}
         onBook={handleBooked}
       />
 
-      <footer className="px-4 pb-10 text-center text-xs text-slate-500">
-        Nothing on the calendar that works?{" "}
-        <a
-          href="https://wa.me/264852878236"
-          className="font-semibold text-brand underline"
-        >
-          WhatsApp us on +264 85 287 8236
+      <p className="px-4 pb-10 text-center text-xs text-slate-400">
+        Nothing works?{" "}
+        <a href="https://wa.me/264858149056?text=Hi%2C%20none%20of%20the%20available%20times%20work%20for%20me%20%E2%80%94%20can%20we%20find%20another%20slot%3F" className="font-semibold underline">
+          Message us on WhatsApp
         </a>
-      </footer>
+      </p>
     </div>
   );
 };

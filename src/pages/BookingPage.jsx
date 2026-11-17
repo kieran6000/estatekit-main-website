@@ -7,17 +7,14 @@ export default function BookingPage() {
   return (
     <div className="min-h-screen" style={{ backgroundColor: "rgb(249, 250, 251)" }}>
       <ApplicationWidget
-        title="Free Strategy Call With EstateKit"
+        title="Lock In Your Strategy Call"
         description={
           <>
             <p>
-              A 45-minute call where we map the exact seller-attraction system
-              to your suburbs, and tell you straight if it isn't a fit.
+              45 minutes with our team. Pick a time below, and we'll map
+              exactly what your first 7 days would look like in your market.
             </p>
-            <p>
-              <strong>If none of the times work for you:</strong>
-            </p>
-            <p>⏰ WhatsApp us and we'll find one that does: +264 85 287 8236</p>
+            <p>⏰ Nothing works? <a href="https://wa.me/264858149056?text=Hi%2C%20none%20of%20the%20available%20times%20work%20for%20me%20%E2%80%94%20can%20we%20find%20another%20slot%3F" className="underline font-semibold">Message us on WhatsApp</a>.</p>
           </>
         }
         {...reporting}

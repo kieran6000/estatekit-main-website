@@ -45,7 +45,7 @@ export default function Booking() {
               <p>
                 <strong>If none of the times work for you:</strong>
               </p>
-              <p>⏰ WhatsApp us and we'll find one that does: +264 85 287 8236</p>
+              <p>⏰ <a href="https://wa.me/264858149056?text=Hi%2C%20none%20of%20the%20available%20times%20work%20for%20me%20%E2%80%94%20can%20we%20find%20another%20slot%3F" className="underline font-semibold">WhatsApp us</a> and we'll find one that does.</p>
             </>
           }
           {...reporting}
