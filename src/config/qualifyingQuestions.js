@@ -11,24 +11,37 @@
 export const QUALIFYING_QUESTIONS = [
   {
     id: "ppra_status",
-    question: "Your PPRA status?",
+    question: "Are you registered with the PPRA?",
     placeholder: "Choose your status",
     options: [
-      { value: "principal_ffc", label: "Principal", points: 30 },
-      { value: "full_ffc", label: "Full Status", points: 30 },
-      { value: "ffc_pending", label: "FFC expired or renewing", points: 18 },
-      { value: "candidate", label: "Candidate", points: 10 },
+      { value: "principal_ffc", label: "Yes — Principal", points: 30 },
+      { value: "full_ffc", label: "Yes — Full Status", points: 30 },
+      { value: "candidate", label: "I'm a Candidate", points: 18 },
+      { value: "ffc_pending", label: "My FFC expired or is renewing", points: 0, disqualifies: true },
       {
         value: "not_registered",
-        label: "Not registered",
+        label: "No, I'm not registered",
         points: 0,
         disqualifies: true,
       },
     ],
   },
   {
+    id: "candidate_budget",
+    showIf: { id: "ppra_status", value: "candidate" },
+    question: "What is your average monthly commission right now?",
+    placeholder: "Choose a range",
+    options: [
+      { value: "under_5k", label: "Under R5,000", points: 0, disqualifies: true },
+      { value: "5k_10k", label: "R5,000 – R10,000", points: 0, disqualifies: true },
+      { value: "10k_25k", label: "R10,000 – R25,000", points: 7, disqualifies: true },
+      { value: "25k_50k", label: "R25,000 – R50,000", points: 12 },
+      { value: "50k_plus", label: "R50,000+", points: 15 },
+    ],
+  },
+  {
     id: "transactions",
-    question: "How many transactions have you done in the last 6 months?",
+    question: "How many homes have you sold in the last 6 months?",
     placeholder: "Choose a range",
     options: [
       { value: "0_2", label: "0 – 2", points: 8 },
@@ -36,7 +49,21 @@ export const QUALIFYING_QUESTIONS = [
       { value: "6_plus", label: "6 or more", points: 25 },
     ],
   },
+  {
+    id: "target_city",
+    type: "text",
+    question: "What city do you work in?",
+    placeholder: "e.g. Cape Town, Johannesburg",
+    points: 0,
+  },
 ];
+
+/** Questions whose showIf condition is satisfied by the current answer map. */
+export function visibleQuestions(answers) {
+  return QUALIFYING_QUESTIONS.filter(
+    (q) => !q.showIf || answers[q.showIf.id] === q.showIf.value,
+  );
+}
 
 export const MAX_RAW_SCORE = QUALIFYING_QUESTIONS.reduce(
   (total, q) =>

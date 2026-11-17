@@ -5,6 +5,7 @@ import { humanDay } from "./SelectField";
 import RadioField from "./RadioField";
 import {
   QUALIFYING_QUESTIONS,
+  visibleQuestions,
   scoreAnswers,
 } from "../../config/qualifyingQuestions";
 import { createBooking, fetchSlots, timeLabel } from "../../lib/bookingApi";
@@ -209,7 +210,7 @@ export default function ApplicationWidget({
     if (stage >= STAGE.APPLICATION) {
       if (!EMAIL.test(form.email.trim()))
         next.email = "That email doesn't look right.";
-      QUALIFYING_QUESTIONS.forEach((q) => {
+      visibleQuestions(answers).forEach((q) => {
         if (!answers[q.id]) next[q.id] = "Pick one to continue.";
       });
     }
@@ -450,7 +451,7 @@ export default function ApplicationWidget({
                         />
                       </Field>
 
-                      {QUALIFYING_QUESTIONS.map((q) => (
+                      {visibleQuestions(answers).map((q) => (
                         <Field key={q.id} label={q.question} required error={errors[q.id]}>
                           {q.type === "text" ? (
                             <input

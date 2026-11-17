@@ -22,6 +22,7 @@ import Resources from "./pages/Resources";
 import ResourceArticle from "./pages/ResourceArticle";
 import Author from "./pages/Author";
 import { AUTHOR } from "./config/schema";
+import BookingPage from "./pages/BookingPage";
 
 export default function App() {
   // Who EstateKit is, on every page, so a crawler landing anywhere can tie
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/pitch-vsl" element={<PitchVSL />} />
         <Route path="/pitch/res" element={<PitchRES />} />
         <Route path="/pitch" element={<PitchVSL />} />
+        <Route path="/book" element={<BookingPage />} />
         <Route path="/results" element={<Results />} />
         <Route path="/thank-you" element={<Thanks />} />
         <Route path="/rebook" element={<Rebook />} />
