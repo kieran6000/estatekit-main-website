@@ -265,44 +265,49 @@ export default function ApplicationWidget({
     if (!match) return;
 
     setBooking({ busy: true, error: null, done: null });
+    // Set synchronously, before the first write: the redirect below fires
+    // pagehide before React has committed, and a booked lead must not also be
+    // written to the "Not booked" tab by the exit handler.
+    exitSent.current = true;
     try {
-      // Cal's own ISO string, not a rebuilt one — a reconstructed timestamp
-      // gets rejected as an unavailable slot.
-      const scored = scoreAnswers(answers);
-      const result = await createBooking({
-        start: match.start,
-        name: form.fullName.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-        // A rebook never re-asks the questions, so there is nothing to score.
-        // Sending a 0 here would stamp "Qualified: No" on a lead who already
-        // passed; blank plus the rebook flag is the honest version.
-        q1: rebookFor ? "" : scored.breakdown[0]?.answer || "",
-        q2: rebookFor ? "" : scored.breakdown[1]?.answer || "",
-        score: rebookFor ? "" : scored.score,
-        qualified: rebookFor ? "" : scored.qualified,
-        rebook: Boolean(rebookFor),
-      });
-      // Set synchronously, not via state: the redirect below fires pagehide
-      // before React has committed, and a booked lead must not also be
-      // written to the "Not booked" tab.
-      exitSent.current = true;
-      setBooking({ busy: false, error: null, done: result });
-      rememberLead({
-        name: form.fullName.trim(),
-        email: form.email.trim(),
-        phone: form.phone.trim(),
-      });
-      // Awaited, not fired and forgotten. The redirect below tears the page
-      // down, and an in-flight request dies with it — which is exactly why
-      // bookings were reaching the calendar but never the dashboard.
-      await onBook?.({
+      // 1. The lead first. This creates/updates the dashboard row, moves it to
+      //    Booked and stamps reminder_at / call_at, so the "EK Booked"
+      //    reminder workflows enrol off the lead — booking-create never touches
+      //    any of that. Awaited, not fired and forgotten: the redirect tears
+      //    the page down, and an in-flight request dies with it, which is why
+      //    bookings once reached the calendar but never the dashboard.
+      const booked = await onBook?.({
         date,
         time: slot,
         start: match.start,
         form,
         answers,
-        result,
+      });
+      // onBook resolves to Promise.all([card, leadWrite]); the lead write's
+      // response carries the id. Fall back gracefully to either shape.
+      const leadId = Array.isArray(booked)
+        ? booked[1]?.id
+        : booked?.id;
+
+      // 2. The real calendar event + Meet link, linked to that lead. Its ISO
+      //    is the slot's own string, not a rebuilt one — a reconstructed
+      //    timestamp gets rejected as an unavailable slot.
+      const scored = scoreAnswers(answers);
+      const result = await createBooking({
+        startsAt: match.start,
+        leadId,
+        name: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
+        // A rebook never re-asks the questions, so there is nothing to score.
+        answers: rebookFor ? [] : toFormAnswers(scored.breakdown),
+      });
+
+      setBooking({ busy: false, error: null, done: result });
+      rememberLead({
+        name: form.fullName.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim(),
       });
 
       // Hand off to the thank-you page, which owns the confirmation content
@@ -312,11 +317,14 @@ export default function ApplicationWidget({
         email: form.email.trim(),
         attendeePhoneNumber: form.phone.trim(),
         attendeeStartTime: match.start,
-        uid: result?.eventId || "booked",
+        uid: result?.booking_id || "booked",
         title: "EstateKit Discovery Call",
       });
       window.location.assign(`/thank-you?${params}`);
     } catch (err) {
+      // The slot may have gone since the list loaded. Let them pick again
+      // rather than stranding them on a dead error.
+      exitSent.current = false;
       setBooking({ busy: false, error: err.message, done: null });
     }
   }, [slots, date, slot, form, answers, onBook, rebookFor]);
