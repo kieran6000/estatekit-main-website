@@ -58,6 +58,17 @@ export const QUALIFYING_QUESTIONS = [
   },
 ];
 
+/**
+ * Finds a specific answer in a scoreAnswers breakdown by question ID.
+ * Use this instead of breakdown[n] — the index shifts when conditional
+ * questions are present or absent.
+ */
+export function findBreakdownAnswer(breakdown, questionId) {
+  const q = QUALIFYING_QUESTIONS.find((q) => q.id === questionId);
+  if (!q) return undefined;
+  return breakdown.find((b) => b.question === q.question)?.answer;
+}
+
 /** Questions whose showIf condition is satisfied by the current answer map. */
 export function visibleQuestions(answers) {
   return QUALIFYING_QUESTIONS.filter(

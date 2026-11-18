@@ -12,7 +12,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { useVideoTracking } from "../hooks/useVideoTracking";
 import { postActivity } from "../lib/discordCards";
 import { submitFunnelLead, toFormAnswers } from "../lib/dashboard";
-import { scoreAnswers } from "../config/qualifyingQuestions";
+import { scoreAnswers, findBreakdownAnswer } from "../config/qualifyingQuestions";
 import { formatDuration } from "../lib/analytics";
 import heroBg from "../../assets/training-hero-bg.webp";
 import logo from "../../assets/primary.svg";
@@ -55,8 +55,10 @@ const PitchVSL = () => {
           Phone: result.contact.phone,
           Email: result.contact.email,
           Score: `${result.score}/100 · ${result.band}`,
-          "PPRA status": result.breakdown[0]?.answer,
-          "Transactions (6mo)": result.breakdown[1]?.answer,
+          "PPRA status": findBreakdownAnswer(result.breakdown, "ppra_status"),
+          "Monthly GCI": findBreakdownAnswer(result.breakdown, "candidate_budget"),
+          "Homes sold (6mo)": findBreakdownAnswer(result.breakdown, "transactions"),
+          City: findBreakdownAnswer(result.breakdown, "target_city"),
           Engagement: `${engagement["⏱️ Time on Page"]} · ${engagement["🎬 Videos Played"]}`,
         },
       });

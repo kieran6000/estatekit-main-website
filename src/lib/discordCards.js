@@ -35,6 +35,7 @@ const PAGE_NAMES = {
   "/pitch/res": "Pitch (RES)",
   "/thank-you": "Thank you",
   "/rebook": "Rebook",
+  "/book": "Book",
   "/results": "Results",
   "/webinar": "Webinar",
   "/training": "Training",

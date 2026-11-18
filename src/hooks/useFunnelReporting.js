@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
-import { scoreAnswers } from "../config/qualifyingQuestions";
+import { scoreAnswers, findBreakdownAnswer } from "../config/qualifyingQuestions";
 import { postActivity } from "../lib/discordCards";
 import { submitFunnelLead, toFormAnswers } from "../lib/dashboard";
 import { trackLead, trackSchedule } from "../lib/metaPixel";
@@ -66,8 +66,10 @@ export function useFunnelReporting({ getVideoFields } = {}) {
         Phone: result.contact.phone,
         Email: result.contact.email,
         Score: `${result.score}/100 · ${result.band}`,
-        "PPRA status": result.breakdown[0]?.answer,
-        "Transactions (6mo)": result.breakdown[1]?.answer,
+        "PPRA status": findBreakdownAnswer(result.breakdown, "ppra_status"),
+        "Monthly GCI": findBreakdownAnswer(result.breakdown, "candidate_budget"),
+        "Homes sold (6mo)": findBreakdownAnswer(result.breakdown, "transactions"),
+        City: findBreakdownAnswer(result.breakdown, "target_city"),
         Engagement: `${secondsHere()} · ${videos}`,
       },
     });
