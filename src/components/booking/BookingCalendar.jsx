@@ -64,7 +64,7 @@ export default function BookingCalendar({
   /** Fires the booking. Rendered inline beside the picked time. */
   onConfirm,
   confirming = false,
-  duration = "1 hour",
+  duration = "45 min",
   timezoneLabel,
   dimmed = false,
   overlay = null,
@@ -271,11 +271,9 @@ export default function BookingCalendar({
           </div>
         </div>
 
-        {/* Slot list appears under the grid once a day is picked. It grows to
-            its full height rather than scrolling inside a fixed box — a list
-            clipped mid-row reads as the end of the list, and nobody hunts for
-            a hidden scrollbar. The page scrolls instead, which everyone
-            already understands. */}
+        {/* Slot list appears under the grid once a day is picked. A full day of
+            45-min slots is a long list, so it scrolls inside a capped box rather
+            than pushing the Confirm button far down the page. */}
         {!dimmed && selectedDate && slots.length > 0 && (
           <div ref={slotsRef} className="mt-4 scroll-mt-4">
             <p className="mb-2 text-sm font-semibold" style={{ color: INK }}>
@@ -290,7 +288,7 @@ export default function BookingCalendar({
                 it, rather than at the foot of the panel. On a phone the
                 bottom of the panel is below the fold, so a button down there
                 reads as "nothing happened" until you scroll to find it. */}
-            <div className="space-y-2">
+            <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
               {slots.map((t) => {
                 const picked = selectedTime === t;
                 return (
