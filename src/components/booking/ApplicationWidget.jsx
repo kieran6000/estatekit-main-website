@@ -302,6 +302,9 @@ export default function ApplicationWidget({
         phone: form.phone.trim(),
         // A rebook never re-asks the questions, so there is nothing to score.
         answers: rebookFor ? [] : toFormAnswers(scored.breakdown),
+        // When the window was full this slot was offered as overflow; the flag
+        // lets booking-create accept it as the 2nd booking an extra closer takes.
+        overflow: match.overflow,
       });
 
       setBooking({ busy: false, error: null, done: result });

@@ -77,12 +77,22 @@ export async function fetchSlots() {
   const body = await callFunction("booking-availability", { slug: SLUG });
   if (!body?.ok) throw new Error(body?.error || "No availability returned");
 
+  // When the whole window is full the backend re-opens already-booked slots as
+  // overflow (a 2nd booking an extra closer takes) and flags the whole response
+  // with `overflow: true`. Each slot carries that flag through to the booking
+  // write, which must pass it or the 2nd booking is rejected as a clash.
+  const overflow = Boolean(body.overflow);
+
   return Object.fromEntries(
     (body.days || [])
       .filter((day) => day?.date && Array.isArray(day.slots) && day.slots.length)
       .map((day) => [
         day.date,
-        day.slots.map((s) => ({ start: s.start, label: timeLabel(s.start) })),
+        day.slots.map((s) => ({
+          start: s.start,
+          label: timeLabel(s.start),
+          overflow,
+        })),
       ]),
   );
 }
@@ -104,10 +114,11 @@ export async function fetchSlots() {
  * @param {string}  args.email
  * @param {string}  args.phone
  * @param {{q: string, a: string}[]} [args.answers]
+ * @param {boolean} [args.overflow] - slot was offered as overflow (window full)
  * @returns {Promise<{booking_id: string, meet_url: string, event_link: string,
  *   starts_at: string, already?: boolean}>}
  */
-export async function createBooking({ startsAt, leadId, name, email, phone, answers }) {
+export async function createBooking({ startsAt, leadId, name, email, phone, answers, overflow }) {
   const body = await callFunction("booking-create", {
     slug: SLUG,
     startsAt,
@@ -116,6 +127,10 @@ export async function createBooking({ startsAt, leadId, name, email, phone, answ
     email,
     phone,
     answers,
+    // Only set when the slot came back as overflow (window fully booked). It
+    // tells booking-create to accept a 2nd booking on a taken slot (rank 2);
+    // without it the 2nd booking is rejected as a clash.
+    overflow: overflow || undefined,
   });
 
   if (!body?.ok) {
