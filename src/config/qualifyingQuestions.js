@@ -12,6 +12,7 @@ export const QUALIFYING_QUESTIONS = [
   {
     id: "ppra_status",
     question: "Are you registered with the PPRA?",
+    help: "We can only run ads for registered practitioners.",
     placeholder: "Choose your status",
     options: [
       { value: "principal_ffc", label: "Yes — Principal", points: 30 },
@@ -30,6 +31,7 @@ export const QUALIFYING_QUESTIONS = [
     id: "candidate_budget",
     showIf: { id: "ppra_status", value: "candidate" },
     question: "What is your average monthly commission right now?",
+    help: "Roughly is fine. It just helps us check the numbers will work for you.",
     placeholder: "Choose a range",
     options: [
       { value: "under_5k", label: "Under R5,000", points: 0, disqualifies: true },
@@ -42,6 +44,7 @@ export const QUALIFYING_QUESTIONS = [
   {
     id: "transactions",
     question: "How many homes have you sold in the last 6 months?",
+    help: "Your own sales in the last 6 months. A rough number is fine.",
     placeholder: "Choose a range",
     options: [
       { value: "0_2", label: "0 – 2", points: 8 },
@@ -53,6 +56,7 @@ export const QUALIFYING_QUESTIONS = [
     id: "target_city",
     type: "text",
     question: "What city do you work in?",
+    help: "Where would you like more listings? We check your area is still open.",
     placeholder: "e.g. Cape Town, Johannesburg",
     points: 0,
   },

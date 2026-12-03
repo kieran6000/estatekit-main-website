@@ -516,6 +516,20 @@ export default function ApplicationWidget({
                       time instead of stacked down the page. */}
                   {current.kind === "contact" && (
                     <div className="grid grid-cols-2 gap-x-4">
+                      <div className="col-span-2 mb-4">
+                        <p
+                          className="text-sm font-medium"
+                          style={{ color: INK }}
+                        >
+                          Last step — where should we send it?
+                        </p>
+                        <p
+                          className="mt-1 text-xs leading-snug"
+                          style={{ color: MUTED }}
+                        >
+                          Your booking details and call link go here.
+                        </p>
+                      </div>
                       <div className="col-span-2 w-full mb-4">
                         <PhoneField
                           value={form.phone}
@@ -568,6 +582,7 @@ export default function ApplicationWidget({
                   {current.kind === "question" && (
                     <Field
                       label={current.q.question}
+                      help={current.q.help}
                       required
                       error={errors[current.q.id]}
                     >
@@ -855,12 +870,17 @@ function Tab({ active, done, label }) {
   );
 }
 
-function Field({ label, required, error, children }) {
+function Field({ label, help, required, error, children }) {
   return (
     <div className="mb-4">
-      <p className="mb-1.5 text-sm font-medium" style={{ color: INK }}>
+      <p className="mb-1 text-sm font-medium" style={{ color: INK }}>
         {label} {required && <span className="text-red-500">*</span>}
       </p>
+      {help && (
+        <p className="mb-2 text-xs leading-snug" style={{ color: MUTED }}>
+          {help}
+        </p>
+      )}
       {children}
       <ErrorText>{error}</ErrorText>
     </div>
