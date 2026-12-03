@@ -30,9 +30,6 @@ function splitName(full) {
   };
 }
 
-/** Who you are, then everything else in one block. */
-const STAGE = { IDENTITY: 0, APPLICATION: 1, DONE: 2 };
-
 const inputClass =
   "bg-[#F9FAFB] border text-sm rounded-lg w-full py-2.5 px-4 h-10 text-gray-900 leading-tight outline-none focus:border-[#1C64F2] placeholder:text-gray-500";
 
@@ -68,9 +65,11 @@ export default function ApplicationWidget({
    */
   bookingPath = null,
 }) {
-  const [stage, setStage] = useState(
-    rebookFor ? STAGE.DONE : STAGE.IDENTITY,
-  );
+  // The application walks one field at a time (Hicks's law): contact, then
+  // email, then one qualifying question per step, with Back/Continue. `done`
+  // flips when the last step is submitted; a rebook skips the lot.
+  const [step, setStep] = useState(0);
+  const [done, setDone] = useState(Boolean(rebookFor));
   const [country, setCountry] = useState(COUNTRIES[0]);
   const [form, setForm] = useState({
     phone: rebookFor?.phone || COUNTRIES[0].dial,
@@ -86,14 +85,31 @@ export default function ApplicationWidget({
   const [slots, setSlots] = useState({});
   const [booking, setBooking] = useState({ busy: false, error: null, done: null });
   const [outcome, setOutcome] = useState(null);
-  const emailRef = useRef(null);
+  const fieldRef = useRef(null);
   const calendarRef = useRef(null);
 
-  const formDone = stage === STAGE.DONE;
+  const formDone = done;
 
   // Apply-only mode: this widget is the first of two steps. It never shows a
   // calendar — a qualified lead is handed off to the booking step instead.
   const applyOnly = Boolean(bookingPath) && !rebookFor;
+
+  // The ordered steps: contact (number + name), email, then the visible
+  // questions. The candidate-income question only appears once they pick
+  // "Candidate", so the list recomputes as they answer.
+  const steps = useMemo(() => {
+    const list = [{ kind: "contact" }, { kind: "email" }];
+    for (const q of visibleQuestions(answers)) list.push({ kind: "question", q });
+    return list;
+  }, [answers]);
+  const current = steps[Math.min(step, steps.length - 1)];
+  const isLastStep = step >= steps.length - 1;
+
+  // Switching an earlier answer can shorten the list (drop the candidate
+  // question); keep the pointer in range.
+  useEffect(() => {
+    if (step > steps.length - 1) setStep(steps.length - 1);
+  }, [steps.length, step]);
 
   // A lead below the threshold never sees the calendar. Their details are
   // still recorded — they're a follow-up if their status changes, not a
@@ -202,6 +218,19 @@ export default function ApplicationWidget({
     setForm((f) => ({ ...f, [k]: v }));
   };
 
+  // Set a question answer and drop any answer whose showIf no longer holds —
+  // e.g. clear the candidate-income pick the moment they switch away from
+  // "Candidate", so a stale (possibly disqualifying) answer can't still score.
+  const setAnswer = (id, value) => {
+    setAnswers((a) => {
+      const next = { ...a, [id]: value };
+      for (const q of QUALIFYING_QUESTIONS) {
+        if (q.showIf && next[q.showIf.id] !== q.showIf.value) delete next[q.id];
+      }
+      return next;
+    });
+  };
+
   const localDigits = useMemo(
     () => form.phone.replace(/\D/g, "").replace(/^0+/, ""),
     [form.phone],
@@ -215,36 +244,45 @@ export default function ApplicationWidget({
   }, [formDone, form, answers, localDigits]);
 
   /** Messages, not just red borders — a silent rejection is a dead end. */
-  const validate = () => {
+  const validateStep = (desc) => {
     const next = {};
-    if (localDigits.replace(country.dial.replace("+", ""), "").length < 7)
-      next.phone = "Enter your full number so we can reach you.";
-    if (!form.fullName.trim()) next.fullName = "Your name is required.";
-
-    if (stage >= STAGE.APPLICATION) {
+    if (desc.kind === "contact") {
+      if (localDigits.replace(country.dial.replace("+", ""), "").length < 7)
+        next.phone = "Enter your full number so we can reach you.";
+      if (!form.fullName.trim()) next.fullName = "Your name is required.";
+    } else if (desc.kind === "email") {
       if (!EMAIL.test(form.email.trim()))
         next.email = "That email doesn't look right.";
-      visibleQuestions(answers).forEach((q) => {
-        if (!answers[q.id]) next[q.id] = "Pick one to continue.";
-      });
+    } else if (desc.kind === "question") {
+      if (!answers[desc.q.id]) next[desc.q.id] = "Pick one to continue.";
     }
-
     setErrors(next);
     return !Object.keys(next).length;
   };
 
+  const handleBack = () => {
+    setErrors({});
+    setStep((s) => Math.max(0, s - 1));
+    requestAnimationFrame(() => fieldRef.current?.focus());
+  };
+
   const handleContinue = (e) => {
     e.preventDefault();
-    if (!validate()) return;
+    if (!validateStep(current)) return;
 
-    if (stage < STAGE.APPLICATION) {
+    // Name + number are in: report the reachable contact once, as before, the
+    // moment they leave the first step.
+    if (current.kind === "contact") {
       onReachedContact?.({
         name: form.fullName.trim(),
         phone: form.phone.trim(),
       });
-      setStage(stage + 1);
+    }
+
+    if (!isLastStep) {
+      setStep((s) => s + 1);
       // Drop them straight into the next field rather than making them aim.
-      requestAnimationFrame(() => emailRef.current?.focus());
+      requestAnimationFrame(() => fieldRef.current?.focus());
       return;
     }
 
@@ -255,7 +293,7 @@ export default function ApplicationWidget({
       phone: form.phone.trim(),
     };
     setOutcome(result);
-    setStage(STAGE.DONE);
+    setDone(true);
     onComplete?.({ ...result, contact, answers });
 
     // Two-step flow: a qualified lead is handed to the separate booking step
@@ -446,118 +484,155 @@ export default function ApplicationWidget({
                   className="min-w-[250px] mt-4"
                   onSubmit={handleContinue}
                 >
-                  <div className="grid grid-cols-2 gap-x-4">
-                    <div className="col-span-2 w-full mb-4">
-                      <PhoneField
-                        value={form.phone}
-                        onChange={(v) => set("phone", v)}
-                        country={country}
-                        onCountry={(c) => {
-                          setCountry(c);
-                          set("phone", c.dial);
-                        }}
-                        invalid={Boolean(errors.phone)}
-                      />
-                      <ErrorText>{errors.phone}</ErrorText>
-                    </div>
-
-                    <div className="col-span-2 w-full mb-4">
-                      <input
-                        type="text"
-                        maxLength={60}
-                        placeholder="Full name *"
-                        name="name"
-                        autoComplete="name"
-                        value={form.fullName}
-                        onChange={(e) => set("fullName", e.target.value)}
-                        className={inputClass}
-                        style={{
-                          borderColor: errors.fullName ? "#f87171" : LINE,
-                        }}
-                      />
-                      <ErrorText>{errors.fullName}</ErrorText>
-                    </div>
+                  {/* One slim progress bar — no changing step count to read. */}
+                  <div className="mb-5 h-1 w-full rounded-full bg-gray-100">
+                    <div
+                      className="h-1 rounded-full transition-all duration-300"
+                      style={{
+                        width: `${((step + 1) / steps.length) * 100}%`,
+                        background: BLUE,
+                      }}
+                    />
                   </div>
 
-                  {/* Email and the application arrive together on step two */}
-                  {stage >= STAGE.APPLICATION && (
-                    <>
-                      <Field label="Email address" required error={errors.email}>
+                  {/* One field per step. Same inputs as before, shown one at a
+                      time instead of stacked down the page. */}
+                  {current.kind === "contact" && (
+                    <div className="grid grid-cols-2 gap-x-4">
+                      <div className="col-span-2 w-full mb-4">
+                        <PhoneField
+                          value={form.phone}
+                          onChange={(v) => set("phone", v)}
+                          country={country}
+                          onCountry={(c) => {
+                            setCountry(c);
+                            set("phone", c.dial);
+                          }}
+                          invalid={Boolean(errors.phone)}
+                        />
+                        <ErrorText>{errors.phone}</ErrorText>
+                      </div>
+
+                      <div className="col-span-2 w-full mb-4">
                         <input
-                          ref={emailRef}
-                          type="email"
-                          name="email"
-                          autoComplete="email"
-                          inputMode="email"
-                          placeholder="you@agency.co.za"
-                          value={form.email}
-                          onChange={(e) => set("email", e.target.value)}
+                          ref={fieldRef}
+                          type="text"
+                          maxLength={60}
+                          placeholder="Full name *"
+                          name="name"
+                          autoComplete="name"
+                          value={form.fullName}
+                          onChange={(e) => set("fullName", e.target.value)}
                           className={inputClass}
                           style={{
-                            borderColor: errors.email ? "#f87171" : LINE,
+                            borderColor: errors.fullName ? "#f87171" : LINE,
                           }}
                         />
-                      </Field>
-
-                      {visibleQuestions(answers).map((q) => (
-                        <Field key={q.id} label={q.question} required error={errors[q.id]}>
-                          {q.type === "text" ? (
-                            <input
-                              type="text"
-                              placeholder={q.placeholder}
-                              value={answers[q.id] || ""}
-                              onChange={(e) =>
-                                setAnswers((a) => ({
-                                  ...a,
-                                  [q.id]: e.target.value,
-                                }))
-                              }
-                              className={inputClass}
-                              style={{
-                                borderColor: errors[q.id] ? "#f87171" : LINE,
-                              }}
-                            />
-                          ) : (
-                            <RadioField
-                              options={q.options}
-                              value={answers[q.id] || ""}
-                              onChange={(v) =>
-                                setAnswers((a) => ({ ...a, [q.id]: v }))
-                              }
-                              invalid={errors[q.id]}
-                            />
-                          )}
-                        </Field>
-                      ))}
-                    </>
+                        <ErrorText>{errors.fullName}</ErrorText>
+                      </div>
+                    </div>
                   )}
 
-                  <button
-                    type="submit"
-                    className="flex items-center justify-center gap-2 h-11 md:h-10 rounded-lg w-full text-white py-[10px] px-[20px] text-sm font-medium disabled:opacity-75 transition-colors"
-                    style={{ background: BLUE }}
-                    onMouseOver={(e) =>
-                      (e.currentTarget.style.background = "#3d7dff")
-                    }
-                    onMouseOut={(e) => (e.currentTarget.style.background = BLUE)}
-                  >
-                    {stage === STAGE.APPLICATION ? "Submit" : "Continue"}
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      strokeWidth="2"
-                      stroke="currentColor"
-                      aria-hidden="true"
-                      className="w-4 h-4"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                  {current.kind === "email" && (
+                    <Field label="Email address" required error={errors.email}>
+                      <input
+                        ref={fieldRef}
+                        type="email"
+                        name="email"
+                        autoComplete="email"
+                        inputMode="email"
+                        placeholder="you@agency.co.za"
+                        value={form.email}
+                        onChange={(e) => set("email", e.target.value)}
+                        className={inputClass}
+                        style={{ borderColor: errors.email ? "#f87171" : LINE }}
                       />
-                    </svg>
-                  </button>
+                    </Field>
+                  )}
+
+                  {current.kind === "question" && (
+                    <Field
+                      label={current.q.question}
+                      required
+                      error={errors[current.q.id]}
+                    >
+                      {current.q.type === "text" ? (
+                        <input
+                          ref={fieldRef}
+                          type="text"
+                          placeholder={current.q.placeholder}
+                          value={answers[current.q.id] || ""}
+                          onChange={(e) => setAnswer(current.q.id, e.target.value)}
+                          className={inputClass}
+                          style={{
+                            borderColor: errors[current.q.id] ? "#f87171" : LINE,
+                          }}
+                        />
+                      ) : (
+                        <RadioField
+                          options={current.q.options}
+                          value={answers[current.q.id] || ""}
+                          onChange={(v) => setAnswer(current.q.id, v)}
+                          invalid={errors[current.q.id]}
+                        />
+                      )}
+                    </Field>
+                  )}
+
+                  {/* Back + Continue. Back shows once they're past step one. */}
+                  <div className="mt-2 flex items-center gap-3">
+                    {step > 0 && (
+                      <button
+                        type="button"
+                        onClick={handleBack}
+                        className="flex items-center justify-center gap-1 h-11 md:h-10 rounded-lg px-4 text-sm font-medium border bg-white transition-colors"
+                        style={{ color: INK, borderColor: LINE }}
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          strokeWidth="2"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                          className="w-4 h-4"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15.75 19.5L8.25 12l7.5-7.5"
+                          />
+                        </svg>
+                        Back
+                      </button>
+                    )}
+                    <button
+                      type="submit"
+                      className="flex flex-1 items-center justify-center gap-2 h-11 md:h-10 rounded-lg text-white py-[10px] px-[20px] text-sm font-medium disabled:opacity-75 transition-colors"
+                      style={{ background: BLUE }}
+                      onMouseOver={(e) =>
+                        (e.currentTarget.style.background = "#3d7dff")
+                      }
+                      onMouseOut={(e) => (e.currentTarget.style.background = BLUE)}
+                    >
+                      {isLastStep ? "Submit" : "Continue"}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        strokeWidth="2"
+                        stroke="currentColor"
+                        aria-hidden="true"
+                        className="w-4 h-4"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M8.25 4.5l7.5 7.5-7.5 7.5"
+                        />
+                      </svg>
+                    </button>
+                  </div>
                 </form>
               )}
             </div>
