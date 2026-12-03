@@ -108,7 +108,6 @@ export default function ApplicationWidget({
       list.push({ kind: "question", q: q("candidate_budget") });
     }
     list.push({ kind: "contact" });
-    list.push({ kind: "email" });
     return list;
   }, [answers]);
   const current = steps[Math.min(step, steps.length - 1)];
@@ -269,7 +268,6 @@ export default function ApplicationWidget({
       if (localDigits.replace(country.dial.replace("+", ""), "").length < 7)
         next.phone = "Enter your full number so we can reach you.";
       if (!form.fullName.trim()) next.fullName = "Your name is required.";
-    } else if (desc.kind === "email") {
       if (!EMAIL.test(form.email.trim()))
         next.email = "That email doesn't look right.";
     } else if (desc.kind === "question") {
@@ -549,24 +547,22 @@ export default function ApplicationWidget({
                         />
                         <ErrorText>{errors.fullName}</ErrorText>
                       </div>
-                    </div>
-                  )}
 
-                  {current.kind === "email" && (
-                    <Field label="Email address" required error={errors.email}>
-                      <input
-                        ref={fieldRef}
-                        type="email"
-                        name="email"
-                        autoComplete="email"
-                        inputMode="email"
-                        placeholder="you@agency.co.za"
-                        value={form.email}
-                        onChange={(e) => set("email", e.target.value)}
-                        className={inputClass}
-                        style={{ borderColor: errors.email ? "#f87171" : LINE }}
-                      />
-                    </Field>
+                      <div className="col-span-2 w-full mb-4">
+                        <input
+                          type="email"
+                          name="email"
+                          autoComplete="email"
+                          inputMode="email"
+                          placeholder="Email address *"
+                          value={form.email}
+                          onChange={(e) => set("email", e.target.value)}
+                          className={inputClass}
+                          style={{ borderColor: errors.email ? "#f87171" : LINE }}
+                        />
+                        <ErrorText>{errors.email}</ErrorText>
+                      </div>
+                    </div>
                   )}
 
                   {current.kind === "question" && (
