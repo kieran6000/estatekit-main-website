@@ -17,15 +17,15 @@ import heroBg from "../../assets/training-hero-bg.webp";
 import logo from "../../assets/primary.svg";
 
 /**
- * /offer — the guarantee-led landing page. Same funnel engine as /pitch (one
+ * /apply — the guarantee-led landing page. Same funnel engine as /pitch (one
  * ApplicationWidget, same reporting), but the copy leads with the offer and
  * risk-reversal straight from the recording sheet: 7-day first appointment,
- * 5–15 a month, under R200/day, or you don't pay. /offer-vsl adds the video,
- * both canonicalise to /offer.
+ * 5–15 a month, under R200/day, or you don't pay. /apply-vsl adds the video,
+ * both canonicalise to /apply.
  */
-const OfferVSL = () => {
+const ApplyVSL = () => {
   const { pathname } = useLocation();
-  const isVSLPage = pathname.includes("offer-vsl");
+  const isVSLPage = pathname.includes("apply-vsl");
 
   const [qualification, setQualification] = useState(null);
   const { getFields: getVideoFields } = useVideoTracking();
@@ -141,9 +141,9 @@ const OfferVSL = () => {
     title: "Guaranteed Seller Appointments or You Don't Pay | EstateKit",
     description:
       "We book South African estate agents their first seller appointment within 7 days, then 5 to 15 a month, for under R200 a day — or you don't pay. One agent per area.",
-    // /offer-vsl is /offer plus the video; one canonical so search indexes a
+    // /apply-vsl is /apply plus the video; one canonical so search indexes a
     // single page.
-    path: "/offer",
+    path: "/apply",
   });
 
   return (
@@ -383,4 +383,4 @@ const OfferVSL = () => {
   );
 };
 
-export default OfferVSL;
+export default ApplyVSL;

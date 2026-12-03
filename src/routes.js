@@ -21,8 +21,8 @@ export const PRERENDER_ROUTES = [
   "/pitch",
   "/pitch-vsl",
   "/pitch/res",
-  "/offer",
-  "/offer-vsl",
+  "/apply",
+  "/apply-vsl",
   "/webinar",
   "/results",
 ];

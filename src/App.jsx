@@ -7,7 +7,7 @@ import { clearRenderTime } from "./lib/renderClock";
 import { ORGANIZATION_SCHEMA } from "./config/schema";
 import Home from "./pages/Home";
 import PitchVSL from "./pages/PitchVSL";
-import OfferVSL from "./pages/OfferVSL";
+import ApplyVSL from "./pages/ApplyVSL";
 import NotFound from "./pages/NotFound";
 import Thanks from "./pages/Thanks";
 import PitchRES from "./pages/PitchRES";
@@ -46,8 +46,8 @@ export default function App() {
         <Route path="/pitch-vsl" element={<PitchVSL />} />
         <Route path="/pitch/res" element={<PitchRES />} />
         <Route path="/pitch" element={<PitchVSL />} />
-        <Route path="/offer-vsl" element={<OfferVSL />} />
-        <Route path="/offer" element={<OfferVSL />} />
+        <Route path="/apply-vsl" element={<ApplyVSL />} />
+        <Route path="/apply" element={<ApplyVSL />} />
         <Route path="/book" element={<BookingPage />} />
         <Route path="/results" element={<Results />} />
         <Route path="/thank-you" element={<Thanks />} />
