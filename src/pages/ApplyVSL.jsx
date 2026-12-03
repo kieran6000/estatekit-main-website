@@ -149,7 +149,7 @@ const ApplyVSL = () => {
   return (
     <div className="bg-white text-slate-900 antialiased">
       <div className="bg-red-600 text-white p-2 flex items-center justify-center gap-1 w-full text-center font-bold text-xl leading-none">
-        GUARANTEED SELLER APPOINTMENTS — OR YOU DON'T PAY
+        SOUTH AFRICAN REAL ESTATE AGENTS &amp; AGENCIES
       </div>
 
       {/* 1. Hero — offer headline + VSL + the one form */}
@@ -164,18 +164,28 @@ const ApplyVSL = () => {
           </div>
 
           <div>
-            <h1 className="font-semibold text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 mt-5 max-w-5xl mx-auto text-black">
-              Your{" "}
-              <span className="text-brand font-black">
-                first seller appointment in 7 days
-              </span>
-              , then{" "}
-              <span className="text-brand font-black">5 to 15 a month</span> —
-              for under R200 a day.{" "}
+            <h1 className="font-semibold text-3xl sm:text-4xl md:text-5xl leading-tight mb-4 mt-5 max-w-5xl mx-auto text-black">
+              Your first seller appointment{" "}
+              <span className="text-brand font-black">booked in 7 days</span>,
+              then 5 to 15 a month —{" "}
               <span className="text-brand underline decoration-brand font-black underline-offset-2">
-                Or you don't pay.
+                Or you don't pay
               </span>
+              .
             </h1>
+            <p className="mx-auto mb-2 max-w-2xl text-base sm:text-lg text-slate-500">
+              Using the{" "}
+              <span className="font-semibold text-slate-700">
+                Seller Attraction System
+              </span>{" "}
+              we've run across{" "}
+              <span className="font-bold text-slate-800">
+                70+ South African real estate agents/agencies
+              </span>{" "}
+              <span className="italic text-slate-400">
+                ~ (for less than R200 per day)
+              </span>
+            </p>
           </div>
 
           {/* VSL */}
