@@ -5,7 +5,6 @@ import { humanDay } from "./SelectField";
 import RadioField from "./RadioField";
 import {
   QUALIFYING_QUESTIONS,
-  visibleQuestions,
   scoreAnswers,
 } from "../../config/qualifyingQuestions";
 import { createBooking, fetchSlots, timeLabel } from "../../lib/bookingApi";
@@ -94,12 +93,22 @@ export default function ApplicationWidget({
   // calendar — a qualified lead is handed off to the booking step instead.
   const applyOnly = Boolean(bookingPath) && !rebookFor;
 
-  // The ordered steps: contact (number + name), email, then the visible
-  // questions. The candidate-income question only appears once they pick
-  // "Candidate", so the list recomputes as they answer.
+  // The ordered steps. Easy, no-commitment questions first (city, then deals,
+  // then registration) to build momentum before we ask for anything personal;
+  // the candidate-income question only appears if they pick "Candidate", and
+  // contact details come last, once they're already invested.
   const steps = useMemo(() => {
-    const list = [{ kind: "contact" }, { kind: "email" }];
-    for (const q of visibleQuestions(answers)) list.push({ kind: "question", q });
+    const q = (id) => QUALIFYING_QUESTIONS.find((x) => x.id === id);
+    const list = [
+      { kind: "question", q: q("target_city") },
+      { kind: "question", q: q("transactions") },
+      { kind: "question", q: q("ppra_status") },
+    ];
+    if (answers.ppra_status === "candidate") {
+      list.push({ kind: "question", q: q("candidate_budget") });
+    }
+    list.push({ kind: "contact" });
+    list.push({ kind: "email" });
     return list;
   }, [answers]);
   const current = steps[Math.min(step, steps.length - 1)];
@@ -110,6 +119,16 @@ export default function ApplicationWidget({
   useEffect(() => {
     if (step > steps.length - 1) setStep(steps.length - 1);
   }, [steps.length, step]);
+
+  // Sunk-cost / endowed-progress bar: it opens already a quarter full and only
+  // ever moves forward — even on Back it holds its high-water mark — so every
+  // answer reads as progress banked that they won't want to walk away from.
+  const stepFraction = steps.length > 1 ? step / (steps.length - 1) : 1;
+  const targetProgress = 25 + 75 * stepFraction;
+  const [barWidth, setBarWidth] = useState(25);
+  useEffect(() => {
+    setBarWidth((w) => Math.max(w, targetProgress));
+  }, [targetProgress]);
 
   // A lead below the threshold never sees the calendar. Their details are
   // still recorded — they're a follow-up if their status changes, not a
@@ -418,8 +437,10 @@ export default function ApplicationWidget({
           className="bg-white min-[520px]:border min-[520px]:rounded-lg"
           style={{ borderColor: LINE }}
         >
-          {/* Step tabs. A rebook has only one step, so there's nothing to show. */}
-          {!rebookFor && (
+          {/* Step tabs. Hidden on a rebook (one step), and on the apply-only
+              step — showing "Book your call" there signals extra commitment
+              before they've even started. */}
+          {!rebookFor && !applyOnly && (
             <div
               className="flex flex-wrap gap-2 justify-center border-b px-4 py-4 min-[900px]:flex-row min-[900px]:space-x-4 min-[900px]:py-[10px]"
               style={{ borderColor: LINE }}
@@ -484,14 +505,12 @@ export default function ApplicationWidget({
                   className="min-w-[250px] mt-4"
                   onSubmit={handleContinue}
                 >
-                  {/* One slim progress bar — no changing step count to read. */}
-                  <div className="mb-5 h-1 w-full rounded-full bg-gray-100">
+                  {/* Endowed, one-way progress bar — opens part-full and never
+                      retreats, so each answer feels like progress banked. */}
+                  <div className="mb-5 h-1.5 w-full rounded-full bg-gray-100">
                     <div
-                      className="h-1 rounded-full transition-all duration-300"
-                      style={{
-                        width: `${((step + 1) / steps.length) * 100}%`,
-                        background: BLUE,
-                      }}
+                      className="h-1.5 rounded-full transition-all duration-500 ease-out"
+                      style={{ width: `${barWidth}%`, background: BLUE }}
                     />
                   </div>
 
