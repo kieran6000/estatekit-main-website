@@ -2,6 +2,81 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ───────────────────────── Funnel night / dark mode ─────────────────────────
+   useNightMode() adds `.dark` to <html> for evening visitors (21:00–05:59
+   local) or anyone whose device prefers dark. Everything is scoped to the
+   `.funnel` wrapper, so ONLY the funnel pages (pitch, apply, book, thank-you,
+   rebook) theme — the rest of the site is never touched. The booking widget's
+   inline colours read these CSS variables so they flip too; the page chrome is
+   remapped by utility class below. Easy on the eyes, not a hard black. */
+:root {
+  --ek-ink: rgb(31, 42, 55);
+  --ek-muted: rgba(31, 42, 55, 0.733);
+  --ek-line: rgb(209, 213, 219);
+  --ek-page: rgb(249, 250, 251);
+  --ek-panel: #ffffff;
+  --ek-panel-2: #f8fafc;
+  --ek-field: #f9fafb;
+}
+html.dark .funnel {
+  --ek-ink: #e6edf3;
+  --ek-muted: #9aa7b4;
+  --ek-line: #2a3444;
+  --ek-page: #0a0f16;
+  --ek-panel: #121a24;
+  --ek-panel-2: #0e151e;
+  --ek-field: #1a2431;
+  background-color: var(--ek-page);
+  color: var(--ek-ink);
+  color-scheme: dark;
+}
+
+/* Surfaces */
+html.dark .funnel .bg-white { background-color: var(--ek-panel) !important; }
+html.dark .funnel .bg-slate-50,
+html.dark .funnel .bg-slate-100,
+html.dark .funnel .bg-gray-50,
+html.dark .funnel .bg-gray-100 { background-color: var(--ek-panel-2) !important; }
+html.dark .funnel .bg-slate-900,
+html.dark .funnel .bg-blue-950 { background-color: #070b11 !important; }
+
+/* Text */
+html.dark .funnel .text-black,
+html.dark .funnel .text-slate-900,
+html.dark .funnel .text-gray-900 { color: var(--ek-ink) !important; }
+html.dark .funnel .text-slate-800,
+html.dark .funnel .text-gray-800,
+html.dark .funnel .text-slate-700,
+html.dark .funnel .text-gray-700 { color: #c7d2dc !important; }
+html.dark .funnel .text-slate-600,
+html.dark .funnel .text-slate-500,
+html.dark .funnel .text-gray-600,
+html.dark .funnel .text-gray-500,
+html.dark .funnel .text-gray-400 { color: var(--ek-muted) !important; }
+html.dark .funnel .text-slate-400 { color: #6b7a8c !important; }
+
+/* Borders (not red/brand ones — those stay as the error/accent colour) */
+html.dark .funnel .border-slate-200,
+html.dark .funnel .border-slate-300,
+html.dark .funnel .border-gray-200,
+html.dark .funnel .border-gray-300 { border-color: var(--ek-line) !important; }
+
+/* Form controls — covers both the themed inputs and the arbitrary
+   bg-[#F9FAFB] phone field. Border left alone so focus/error states show. */
+html.dark .funnel input,
+html.dark .funnel select,
+html.dark .funnel textarea {
+  background-color: var(--ek-field) !important;
+  color: var(--ek-ink) !important;
+}
+html.dark .funnel input::placeholder,
+html.dark .funnel textarea::placeholder { color: #6b7a8c !important; }
+
+/* Light-grey hovers / dropdowns inside the widget */
+html.dark .funnel [role="radio"]:hover,
+html.dark .funnel [role="option"]:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
+html.dark .funnel [role="listbox"] { background-color: var(--ek-panel) !important; }
+
 /* Kill all focus styles */
 *,
 *:focus,

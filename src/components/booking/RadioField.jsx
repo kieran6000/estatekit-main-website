@@ -1,4 +1,5 @@
-const INK = "rgb(31, 42, 55)";
+// Themed via CSS variable (index.css) so the choices flip with night mode.
+const INK = "var(--ek-ink)";
 const BLUE = "#1C64F2";
 
 /**

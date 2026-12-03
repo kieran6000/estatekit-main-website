@@ -16,9 +16,11 @@ const MONTHS = [
 ];
 
 const BLUE = "rgb(28, 100, 242)";
-const INK = "rgb(31, 42, 55)";
-const MUTED = "rgba(31, 42, 55, 0.733)";
-const LINE = "rgb(209, 213, 219)";
+// Themed via CSS variables (see index.css) so the calendar flips with the
+// funnel's night mode; BLUE stays the brand accent in both.
+const INK = "var(--ek-ink)";
+const MUTED = "var(--ek-muted)";
+const LINE = "var(--ek-line)";
 
 /** "2026-10-13" -> "Monday, 13 October" */
 const longDate = (key) =>
@@ -329,7 +331,7 @@ export default function BookingCalendar({
         <div className="absolute inset-0 flex items-center justify-center">
           <div
             className="max-w-[270px] border p-3 drop-shadow-md bg-white rounded cursor-default"
-            style={{ borderColor: LINE, color: "rgb(17, 24, 39)" }}
+            style={{ borderColor: LINE, color: INK }}
           >
             <p className="text-sm font-normal leading-5 text-center">
               {overlay ||

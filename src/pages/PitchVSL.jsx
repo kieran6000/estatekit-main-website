@@ -9,6 +9,7 @@ import ApplicationWidget from "../components/booking/ApplicationWidget";
 
 import WistiaPlayer from "../components/WistiaPlayer";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useNightMode } from "../hooks/useNightMode";
 import { useVideoTracking } from "../hooks/useVideoTracking";
 import { postActivity } from "../lib/discordCards";
 import { submitFunnelLead, toFormAnswers } from "../lib/dashboard";
@@ -20,6 +21,7 @@ import logo from "../../assets/primary.svg";
 const PitchVSL = () => {
   const { pathname } = useLocation();
   const isVSLPage = pathname.includes("pitch-vsl");
+  useNightMode();
 
   const [qualification, setQualification] = useState(null);
   const { getFields: getVideoFields } = useVideoTracking();
@@ -158,7 +160,7 @@ const PitchVSL = () => {
   });
 
   return (
-    <div className="bg-white text-slate-900 antialiased">
+    <div className="funnel bg-white text-slate-900 antialiased">
       <div className="bg-red-600 text-white p-2 flex items-center justify-center gap-1 w-full text-center font-bold text-xl leading-none">
         ESTABLISHED PROPERTY PRACTITIONERS
       </div>

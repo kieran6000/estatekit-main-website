@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import ApplicationWidget from "../components/booking/ApplicationWidget";
 import { useFunnelReporting } from "../hooks/useFunnelReporting";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useNightMode } from "../hooks/useNightMode";
 import { recallLead } from "../lib/rememberedLead";
 
 /**
@@ -17,6 +18,7 @@ const WA_LINK =
   "https://wa.me/264858149056?text=Hi%2C%20none%20of%20the%20available%20times%20work%20for%20me%20%E2%80%94%20can%20we%20find%20another%20slot%3F";
 
 export default function BookingPage() {
+  useNightMode();
   const reporting = useFunnelReporting();
 
   const lead = useMemo(() => {
@@ -48,8 +50,8 @@ export default function BookingPage() {
 
   return (
     <div
-      className="min-h-screen"
-      style={{ backgroundColor: "rgb(249, 250, 251)" }}
+      className="funnel min-h-screen"
+      style={{ backgroundColor: "var(--ek-page)" }}
     >
       {known && (
         <div className="px-4 pt-10 pb-2 text-center">

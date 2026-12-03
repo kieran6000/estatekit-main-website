@@ -89,7 +89,7 @@ export default function SocialProof() {
           +25
         </div>
       </div>
-      <div className="relative bg-gray-50 mt-4 overflow-hidden border-x-2 py-1.5 border-gray-300">
+      <div className="relative overflow-hidden border-x-2 py-1.5 border-gray-300">
         <style>{`
           @keyframes logo-marquee {
             0% { transform: translateX(0); }

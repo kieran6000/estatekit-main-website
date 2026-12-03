@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import ApplicationWidget from "../components/booking/ApplicationWidget";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useNightMode } from "../hooks/useNightMode";
 import { postActivity } from "../lib/discordCards";
 import { submitFunnelLead } from "../lib/dashboard";
 import { recallLead } from "../lib/rememberedLead";
@@ -16,6 +17,7 @@ import { recallLead } from "../lib/rememberedLead";
  * their original details as query params, so there is no form at all.
  */
 const Rebook = () => {
+  useNightMode();
   const lead = useMemo(() => {
     const q = new URLSearchParams(window.location.search);
     // A personal link (estatekit.co/r/<lead id>) arrives with their details
@@ -74,7 +76,7 @@ const Rebook = () => {
   });
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] text-slate-900 antialiased">
+    <div className="funnel min-h-screen bg-[var(--ek-page)] text-slate-900 antialiased">
       <div className="px-4 pt-10 pb-2 text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-slate-400">
           Last step

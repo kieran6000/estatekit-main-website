@@ -11,9 +11,11 @@ import { createBooking, fetchSlots, timeLabel } from "../../lib/bookingApi";
 import { submitFunnelLead, toFormAnswers } from "../../lib/dashboard";
 import { rememberLead } from "../../lib/rememberedLead";
 
-const INK = "rgb(31, 42, 55)";
-const MUTED = "rgba(31, 42, 55, 0.733)";
-const LINE = "rgb(209, 213, 219)";
+// CSS variables so the widget follows the funnel's light/dark theme; the
+// values live in index.css (:root for light, html.dark .funnel for night).
+const INK = "var(--ek-ink)";
+const MUTED = "var(--ek-muted)";
+const LINE = "var(--ek-line)";
 const BLUE = "#1C64F2";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -428,7 +430,7 @@ export default function ApplicationWidget({
   return (
     <div
       className="flex flex-col items-center box-border min-[520px]:pt-14 min-w-full min-[520px]:pb-6 text-left"
-      style={{ backgroundColor: "rgb(249, 250, 251)", fontFamily: "Inter, system-ui, sans-serif" }}
+      style={{ backgroundColor: "var(--ek-page)", fontFamily: "Inter, system-ui, sans-serif" }}
     >
       <div className="w-full max-w-[520px] min-[520px]:max-w-[480px] min-[900px]:w-fit min-[900px]:max-w-full">
         <div

@@ -2,6 +2,7 @@ import { FaWhatsapp, FaCheck } from "react-icons/fa";
 import { useVisitTracking, parseAttendeeData } from "../hooks/useVisitTracking";
 import { useVideoTracking } from "../hooks/useVideoTracking";
 import { usePageMeta } from "../hooks/usePageMeta";
+import { useNightMode } from "../hooks/useNightMode";
 import { formatDuration } from "../lib/analytics";
 import { wistiaEmbedHtml } from "../lib/wistiaEmbed";
 import TestimonialsSection from "../components/TestimonialsSection";
@@ -73,6 +74,7 @@ const EVENT_COLORS = {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const Thanks = () => {
+  useNightMode();
   usePageMeta({
     title: "Your Call Is Not Complete Yet | EstateKit",
     description: "Finish booking your discovery call with EstateKit.",
@@ -148,8 +150,8 @@ const Thanks = () => {
   };
 
   return (
-    <div className="bg-white">
-      {/* Success Banner 
+    <div className="funnel bg-white">
+      {/* Success Banner
       
 
       <div className="bg-green-600 text-white px-4 py-4 flex items-center justify-center gap-1 w-full">
