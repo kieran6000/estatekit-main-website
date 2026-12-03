@@ -201,13 +201,14 @@ const ApplyVSL = () => {
             className="scroll-mt-6 sm:px-6 pb-4 md:pb-6"
           >
             <ApplicationWidget
-              title="EstateKit Discovery Call"
+              title="Apply For Your Market"
               description={
                 <p>
                   See if you qualify — and if your area is still open. We only
                   take <strong>one agent per area</strong>.
                 </p>
               }
+              bookingPath="/book"
               onComplete={handleComplete}
               onBook={handleBooked}
               onStart={handleFormStart}

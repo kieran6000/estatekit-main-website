@@ -59,6 +59,14 @@ export default function ApplicationWidget({
    * whole page. Shape: { firstName, lastName, email, phone }.
    */
   rebookFor = null,
+  /**
+   * Splits the flow into two steps. When set, this widget shows the
+   * application ONLY (no calendar). A qualified lead is saved and sent on to
+   * this path (the booking step, e.g. "/book") with their details in the
+   * query string; a disqualified lead sees the rejection notice in place.
+   * Leave null for the original one-page apply-and-book layout.
+   */
+  bookingPath = null,
 }) {
   const [stage, setStage] = useState(
     rebookFor ? STAGE.DONE : STAGE.IDENTITY,
@@ -82,6 +90,10 @@ export default function ApplicationWidget({
   const calendarRef = useRef(null);
 
   const formDone = stage === STAGE.DONE;
+
+  // Apply-only mode: this widget is the first of two steps. It never shows a
+  // calendar — a qualified lead is handed off to the booking step instead.
+  const applyOnly = Boolean(bookingPath) && !rebookFor;
 
   // A lead below the threshold never sees the calendar. Their details are
   // still recorded — they're a follow-up if their status changes, not a
@@ -140,6 +152,8 @@ export default function ApplicationWidget({
   // Availability is public, so it can be pulled the moment the widget mounts —
   // by the time they finish the application the calendar is already populated.
   useEffect(() => {
+    // Apply-only step has no calendar, so there is nothing to pre-load.
+    if (applyOnly) return undefined;
     let cancelled = false;
 
     fetchSlots()
@@ -151,7 +165,7 @@ export default function ApplicationWidget({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [applyOnly]);
 
   /** Calendar only needs the labels; the ISO start is looked up on confirm. */
   const availability = useMemo(
@@ -243,6 +257,29 @@ export default function ApplicationWidget({
     setOutcome(result);
     setStage(STAGE.DONE);
     onComplete?.({ ...result, contact, answers });
+
+    // Two-step flow: a qualified lead is handed to the separate booking step
+    // with their details, so they never see the calendar on this page. A
+    // disqualified lead stays here and the rejection notice renders in place.
+    if (applyOnly) {
+      if (result.qualified) {
+        rememberLead({
+          name: contact.name,
+          email: contact.email,
+          phone: contact.phone,
+        });
+        // They've applied, so they are a real lead, not a drop-off — stop the
+        // exit handler before we navigate away.
+        exitSent.current = true;
+        const params = new URLSearchParams({
+          name: contact.name,
+          email: contact.email,
+          phone: contact.phone,
+        });
+        window.location.assign(`${bookingPath}?${params.toString()}`);
+      }
+      return;
+    }
 
     // Only a qualified lead gets a day pre-picked — for everyone else the
     // calendar never renders, so there's nothing to pre-pick.
@@ -382,6 +419,13 @@ export default function ApplicationWidget({
                   everything this card would — showing both just repeats the
                   same fact twice and pads out the panel with nothing new. */}
               {formDone && pickedRange && !rejected ? null : formDone ? (
+                applyOnly ? (
+                  rejected ? (
+                    <RejectionNotice outcome={outcome} />
+                  ) : (
+                    <RedirectingNotice name={splitName(form.fullName).firstName} />
+                  )
+                ) : (
                 <div
                   className={`mt-6 rounded-lg border p-4 ${
                     rejected
@@ -395,6 +439,7 @@ export default function ApplicationWidget({
                       : `Thanks ${splitName(form.fullName).firstName} — now pick a time that suits you.`}
                   </p>
                 </div>
+                )
               ) : (
                 <form
                   autoComplete="on"
@@ -518,74 +563,15 @@ export default function ApplicationWidget({
             </div>
             )}
 
-            {/* ── Right: the calendar ───────────────────────────────── */}
+            {/* ── Right: the calendar (hidden in the apply-only step) ── */}
+            {!applyOnly && (
             <div
               ref={calendarRef}
               className={`px-5 flex-1 min-w-0 scroll-mt-4 md:px-6 md:pr-[24px] md:pb-6 ${rebookFor ? "" : "min-[900px]:border-l"}`}
               style={{ borderColor: LINE }}
             >
               {rejected ? (
-                /* Said plainly and without a consolation offer — the honest
-                   reason reads better than a soft no, and the WhatsApp line
-                   means a mis-tapped answer doesn't cost us a real lead. */
-                <div className="py-12 text-center min-[900px]:py-16 px-2">
-                  <p
-                    className="text-base font-semibold"
-                    style={{ color: INK }}
-                  >
-                    We're not the right fit right now
-                  </p>
-                  {outcome.disqualified ? (
-                    <>
-                      <p
-                        className="mx-auto mt-3 max-w-sm text-sm leading-relaxed"
-                        style={{ color: MUTED }}
-                      >
-                        Our system only works for practitioners who can legally
-                        earn commission, and that means being PPRA-registered.
-                        Without it we'd be taking your money with no way to
-                        deliver, so we'd rather tell you straight than sell you
-                        a call.
-                      </p>
-                      <p
-                        className="mx-auto mt-4 max-w-sm text-sm leading-relaxed"
-                        style={{ color: MUTED }}
-                      >
-                        Get registered and come straight back to us — we've kept
-                        your details.
-                      </p>
-                    </>
-                  ) : (
-                    <>
-                      <p
-                        className="mx-auto mt-3 max-w-sm text-sm leading-relaxed"
-                        style={{ color: MUTED }}
-                      >
-                        We work best with agents who already have deals moving —
-                        our system multiplies existing deal flow rather than
-                        creating it from a standing start. Right now you'd be
-                        paying us to do something you can do cheaper yourself.
-                      </p>
-                      <p
-                        className="mx-auto mt-4 max-w-sm text-sm leading-relaxed"
-                        style={{ color: MUTED }}
-                      >
-                        Get a few transactions under your belt and come back —
-                        we've kept your details.
-                      </p>
-                    </>
-                  )}
-                  <p className="mt-5 text-xs" style={{ color: MUTED }}>
-                    Think that's wrong?{" "}
-                    <a
-                      href="https://wa.me/264858149056?text=Hi%2C%20I%20think%20I%20was%20disqualified%20by%20mistake%20%E2%80%94%20can%20we%20chat%3F"
-                      className="font-semibold underline"
-                      style={{ color: BLUE }}
-                    >
-                      Message us on WhatsApp
-                    </a>
-                  </p>
-                </div>
+                <RejectionNotice outcome={outcome} />
               ) : booking.busy || booking.done ? (
                 /* Holds them through the write and the redirect. Naming the
                    steps keeps people on the page far better than a bare
@@ -652,9 +638,96 @@ export default function ApplicationWidget({
                 </>
               )}
             </div>
+            )}
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/**
+ * The "not the right fit" screen. Said plainly and without a consolation
+ * offer — the honest reason reads better than a soft no, and the WhatsApp line
+ * means a mis-tapped answer doesn't cost us a real lead. Shown on the calendar
+ * side in the one-page layout, and in place of the form in the apply-only step.
+ */
+function RejectionNotice({ outcome }) {
+  return (
+    <div className="py-12 text-center min-[900px]:py-16 px-2">
+      <p className="text-base font-semibold" style={{ color: INK }}>
+        We're not the right fit right now
+      </p>
+      {outcome.disqualified ? (
+        <>
+          <p
+            className="mx-auto mt-3 max-w-sm text-sm leading-relaxed"
+            style={{ color: MUTED }}
+          >
+            Our system only works for practitioners who can legally earn
+            commission, and that means being PPRA-registered. Without it we'd be
+            taking your money with no way to deliver, so we'd rather tell you
+            straight than sell you a call.
+          </p>
+          <p
+            className="mx-auto mt-4 max-w-sm text-sm leading-relaxed"
+            style={{ color: MUTED }}
+          >
+            Get registered and come straight back to us — we've kept your
+            details.
+          </p>
+        </>
+      ) : (
+        <>
+          <p
+            className="mx-auto mt-3 max-w-sm text-sm leading-relaxed"
+            style={{ color: MUTED }}
+          >
+            We work best with agents who already have deals moving — our system
+            multiplies existing deal flow rather than creating it from a
+            standing start. Right now you'd be paying us to do something you can
+            do cheaper yourself.
+          </p>
+          <p
+            className="mx-auto mt-4 max-w-sm text-sm leading-relaxed"
+            style={{ color: MUTED }}
+          >
+            Get a few transactions under your belt and come back — we've kept
+            your details.
+          </p>
+        </>
+      )}
+      <p className="mt-5 text-xs" style={{ color: MUTED }}>
+        Think that's wrong?{" "}
+        <a
+          href="https://wa.me/264858149056?text=Hi%2C%20I%20think%20I%20was%20disqualified%20by%20mistake%20%E2%80%94%20can%20we%20chat%3F"
+          className="font-semibold underline"
+          style={{ color: BLUE }}
+        >
+          Message us on WhatsApp
+        </a>
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Brief hold while a qualified lead is handed off to the booking step. The
+ * navigation is already in flight, so this only ever flashes for a moment.
+ */
+function RedirectingNotice({ name }) {
+  return (
+    <div className="py-12 text-center min-[900px]:py-16">
+      <span
+        className="mx-auto block h-10 w-10 animate-spin rounded-full border-[3px] border-slate-200"
+        style={{ borderTopColor: BLUE }}
+      />
+      <p className="mt-5 text-base font-semibold" style={{ color: INK }}>
+        {name ? `Nice one, ${name} — you qualify` : "Nice one — you qualify"}
+      </p>
+      <p className="mt-1 text-sm" style={{ color: MUTED }}>
+        Taking you to the calendar to pick your time…
+      </p>
     </div>
   );
 }
