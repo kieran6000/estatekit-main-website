@@ -8,8 +8,6 @@ import jannieDreyer from "../../assets/jannie-dreyer.png";
 import zainub from "../../assets/zainub.png";
 import storm from "../../assets/storm.png";
 import sakhile from "../../assets/sakhile-01.png";
-import franko from "../../assets/franko-02.png";
-import naudeReferral from "../../assets/naude-referral.png";
 
 import angie from "../../assets/proof/angie.webp";
 import lebo from "../../assets/lebo.webp";
@@ -67,14 +65,6 @@ export const TESTIMONIAL_IMAGES = [
   {
     src: sakhile,
     alt: "Sakhile Kubheka reporting another new listing from EstateKit leads and asking to keep them coming",
-  },
-  {
-    src: franko,
-    alt: "Franko van Zyl with a new 3-bedroom townhouse listing in Celtisdal, Centurion, from an EstateKit seller lead",
-  },
-  {
-    src: naudeReferral,
-    alt: "Naudé Kritzinger reporting an EstateKit lead in Soshanguve referred to a colleague that turned into a transaction",
   },
   {
     src: test6,

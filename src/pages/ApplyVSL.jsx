@@ -18,7 +18,10 @@ import {
 } from "../config/qualifyingQuestions";
 import { formatDuration } from "../lib/analytics";
 import heroBg from "../../assets/training-hero-bg.webp";
-import logo from "../../assets/primary.svg";
+import logo from "../../assets/full_blue.png";
+import { FaStar } from "react-icons/fa6";
+import { SlStar } from "react-icons/sl";
+import { BiSolidStar, BiStar } from "react-icons/bi";
 
 /**
  * /apply — the guarantee-led landing page. Same funnel engine as /pitch (one
@@ -159,7 +162,6 @@ const ApplyVSL = () => {
 
   return (
     <div className="funnel bg-white text-slate-900 antialiased">
-
       {/* 1. Hero — offer headline + VSL + the one form */}
       <section
         className="relative mx-auto px-4 sm:px-6 pt-5 pb-8 md:pb-10 text-center bg-cover bg-center"
@@ -170,41 +172,59 @@ const ApplyVSL = () => {
       >
         <div className="absolute inset-0 bg-white backdrop-blur-[3px] pointer-events-none" />
         <div className="relative">
-          <div className="mb-5 hidden">
+          <div className="mb-5 ">
             <img src={logo} alt="EstateKit Logo" className="h-8 mx-auto" />
           </div>
 
           <div>
             <div className="mx-auto w-fit px-4 sm:px-5 mb-5 rounded-full text-xs sm:text-sm font-medium tracking-wide flex items-center justify-center gap-2 flex-wrap max-w-full">
-              <img src={logo} alt="EstateKit Logo" className="h-5" />
-              <span className="text-amber-400 tracking-wider leading-none text-xl">
-                ★★★★★
+              <span className="text-amber-400 tracking-wider leading-none text-base">
+                <BiSolidStar className="inline-block" />
+                <BiSolidStar className="inline-block" />
+                <BiSolidStar className="inline-block" />
+                <BiSolidStar className="inline-block" />
+                <BiSolidStar className="inline-block" />
               </span>
               <span className="text-base text-gray-600">
-                Trusted by 70+ South African agents &amp; agencies since 2022
+                70+ clients · 650+ seller appointments · Since 2022
               </span>
             </div>
-            <h1 className="font-bold text-4xl sm:text-5xl md:text-6xl leading-tight mb-4 mt-5 max-w-5xl mx-auto capitalize">
+            <div>
+              <div className="mt-7 text-center text-base text-brand font-bold tracking-[0.18em] uppercase">
+                South African Real Estate Agents &amp; Principals
+              </div>
+            </div>
+            <h1 className="font-bold text-3xl sm:text-5xl md:text-6xl leading-tight mb-4 mt-5 max-w-5xl mx-auto capitalize">
               Your first seller{" "}
               <span className="text-brand font-black">
                 {" "}
                 appointment in 7 days
               </span>{" "}
-              then 5 to 15 a month -{" "}
+              then 5 to 15 a month —{" "}
               <span className="text-brand underline decoration-brand font-black underline-offset-2">
                 Or you don't pay
               </span>
             </h1>
 
-            <p className="mx-auto max-w-2xl text-base font-medium text-gray-600 my-7 hidden">
-              Using the{" "}
-              <span className="font-bold">Seller Attraction System</span> we've
-              run across{" "}
-              <span className="font-bold">
-                70+ South African agents / agencies
-              </span>{" "}
-              <span className="italic">~ (for less than R200 per day)</span>
+            <p className="mx-auto max-w-2xl text-base font-medium text-gray-600 my-7">
+              Using our proven{" "}
+              <span className="font-bold">Seller Attraction System</span> for
+              less than <span className="font-bold">R200 a day</span>
             </p>
+
+            {/* Primary CTA — drops them into the application just below. */}
+            <div className="mb-8 mt-2">
+              <button
+                type="button"
+                onClick={handleCtaClick}
+                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2e6a57] px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#357a65] sm:w-auto sm:text-xl"
+              >
+                See If You Qualify →
+              </button>
+              <p className="mt-3 text-sm text-gray-500">
+                No obligation · Takes 2 minutes to apply
+              </p>
+            </div>
           </div>
 
           {/* VSL */}
