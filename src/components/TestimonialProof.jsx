@@ -1,5 +1,16 @@
 import TestimonialImage from "./TestimonialImage";
 
+// Newest WhatsApp proof (added at the top so it leads the wall).
+import juaniSold from "../../assets/juani.png";
+import naudeSold from "../../assets/naude-sold.png";
+import dianeThompson from "../../assets/diane-thompson.png";
+import jannieDreyer from "../../assets/jannie-dreyer.png";
+import zainub from "../../assets/zainub.png";
+import storm from "../../assets/storm.png";
+import sakhile from "../../assets/sakhile-01.png";
+import franko from "../../assets/franko-02.png";
+import naudeReferral from "../../assets/naude-referral.png";
+
 import angie from "../../assets/proof/angie.webp";
 import lebo from "../../assets/lebo.webp";
 import mpho from "../../assets/proof/mpho.webp";
@@ -29,6 +40,42 @@ import test20 from "../../assets/proof/layer-20.webp";
  * the result it shows.
  */
 export const TESTIMONIAL_IMAGES = [
+  {
+    src: juaniSold,
+    alt: "WhatsApp message from Juani, a South African estate agent, reporting a R2.65m home sold just 4 days after listing, sourced from EstateKit",
+  },
+  {
+    src: naudeSold,
+    alt: "WhatsApp message from Naudé Kritzinger confirming he sold one of his EstateKit listings, a R1.4m home in Wonderboom South",
+  },
+  {
+    src: dianeThompson,
+    alt: "Diane Thompson, a South African estate agent, celebrating signing her first mandate from an EstateKit seller lead",
+  },
+  {
+    src: jannieDreyer,
+    alt: "Jannie Dreyer confirming a signed sole mandate and booked appointments from EstateKit seller leads",
+  },
+  {
+    src: zainub,
+    alt: "Estate agent Zainub confirming a signed mandate from an EstateKit seller lead",
+  },
+  {
+    src: storm,
+    alt: "Storm Hargreaves reporting several new listings in progress, all from EstateKit seller leads",
+  },
+  {
+    src: sakhile,
+    alt: "Sakhile Kubheka reporting another new listing from EstateKit leads and asking to keep them coming",
+  },
+  {
+    src: franko,
+    alt: "Franko van Zyl with a new 3-bedroom townhouse listing in Celtisdal, Centurion, from an EstateKit seller lead",
+  },
+  {
+    src: naudeReferral,
+    alt: "Naudé Kritzinger reporting an EstateKit lead in Soshanguve referred to a colleague that turned into a transaction",
+  },
   {
     src: test6,
     alt: "WhatsApp message from Angie, a South African estate agent, reporting 20 seller leads at R10 each",

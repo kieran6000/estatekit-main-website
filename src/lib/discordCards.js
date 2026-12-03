@@ -33,6 +33,8 @@ const PAGE_NAMES = {
   "/pitch": "Pitch",
   "/pitch-vsl": "Pitch (VSL)",
   "/pitch/res": "Pitch (RES)",
+  "/offer": "Offer",
+  "/offer-vsl": "Offer (VSL)",
   "/thank-you": "Thank you",
   "/rebook": "Rebook",
   "/book": "Book",
