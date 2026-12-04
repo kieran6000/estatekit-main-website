@@ -119,11 +119,9 @@ export default function ApplicationWidget({
   // final step — rather than the same line on every step.
   const nextLabel = isLastStep
     ? "See if I qualify"
-    : step === 0
-      ? "Continue"
-      : step >= steps.length - 2
-        ? "Almost there"
-        : "Keep going";
+    : step >= steps.length - 2
+      ? "Almost there"
+      : "Continue";
 
   // Switching an earlier answer can shorten the list (drop the candidate
   // question); keep the pointer in range.
@@ -543,20 +541,6 @@ export default function ApplicationWidget({
                         </p>
                       </div>
                       <div className="col-span-2 w-full mb-4">
-                        <PhoneField
-                          value={form.phone}
-                          onChange={(v) => set("phone", v)}
-                          country={country}
-                          onCountry={(c) => {
-                            setCountry(c);
-                            set("phone", c.dial);
-                          }}
-                          invalid={Boolean(errors.phone)}
-                        />
-                        <ErrorText>{errors.phone}</ErrorText>
-                      </div>
-
-                      <div className="col-span-2 w-full mb-4">
                         <input
                           ref={fieldRef}
                           type="text"
@@ -587,6 +571,20 @@ export default function ApplicationWidget({
                           style={{ borderColor: errors.email ? "#f87171" : LINE }}
                         />
                         <ErrorText>{errors.email}</ErrorText>
+                      </div>
+
+                      <div className="col-span-2 w-full mb-4">
+                        <PhoneField
+                          value={form.phone}
+                          onChange={(v) => set("phone", v)}
+                          country={country}
+                          onCountry={(c) => {
+                            setCountry(c);
+                            set("phone", c.dial);
+                          }}
+                          invalid={Boolean(errors.phone)}
+                        />
+                        <ErrorText>{errors.phone}</ErrorText>
                       </div>
                     </div>
                   )}
