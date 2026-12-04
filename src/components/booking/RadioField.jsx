@@ -1,19 +1,21 @@
-// Themed via CSS variable (index.css) so the choices flip with night mode.
+// Themed via CSS variables (index.css) so the choices flip with night mode.
 const INK = "var(--ek-ink)";
+const LINE = "var(--ek-line)";
 const BLUE = "#1C64F2";
 
 /**
- * One-tap pill choices in place of a dropdown.
+ * One-tap choices as full-width cards.
  *
- * A dropdown is two taps (open, then pick) and hides the options until
- * opened; these show every choice immediately, which is both faster and
- * doubles as social proof of what the other options look like.
+ * A dropdown is two taps (open, then pick) and hides the options until opened;
+ * these show every choice immediately. Each option is a big, obviously
+ * clickable row — a generous tap target with a clear hover and a filled
+ * selected state — rather than a cramped radio-and-label.
  */
 export default function RadioField({ options, value, onChange, invalid }) {
   return (
     <div
       role="radiogroup"
-      className={`flex flex-col gap-1 rounded-lg ${invalid ? "ring-1 ring-red-400" : ""}`}
+      className={`flex flex-col gap-2 ${invalid ? "rounded-lg p-0.5 ring-1 ring-red-400" : ""}`}
     >
       {options.map((o) => {
         const active = o.value === value;
@@ -24,21 +26,25 @@ export default function RadioField({ options, value, onChange, invalid }) {
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.value)}
-            className="flex w-full items-center gap-2.5 rounded-md px-1.5 py-1 text-left text-sm transition-colors hover:bg-[#F3F4F6]"
-            style={{ color: active ? BLUE : INK }}
+            className="flex w-full items-center gap-3 rounded-lg border px-4 py-3 text-left text-sm font-medium transition-colors hover:bg-[#F3F4F6]"
+            style={{
+              color: INK,
+              borderColor: active ? BLUE : LINE,
+              background: active ? "rgba(28,100,242,0.06)" : undefined,
+            }}
           >
             <span
-              className="flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full border"
+              className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border-2 transition-colors"
               style={{ borderColor: active ? BLUE : "#9ca3af" }}
             >
               {active && (
                 <span
-                  className="h-2 w-2 rounded-full"
+                  className="h-2.5 w-2.5 rounded-full"
                   style={{ background: BLUE }}
                 />
               )}
             </span>
-            <span className="flex-1 leading-tight">{o.label}</span>
+            <span className="flex-1 leading-snug">{o.label}</span>
           </button>
         );
       })}

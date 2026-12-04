@@ -115,6 +115,16 @@ export default function ApplicationWidget({
   const current = steps[Math.min(step, steps.length - 1)];
   const isLastStep = step >= steps.length - 1;
 
+  // Progress-aware button copy: momentum on the way through, the payoff on the
+  // final step — rather than the same line on every step.
+  const nextLabel = isLastStep
+    ? "See if I qualify"
+    : step === 0
+      ? "Continue"
+      : step >= steps.length - 2
+        ? "Almost there"
+        : "Keep going";
+
   // Switching an earlier answer can shorten the list (drop the candidate
   // question); keep the pointer in range.
   useEffect(() => {
@@ -647,7 +657,7 @@ export default function ApplicationWidget({
                       }
                       onMouseOut={(e) => (e.currentTarget.style.background = BLUE)}
                     >
-                      See if you qualify
+                      {nextLabel}
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"
