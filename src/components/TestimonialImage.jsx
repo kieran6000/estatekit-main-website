@@ -9,7 +9,7 @@ export default function TestimonialImage({ src, alt, credit }) {
         alt={
           alt ||
           (credit
-            ? `${credit.name} — ${credit.caption}`
+            ? `${credit.name}: ${credit.caption}`
             : "EstateKit client results screenshot")
         }
       />
@@ -21,7 +21,7 @@ export default function TestimonialImage({ src, alt, credit }) {
             className="h-10 w-10 object-cover rounded-full"
           />
           <figcaption className="font-semibold text-gray-700">
-            {credit.name} — {credit.caption}
+            {credit.name}: {credit.caption}
           </figcaption>
         </div>
       )}

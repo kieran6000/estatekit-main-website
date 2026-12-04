@@ -647,7 +647,7 @@ export default function ApplicationWidget({
                       }
                       onMouseOut={(e) => (e.currentTarget.style.background = BLUE)}
                     >
-                      {isLastStep ? "Submit" : "Continue"}
+                      See if you qualify
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         fill="none"

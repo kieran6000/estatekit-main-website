@@ -99,7 +99,7 @@ const Results = () => {
             to="/pitch"
             className="rounded bg-brand px-4 py-2 text-sm font-black uppercase tracking-wide text-white"
           >
-            Check if you qualify
+            See if you qualify
           </Link>
         </div>
       </header>
@@ -215,7 +215,7 @@ const Results = () => {
             to="/pitch"
             className="mt-8 inline-block rounded bg-brand px-8 py-5 text-xl font-black uppercase leading-none tracking-wide text-white transition-opacity hover:opacity-90"
           >
-            Check if you qualify
+            See if you qualify
           </Link>
         </section>
       </main>

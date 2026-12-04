@@ -1,5 +1,6 @@
 import TestimonialVideo from "./TestimonialVideo";
 import bennie from "../../assets/bennie.mp3";
+import bennieThumb from "../../assets/bennie-thumbnail.png";
 import { JUANI_YOUTUBE_ID, SAKHILE_YOUTUBE_ID } from "../config/trainingConfig";
 
 const TESTIMONIALS = [
@@ -7,7 +8,7 @@ const TESTIMONIALS = [
     type: "youtube",
     youtubeId: "RCgG7uPlNKc",
     name: "Naude K.",
-    result: "Spent R3,000 on Ads — One Deal Paid R60,000",
+    result: "Spent R3,000 on Ads, One Deal Paid R60,000",
   },
   {
     type: "wistia",
@@ -37,6 +38,7 @@ const TESTIMONIALS = [
   {
     type: "audio",
     audioSrc: bennie,
+    poster: bennieThumb,
     name: "Bennie B. In Centurion",
     result: "20 Appointments in a single week",
   },

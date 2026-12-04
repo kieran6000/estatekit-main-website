@@ -291,7 +291,7 @@ const PitchVSL = () => {
           onClick={handleCtaClick}
           className="mt-8 inline-block w-11/12 rounded bg-brand px-8 py-5 text-xl font-black uppercase leading-none tracking-wide text-white transition-opacity hover:opacity-90 sm:w-auto"
         >
-          Check if you qualify
+          See if you qualify
         </button>
       </section>
 
