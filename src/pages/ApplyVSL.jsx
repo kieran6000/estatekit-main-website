@@ -296,18 +296,18 @@ const ApplyVSL = () => {
       {/* 6. Testimonial videos / audio */}
       <TestimonialsSection />
 
-<div className="mb-8 mt-2 mx-auto max-w-2xl text-center">
-              <button
-                type="button"
-                onClick={handleCtaClick}
-                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded bg-brand px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-opacity hover:opacity-90 sm:w-auto sm:text-xl"
-              >
-                See If You Qualify <FaArrowRight className="inline-block" />
-              </button>
-              <p className="mt-3 text-sm text-gray-500">
-                No obligation · Takes 2 minutes to apply
-              </p>
-            </div>
+      <div className="mb-8 mt-2 mx-auto max-w-2xl text-center">
+        <button
+          type="button"
+          onClick={handleCtaClick}
+          className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded bg-brand px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-opacity hover:opacity-90 sm:w-auto sm:text-xl"
+        >
+          See If You Qualify <FaArrowRight className="inline-block" />
+        </button>
+        <p className="mt-3 text-sm text-gray-500">
+          No obligation · Takes 2 minutes to apply
+        </p>
+      </div>
       {/* 7. Proof screenshots */}
       <TestimonialProof />
 
