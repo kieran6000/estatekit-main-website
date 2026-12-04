@@ -203,7 +203,7 @@ const Thanks = () => {
 
       {/* Add To Calendar Section */}
       <section
-        className="relative overflow-hidden py-12 sm:py-16 hidden"
+        className="ek-bg-section relative overflow-hidden py-12 sm:py-16 hidden"
         style={{
           backgroundImage: `url(${sectionBg})`,
           backgroundSize: "cover",
@@ -251,7 +251,7 @@ const Thanks = () => {
 
       {/* Confirm Call Section */}
       <section
-        className="relative overflow-hidden py-12 sm:py-16"
+        className="ek-bg-section relative overflow-hidden py-12 sm:py-16"
         style={{
           backgroundImage: `url(${sectionBg})`,
           backgroundSize: "cover",
