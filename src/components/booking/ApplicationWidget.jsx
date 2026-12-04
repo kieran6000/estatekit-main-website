@@ -437,12 +437,12 @@ export default function ApplicationWidget({
 
   return (
     <div
-      className="flex flex-col items-center box-border min-[520px]:pt-14 min-w-full min-[520px]:pb-6 text-left"
+      className="flex flex-col items-center box-border px-4 pt-6 pb-8 min-w-full min-[520px]:px-0 min-[520px]:pt-14 min-[520px]:pb-6 text-left"
       style={{ backgroundColor: "transparent", fontFamily: "Inter, system-ui, sans-serif" }}
     >
       <div className="w-full max-w-[520px] min-[520px]:max-w-[480px] min-[900px]:w-fit min-[900px]:max-w-full">
         <div
-          className="bg-white min-[520px]:border min-[520px]:rounded-lg"
+          className="bg-white border rounded-lg"
           style={{ borderColor: LINE }}
         >
           {/* Step tabs. Hidden on a rebook (one step), and on the apply-only

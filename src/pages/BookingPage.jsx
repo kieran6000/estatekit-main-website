@@ -71,7 +71,8 @@ export default function BookingPage() {
           </h1>
 
           <p className="mx-auto mt-4 max-w-lg text-base font-medium text-gray-600 sm:text-lg">
-            45 minutes with our team. Pick a time below before your area's taken.
+            You're not booked yet. Pick a 45-minute time below to lock it in.
+            We only take one agent per area.
           </p>
         </div>
       )}
