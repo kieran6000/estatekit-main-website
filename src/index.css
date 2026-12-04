@@ -19,7 +19,7 @@
   --ek-field: #f9fafb;
 }
 html.dark .funnel {
-  --ek-ink: #e6edf3;
+  --ek-ink: #ffffff;
   --ek-muted: #9aa7b4;
   --ek-line: #2a3444;
   --ek-page: #0a0f16;
@@ -60,6 +60,7 @@ html.dark .funnel .border-slate-200,
 html.dark .funnel .border-slate-300,
 html.dark .funnel .border-gray-200,
 html.dark .funnel .border-gray-300 { border-color: var(--ek-line) !important; }
+html.dark .funnel .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--ek-line) !important; }
 
 /* Form controls — covers both the themed inputs and the arbitrary
    bg-[#F9FAFB] phone field. Border left alone so focus/error states show. */
@@ -72,14 +73,11 @@ html.dark .funnel textarea {
 html.dark .funnel input::placeholder,
 html.dark .funnel textarea::placeholder { color: #6b7a8c !important; }
 
-/* Partner logos are designed for a light background (several have dark text),
-   so in dark mode they sit on a soft light chip to stay legible rather than
-   vanishing into the page. */
-html.dark .funnel .ek-logo-strip {
-  background-color: #ecebe6;
-  border-color: transparent !important;
-  border-radius: 12px;
-  padding: 10px 14px;
+/* Logo cloud stays dark. The agency logos are mixed light/dark artwork, so in
+   dark mode they render as uniform light marks rather than on a light chip. */
+html.dark .funnel .ek-logo-strip img {
+  filter: brightness(0) invert(1);
+  opacity: 0.82;
 }
 
 /* Light-grey hovers / dropdowns inside the widget */

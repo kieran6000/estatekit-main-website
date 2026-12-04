@@ -19,7 +19,7 @@ import {
 import { formatDuration } from "../lib/analytics";
 import heroBg from "../../assets/training-hero-bg.webp";
 import logo from "../../assets/full_blue.png";
-import { FaStar } from "react-icons/fa6";
+import { FaArrowRight, FaStar } from "react-icons/fa6";
 import { SlStar } from "react-icons/sl";
 import { BiSolidStar, BiStar } from "react-icons/bi";
 
@@ -228,9 +228,9 @@ const ApplyVSL = () => {
               <button
                 type="button"
                 onClick={handleCtaClick}
-                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-opacity hover:opacity-90 sm:w-auto sm:text-xl"
+                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded bg-brand px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-opacity hover:opacity-90 sm:w-auto sm:text-xl"
               >
-                See If You Qualify →
+                See If You Qualify <FaArrowRight className="inline-block" />
               </button>
               <p className="mt-3 text-sm text-gray-500">
                 No obligation · Takes 2 minutes to apply
@@ -245,15 +245,13 @@ const ApplyVSL = () => {
             </div>
           )}
 
-          {/* Proof strip, right above the application. */}
+          {/* Proof strip, right above the application. One panel with dividers
+              rather than four separate cards — less for the eye to process. */}
           <div className="mx-auto mb-6 max-w-4xl">
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <div className="grid grid-cols-2 divide-x divide-y divide-slate-200 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 sm:grid-cols-4 sm:divide-y-0">
               {APPLY_STATS.map((s) => (
-                <div
-                  key={s.figure}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center"
-                >
-                  <div className="text-2xl font-black leading-none text-amber-400 sm:text-3xl md:text-4xl">
+                <div key={s.figure} className="px-4 py-5 text-center">
+                  <div className="text-2xl font-black leading-none text-brand sm:text-3xl md:text-4xl">
                     {s.figure}
                   </div>
                   <div className="mt-2 text-xs leading-snug text-slate-600 sm:text-sm">
