@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { FaPlay, FaPause } from 'react-icons/fa'
 import WistiaPlayer from './WistiaPlayer'
 import YouTubePlayer from './YouTubePlayer'
 
@@ -41,8 +42,9 @@ export default function TestimonialVideo({ type = 'wistia', mediaId, youtubeId, 
 }
 
 /**
- * An audio testimonial dressed as a video card: the agent's photo fills a 16:9
- * frame with a play button over it, and tapping it plays the clip in place.
+ * An audio testimonial dressed exactly like the YouTube card: the agent's
+ * poster fills a 16:9 frame with the same play button over it, so the wall of
+ * testimonials reads as one consistent set. Tapping it plays the clip in place.
  */
 function AudioCard({ src, poster, title }) {
   const audioRef = useRef(null)
@@ -65,26 +67,22 @@ function AudioCard({ src, poster, title }) {
       type="button"
       onClick={toggle}
       aria-label={playing ? `Pause testimonial from ${title}` : `Play testimonial from ${title}`}
-      className="group relative block aspect-video w-full overflow-hidden rounded-lg bg-slate-900"
+      className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-black"
     >
       {poster && (
         <img
+          className="w-full h-full object-cover"
           src={poster}
           alt={title}
-          className="absolute inset-0 h-full w-full object-cover"
+          loading="lazy"
         />
       )}
-      <span className="absolute inset-0 flex items-center justify-center bg-black/30 transition-colors group-hover:bg-black/40">
-        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 shadow-lg transition-transform group-hover:scale-105 md:h-20 md:w-20">
+      <span className="absolute inset-0 flex items-center justify-center">
+        <span className="flex h-14 w-20 items-center justify-center rounded-lg bg-black/50 backdrop-blur-[1px] shadow-lg transition-colors group-hover:bg-black/70">
           {playing ? (
-            <svg viewBox="0 0 24 24" fill="#1f2a37" className="h-7 w-7 md:h-8 md:w-8" aria-hidden="true">
-              <rect x="6" y="5" width="4" height="14" rx="1" />
-              <rect x="14" y="5" width="4" height="14" rx="1" />
-            </svg>
+            <FaPause className="text-white text-2xl drop-shadow" />
           ) : (
-            <svg viewBox="0 0 24 24" fill="#1f2a37" className="ml-1 h-7 w-7 md:h-8 md:w-8" aria-hidden="true">
-              <path d="M8 5v14l11-7z" />
-            </svg>
+            <FaPlay className="text-white text-2xl drop-shadow" />
           )}
         </span>
       </span>

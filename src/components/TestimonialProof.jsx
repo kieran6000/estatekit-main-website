@@ -92,7 +92,7 @@ export const TESTIMONIAL_IMAGES = [
 ];
 
 export default function TestimonialProof({
-  heading = "Agents in your area using this system are getting results like these RIGHT NOW...",
+  heading = "What our clients are sending us this month",
 }) {
   return (
     <section className="max-w-4xl px-4 sm:px-6 mx-auto mb-12 mt-12">
