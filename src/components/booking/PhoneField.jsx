@@ -19,6 +19,10 @@ export const COUNTRIES = [
   { code: "au", name: "Australia", dial: "+61", flag: au },
 ];
 
+// Themed via CSS variable so the field matches the name/email inputs in both
+// light and dark (previously a hardcoded light border that stood out in dark).
+const LINE = "var(--ek-line)";
+
 /**
  * Phone input with a country dropdown pinned inside the field, matching the
  * reference widget's layout: flag + caret sit over the input's left padding
@@ -47,11 +51,8 @@ export default function PhoneField({ value, onChange, country, onCountry, invali
         placeholder="Phone number here"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border-2 text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors ${
-          invalid
-            ? "border-red-400"
-            : "border-[#d1d5db] focus:border-[#1C64F2]"
-        }`}
+        className="w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors"
+        style={{ borderColor: invalid ? "#f87171" : LINE }}
       />
 
       <button

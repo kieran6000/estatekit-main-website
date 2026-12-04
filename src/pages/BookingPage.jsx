@@ -5,7 +5,7 @@ import { usePageMeta } from "../hooks/usePageMeta";
 import { useNightMode } from "../hooks/useNightMode";
 import { recallLead } from "../lib/rememberedLead";
 import logo from "../../assets/full_blue.png";
-import { BiSolidStar } from "react-icons/bi";
+import { FaCheck } from "react-icons/fa";
 
 /**
  * /book — the second step of the split funnel: the calendar on its own.
@@ -56,34 +56,22 @@ export default function BookingPage() {
       style={{ backgroundColor: "var(--ek-page)" }}
     >
       {known && (
-        <div className="px-4 pt-10 pb-4 text-center">
+        <div className="px-4 pt-10 pb-6 text-center">
           <img src={logo} alt="EstateKit" className="mx-auto h-8" />
 
-          <div className="mx-auto mt-5 flex w-fit max-w-full flex-wrap items-center justify-center gap-2">
-            <span className="text-base leading-none tracking-wider text-amber-400">
-              <BiSolidStar className="inline-block" />
-              <BiSolidStar className="inline-block" />
-              <BiSolidStar className="inline-block" />
-              <BiSolidStar className="inline-block" />
-              <BiSolidStar className="inline-block" />
-            </span>
-            <span className="text-sm text-gray-600 sm:text-base">
-              70+ clients · 650+ seller appointments · Since 2022
-            </span>
+          {/* The 'you qualified' moment — confirms they passed before the ask,
+              so booking reads as "I got accepted", not "another form". */}
+          <div className="mx-auto mt-6 flex w-fit items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-1.5 text-sm font-bold text-emerald-500">
+            <FaCheck className="text-xs" />
+            You're a fit{lead.firstName ? `, ${lead.firstName}` : ""}
           </div>
 
-          <div className="mt-7 text-base font-bold uppercase tracking-[0.18em] text-brand">
-            Last Step
-          </div>
-
-          <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold capitalize leading-tight text-slate-900 sm:text-4xl md:text-5xl">
+          <h1 className="mx-auto mt-5 max-w-2xl text-2xl font-extrabold capitalize leading-tight text-slate-900 sm:text-3xl md:text-4xl">
             Lock In Your <span className="text-brand">Strategy Call</span>
-            {lead.firstName ? `, ${lead.firstName}` : ""}
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base font-medium text-gray-600">
-            45 minutes with our team. Pick a time below, and we'll map exactly
-            what your first 7 days would look like in your market.
+          <p className="mx-auto mt-4 max-w-lg text-base font-medium text-gray-600 sm:text-lg">
+            45 minutes with our team. Pick a time below before your area's taken.
           </p>
         </div>
       )}
