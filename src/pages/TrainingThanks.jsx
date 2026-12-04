@@ -23,13 +23,6 @@ import test6 from "../../assets/Layer 6.png";
 import test7 from "../../assets/Layer 7.png";
 import test8 from "../../assets/Layer 8.png";
 import test9 from "../../assets/Layer 9.png";
-import test11 from "../../assets/layer 11.png";
-import test12 from "../../assets/layer 12.png";
-import test13 from "../../assets/layer 13.png";
-import test14 from "../../assets/layer 14.png";
-import test15 from "../../assets/layer 15.png";
-import test16 from "../../assets/layer 16.png";
-import test17 from "../../assets/layer 17.png";
 import test18 from "../../assets/layer 18.png";
 import test19 from "../../assets/layer 19.png";
 import test20 from "../../assets/Layer 20.png";
@@ -84,13 +77,6 @@ const TESTIMONIAL_IMAGES = [
   { src: test20 },
   { src: test19 },
   { src: test18 },
-  { src: test17 },
-  { src: test16 },
-  { src: test15 },
-  { src: test14 },
-  { src: test13 },
-  { src: test12 },
-  { src: test11 },
   { src: test1 },
   { src: test3 },
   {
