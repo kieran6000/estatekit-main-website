@@ -26,12 +26,7 @@ export const COUNTRIES = [
  */
 export default function PhoneField({ value, onChange, country, onCountry, invalid }) {
   const [open, setOpen] = useState(false);
-  const [touched, setTouched] = useState(false);
   const wrapRef = useRef(null);
-
-  // Nudges the eye to the first field, and stops the moment they engage —
-  // a hint that keeps pulsing after you've started is just noise.
-  const idle = !touched && !invalid && value.trim() === country.dial;
 
   useEffect(() => {
     if (!open) return;
@@ -51,16 +46,12 @@ export default function PhoneField({ value, onChange, country, onCountry, invali
         autoComplete="tel"
         placeholder="Phone number here"
         value={value}
-        onFocus={() => setTouched(true)}
-        onChange={(e) => {
-          setTouched(true);
-          onChange(e.target.value);
-        }}
+        onChange={(e) => onChange(e.target.value)}
         className={`w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border-2 text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors ${
           invalid
             ? "border-red-400"
             : "border-[#d1d5db] focus:border-[#1C64F2]"
-        } ${idle ? "ek-phone-hint" : ""}`}
+        }`}
       />
 
       <button
@@ -113,18 +104,6 @@ export default function PhoneField({ value, onChange, country, onCountry, invali
           ))}
         </ul>
       )}
-
-      <style>{`
-        @keyframes ekPhoneHint {
-          0%, 100% { border-color: #d1d5db; box-shadow: 0 0 0 0 rgba(28,100,242,0); }
-          50%      { border-color: #1C64F2; box-shadow: 0 0 0 3px rgba(28,100,242,.12); }
-        }
-        .ek-phone-hint { animation: ekPhoneHint 2.2s ease-in-out infinite; }
-        .ek-phone-hint:focus { animation: none; }
-        @media (prefers-reduced-motion: reduce) {
-          .ek-phone-hint { animation: none; border-color: #1C64F2; }
-        }
-      `}</style>
     </div>
   );
 }

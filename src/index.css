@@ -87,6 +87,14 @@ html.dark .funnel [role="listbox"] { background-color: var(--ek-panel) !importan
   box-shadow: none !important;
 }
 
+/* …but the funnel's form fields get a clear focus ring, so the active field
+   actually stands out instead of sitting flat. */
+.funnel input:focus,
+.funnel textarea:focus {
+  border-color: #1c64f2 !important;
+  box-shadow: 0 0 0 3px rgba(28, 100, 242, 0.18) !important;
+}
+
 /* 16:9 video wrapper */
 .video-wrap {
   position: relative;
