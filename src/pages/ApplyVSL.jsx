@@ -23,6 +23,17 @@ import { FaStar } from "react-icons/fa6";
 import { SlStar } from "react-icons/sl";
 import { BiSolidStar, BiStar } from "react-icons/bi";
 
+/** The four-up proof strip above the application. */
+const APPLY_STATS = [
+  { figure: "70+", label: "SA agents and principals helped since 2022" },
+  { figure: "650+", label: "Seller appointments booked for clients" },
+  { figure: "7 Days", label: "To your first seller appointment" },
+  {
+    figure: "Limited",
+    label: "Spots per area, so you don't compete with another client",
+  },
+];
+
 /**
  * /apply — the guarantee-led landing page. Same funnel engine as /pitch (one
  * ApplicationWidget, same reporting), but the copy leads with the offer and
@@ -217,7 +228,7 @@ const ApplyVSL = () => {
               <button
                 type="button"
                 onClick={handleCtaClick}
-                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#2e6a57] px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-colors hover:bg-[#357a65] sm:w-auto sm:text-xl"
+                className="hero-cta inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-10 py-5 text-lg font-black uppercase tracking-wide text-white shadow-lg transition-opacity hover:opacity-90 sm:w-auto sm:text-xl"
               >
                 See If You Qualify →
               </button>
@@ -233,6 +244,25 @@ const ApplyVSL = () => {
               <WistiaPlayer mediaId="z6oqli7c8o" />
             </div>
           )}
+
+          {/* Proof strip, right above the application. */}
+          <div className="mx-auto mb-6 max-w-4xl">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+              {APPLY_STATS.map((s) => (
+                <div
+                  key={s.figure}
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-5 text-center"
+                >
+                  <div className="text-2xl font-black leading-none text-amber-400 sm:text-3xl md:text-4xl">
+                    {s.figure}
+                  </div>
+                  <div className="mt-2 text-xs leading-snug text-slate-600 sm:text-sm">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
           <section ref={inlineRef} id="qualify" className="scroll-mt-6 sm:px-6">
             <ApplicationWidget

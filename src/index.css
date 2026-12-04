@@ -19,15 +19,13 @@
   --ek-field: #f9fafb;
 }
 html.dark .funnel {
-  --ek-ink: #ffffff;
+  --ek-ink: #e6edf3;
   --ek-muted: #9aa7b4;
-  --ek-line: #2b2e27;
-  /* One flat dark background for the page AND the embed, so the widget no
-     longer reads as a darker rectangle sitting on a lighter page. */
-  --ek-page: #111310;
-  --ek-panel: #111310;
-  --ek-panel-2: #1a1c17;
-  --ek-field: #20221c;
+  --ek-line: #2a3444;
+  --ek-page: #0a0f16;
+  --ek-panel: #121a24;
+  --ek-panel-2: #0e151e;
+  --ek-field: #1a2431;
   background-color: var(--ek-page);
   color: var(--ek-ink);
   color-scheme: dark;
@@ -40,7 +38,7 @@ html.dark .funnel .bg-slate-100,
 html.dark .funnel .bg-gray-50,
 html.dark .funnel .bg-gray-100 { background-color: var(--ek-panel-2) !important; }
 html.dark .funnel .bg-slate-900,
-html.dark .funnel .bg-blue-950 { background-color: #0a0b08 !important; }
+html.dark .funnel .bg-blue-950 { background-color: #070b11 !important; }
 
 /* Text */
 html.dark .funnel .text-black,
