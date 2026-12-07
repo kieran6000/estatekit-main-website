@@ -84,6 +84,29 @@ html.dark .funnel [role="radio"]:hover,
 html.dark .funnel [role="option"]:hover { background-color: rgba(255, 255, 255, 0.06) !important; }
 html.dark .funnel [role="listbox"] { background-color: var(--ek-panel) !important; }
 
+/* The application / booking embed stays light even when the page goes dark at
+   night, so the form itself is always a clean light card. Re-assert the light
+   tokens for the embed subtree (the var-based overrides then resolve light),
+   and undo the few hardcoded dark rules inside it. */
+html.dark .funnel .ek-embed-light {
+  --ek-ink: rgb(31, 42, 55);
+  --ek-muted: rgba(31, 42, 55, 0.733);
+  --ek-line: rgb(209, 213, 219);
+  --ek-panel: #ffffff;
+  --ek-panel-2: #f8fafc;
+  --ek-field: #f9fafb;
+  color-scheme: light;
+}
+html.dark .funnel .ek-embed-light .text-slate-800,
+html.dark .funnel .ek-embed-light .text-slate-700,
+html.dark .funnel .ek-embed-light .text-gray-800,
+html.dark .funnel .ek-embed-light .text-gray-700 { color: #374151 !important; }
+html.dark .funnel .ek-embed-light .text-slate-400 { color: #94a3b8 !important; }
+html.dark .funnel .ek-embed-light input::placeholder,
+html.dark .funnel .ek-embed-light textarea::placeholder { color: #9ca3af !important; }
+html.dark .funnel .ek-embed-light [role="radio"]:hover,
+html.dark .funnel .ek-embed-light [role="option"]:hover { background-color: #f3f4f6 !important; }
+
 /* Kill all focus styles */
 *,
 *:focus,

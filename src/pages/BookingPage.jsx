@@ -56,7 +56,7 @@ export default function BookingPage() {
       style={{ backgroundColor: "var(--ek-page)" }}
     >
       {known && (
-        <div className="px-4 pt-10 pb-6 text-center">
+        <div className="px-4 pt-10 text-center">
           <img src={logo} alt="EstateKit" className="mx-auto h-8" />
 
           {/* The 'you qualified' moment — confirms they passed before the ask,
@@ -66,13 +66,13 @@ export default function BookingPage() {
             You're a fit{lead.firstName ? `, ${lead.firstName}` : ""}
           </div>
 
-          <h1 className="mx-auto mt-5 max-w-2xl text-2xl font-extrabold capitalize leading-tight text-slate-900 sm:text-3xl md:text-4xl">
+          <h1 className="mx-auto mt-5 max-w-4xl text-4xl font-extrabold capitalize leading-tight text-slate-900 sm:text-5xl">
             Lock In Your <span className="text-brand">Strategy Call</span>
           </h1>
 
-          <p className="mx-auto mt-4 max-w-lg text-base font-medium text-gray-600 sm:text-lg">
-            You're not booked yet. Pick a 45-minute time below to lock it in.
-            We only take one agent per area.
+          <p className="mx-auto mt-4 max-w-xl text-base font-medium text-gray-600 sm:text-lg">
+            You're not booked yet. Pick a time below, and we'll map exactly what
+            your first 7 days would look like in your market.
           </p>
         </div>
       )}
