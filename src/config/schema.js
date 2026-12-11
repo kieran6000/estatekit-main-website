@@ -30,9 +30,25 @@ export const AUTHOR_REF = {
 };
 
 /**
+ * Public profiles that prove EstateKit is one real, consistent entity.
+ * Every URL here feeds `sameAs` below; search and AI use them to merge the
+ * brand's mentions across the web into a single, trusted entity rather than
+ * a name that collides with the dozens of unrelated "estate" products.
+ *
+ * TODO(kieran): paste the real, live URLs — LinkedIn company page, Instagram,
+ * YouTube, Facebook page, Google Business Profile. An empty list here is a
+ * direct E-E-A-T / entity-disambiguation leak, so this is worth doing by hand.
+ */
+export const BRAND_SAME_AS = [];
+
+/**
  * The business itself, as schema.org sees it. Shares its @id with the
  * Organization node on /results, so search engines merge the two rather
  * than reading them as different companies.
+ *
+ * logo is a raster PNG (public/logo.png), not the SVG favicon: Google only
+ * uses a raster image for the Organization logo rich result, so an SVG there
+ * yields no logo at all.
  */
 export const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -40,9 +56,39 @@ export const ORGANIZATION_SCHEMA = {
   "@id": `${SITE_URL}/#organization`,
   name: "EstateKit",
   url: SITE_URL,
-  logo: `${SITE_URL}/favicon.svg`,
+  logo: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/logo.png`,
+    width: 626,
+    height: 168,
+  },
   description:
     "Done-for-you Meta ads, seller lead funnels and CRM nurture for South African residential estate agents.",
+  foundingDate: "2022",
   areaServed: { "@type": "Country", name: "South Africa" },
+  knowsAbout: [
+    "Facebook advertising for estate agents",
+    "Seller lead generation",
+    "Real estate CRM follow-up",
+    "Meta Housing Special Ad Category",
+  ],
   founder: AUTHOR_REF,
+  ...(BRAND_SAME_AS.length ? { sameAs: BRAND_SAME_AS } : {}),
+};
+
+/**
+ * The site as an entity, pointing back at the organisation as its publisher.
+ * Injected on every page (see App.jsx) so a crawler landing anywhere can tie
+ * the page -> the site -> the business. No SearchAction: the site has no
+ * site-wide search endpoint, and claiming one that 404s would be worse than
+ * omitting it.
+ */
+export const WEBSITE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_URL}/#website`,
+  url: SITE_URL,
+  name: "EstateKit",
+  inLanguage: "en-ZA",
+  publisher: { "@id": `${SITE_URL}/#organization` },
 };

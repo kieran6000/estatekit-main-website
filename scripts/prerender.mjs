@@ -59,8 +59,12 @@ const safeJson = (v) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/>/g,
 
 const fileFor = (route) => (route === "/" ? "index.html" : `${route.slice(1)}.html`);
 
+const DEFAULT_OG_IMAGE = `${SITE}/og-cover.png`;
+
 function headTags({ meta, jsonLd }, route) {
   if (!meta) throw new Error(`${route} rendered without calling usePageMeta, so it has no title or description`);
+  // Mirrors usePageMeta: every page gets a share image, its own or the default.
+  const ogImage = meta.image || DEFAULT_OG_IMAGE;
   const tags = [
     `<title>${escText(meta.title)}</title>`,
     `<meta name="description" content="${escAttr(meta.description)}" />`,
@@ -70,16 +74,12 @@ function headTags({ meta, jsonLd }, route) {
     `<meta property="og:description" content="${escAttr(meta.description)}" />`,
     `<meta property="og:url" content="${escAttr(meta.url)}" />`,
     `<meta property="og:type" content="${escAttr(meta.type)}" />`,
-    `<meta name="twitter:card" content="${meta.image ? "summary_large_image" : "summary"}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${escAttr(meta.title)}" />`,
     `<meta name="twitter:description" content="${escAttr(meta.description)}" />`,
+    `<meta property="og:image" content="${escAttr(ogImage)}" />`,
+    `<meta name="twitter:image" content="${escAttr(ogImage)}" />`,
   ];
-  if (meta.image) {
-    tags.push(
-      `<meta property="og:image" content="${escAttr(meta.image)}" />`,
-      `<meta name="twitter:image" content="${escAttr(meta.image)}" />`,
-    );
-  }
   for (const [id, schema] of Object.entries(jsonLd)) {
     tags.push(`<script type="application/ld+json" id="${escAttr(id)}">${safeJson(schema)}</script>`);
   }
