@@ -65,6 +65,14 @@ export default function ApplicationWidget({
    * Leave null for the original one-page apply-and-book layout.
    */
   bookingPath = null,
+  /**
+   * The qualifying answers (id -> value map) carried over from a prior step.
+   * Used by /book, which runs in the rebookFor layout but is really the second
+   * half of a fresh application: the answers were collected on /apply and must
+   * ride along so the booking and the lead both keep them. A genuine /rebook
+   * leaves this null — there are no fresh answers to re-attach.
+   */
+  seedAnswers = null,
 }) {
   // The application walks one field at a time (Hicks's law): contact, then
   // email, then one qualifying question per step, with Back/Continue. `done`
@@ -79,7 +87,12 @@ export default function ApplicationWidget({
       : "",
     email: rebookFor?.email || "",
   });
-  const [answers, setAnswers] = useState({});
+  // Seeded on /book with the answers carried from /apply, so the booking and
+  // the lead keep them; empty everywhere else (one-page flow fills it live, a
+  // genuine rebook has none).
+  const [answers, setAnswers] = useState(() =>
+    seedAnswers && typeof seedAnswers === "object" ? seedAnswers : {},
+  );
   const [errors, setErrors] = useState({});
   const [date, setDate] = useState(null);
   const [slot, setSlot] = useState(null);
@@ -332,6 +345,10 @@ export default function ApplicationWidget({
           name: contact.name,
           email: contact.email,
           phone: contact.phone,
+          // Carried to the booking step so the answers survive the hop —
+          // without this /book writes the booking and re-writes the lead with
+          // no qualifying answers at all.
+          answers,
         });
         // They've applied, so they are a real lead, not a drop-off — stop the
         // exit handler before we navigate away.
@@ -402,8 +419,10 @@ export default function ApplicationWidget({
         name: form.fullName.trim(),
         email: form.email.trim(),
         phone: form.phone.trim(),
-        // A rebook never re-asks the questions, so there is nothing to score.
-        answers: rebookFor ? [] : toFormAnswers(scored.breakdown),
+        // Scored from the answer map, which is seeded on /book and filled live
+        // on the one-page flow. A genuine rebook has an empty map, so this is
+        // empty there — nothing to re-ask — without a rebookFor special-case.
+        answers: toFormAnswers(scored.breakdown),
         // When the window was full this slot was offered as overflow; the flag
         // lets booking-create accept it as the 2nd booking an extra closer takes.
         overflow: match.overflow,

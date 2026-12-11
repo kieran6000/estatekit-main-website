@@ -43,6 +43,21 @@ export default function BookingPage() {
   // a cold visit, so show the whole apply-and-book widget as a fallback.
   const known = Boolean(lead.firstName || lead.phone || lead.email);
 
+  // The qualifying answers /apply saved on this device, re-attached so the
+  // booking and the lead keep them through the second step. Only used when
+  // they belong to this same applicant — a guard against a stale save from a
+  // different person on a shared device.
+  const seedAnswers = useMemo(() => {
+    const saved = recallLead();
+    const map = saved?.answers;
+    if (!map || typeof map !== "object" || !Object.keys(map).length) return null;
+    const tail = (v) => String(v || "").replace(/\D/g, "").slice(-9);
+    const samePhone = tail(saved.phone).length >= 7 && tail(saved.phone) === tail(lead.phone);
+    const sameEmail =
+      Boolean(saved.email) && saved.email.toLowerCase() === lead.email.toLowerCase();
+    return samePhone || sameEmail ? map : null;
+  }, [lead]);
+
   usePageMeta({
     title: "Book your strategy call | EstateKit",
     description: "Pick a time for your EstateKit strategy call.",
@@ -97,6 +112,7 @@ export default function BookingPage() {
           )
         }
         rebookFor={known ? lead : null}
+        seedAnswers={known ? seedAnswers : null}
         {...reporting}
       />
     </div>

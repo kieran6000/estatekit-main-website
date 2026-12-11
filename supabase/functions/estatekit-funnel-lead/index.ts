@@ -221,6 +221,12 @@ Deno.serve(async (req: Request) => {
     if (typeof v === "string" && v.trim()) attribution[key] = v.slice(0, 200);
   }
 
+  // The qualifying answers, if any arrived. A second write for the same lead
+  // (the booking step, or a rebooking) can legitimately carry none — and when
+  // it does, it must NOT blank out the answers the first write already stored.
+  // So an empty array is dropped from the UPDATE below rather than written.
+  const incomingAnswers = Array.isArray(body.formAnswers) ? body.formAnswers : [];
+
   const booked = typeof body.startsAt === "string" && body.startsAt.length > 0
     ? new Date(body.startsAt)
     : null;
@@ -235,7 +241,7 @@ Deno.serve(async (req: Request) => {
     name,
     phone,
     email: body.email?.trim() || null,
-    form_answers: body.formAnswers ?? [],
+    form_answers: incomingAnswers,
     attribution,
     fb_ad_id: attribution.ad_id ?? null,
     quality: body.disqualified ? "weak" : "good",
@@ -306,10 +312,18 @@ Deno.serve(async (req: Request) => {
     return json({ id: existing.id, updated: true, noteOnly: true });
   }
 
-  const result = existing
-    ? await db.from("leads").update(row).eq("id", existing.id).select("id")
-      .single()
-    : await db.from("leads").insert(row).select("id").single();
+  // On update, never overwrite stored answers with an empty set: the booking
+  // step and rebookings carry no answers, and the first write already saved
+  // them. On insert the (possibly empty) default stands as the starting value.
+  let result;
+  if (existing) {
+    const updateRow: Record<string, unknown> = { ...row };
+    if (incomingAnswers.length === 0) delete updateRow.form_answers;
+    result = await db.from("leads").update(updateRow).eq("id", existing.id)
+      .select("id").single();
+  } else {
+    result = await db.from("leads").insert(row).select("id").single();
+  }
 
   if (result.error || !result.data) {
     console.error("funnel lead write failed", result.error);
