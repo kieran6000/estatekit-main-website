@@ -58,7 +58,7 @@ export default function Hero() {
                 <Stars size={15} />
                 <span className="font-bold text-sm text-white">4.7 Rating</span>
                 <span className="text-slate-300 text-sm">
-                  · Trusted by <strong className="text-white">30+</strong> Real
+                  · Trusted by <strong className="text-white">70+</strong> Real
                   Estate Agents
                 </span>
               </div>

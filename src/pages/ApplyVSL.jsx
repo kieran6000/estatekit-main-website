@@ -22,6 +22,8 @@ import logo from "../../assets/full_blue.png";
 import { FaArrowRight, FaStar } from "react-icons/fa6";
 import { SlStar } from "react-icons/sl";
 import { BiSolidStar, BiStar } from "react-icons/bi";
+import IntakeBar from "../components/IntakeBar";
+import { INTAKE_SEATS, INTAKE_YEAR } from "../lib/intake";
 
 /** The four-up proof strip above the application. */
 const APPLY_STATS = [
@@ -165,7 +167,7 @@ const ApplyVSL = () => {
   usePageMeta({
     title: "Guaranteed Seller Appointments or You Don't Pay | EstateKit",
     description:
-      "We book South African estate agents their first seller appointment within 7 days, then 5 to 15 a month, for under R200 a day — or you don't pay. One agent per area.",
+      "We book South African estate agents their first seller appointment within 7 days, then 5 to 15 a month, for under R200 a day, or you don't pay. One agent per area.",
     // /apply-vsl is /apply plus the video; one canonical so search indexes a
     // single page.
     path: "/apply",
@@ -173,6 +175,7 @@ const ApplyVSL = () => {
 
   return (
     <div className="funnel bg-white text-slate-900 antialiased">
+      <IntakeBar />
       {/* 1. Hero — offer headline + VSL + the one form */}
       <section
         className="relative mx-auto px-4 sm:px-6 pt-5 pb-8 md:pb-10 text-center bg-cover bg-center"
@@ -211,7 +214,7 @@ const ApplyVSL = () => {
                 {" "}
                 appointment in 7 days
               </span>{" "}
-              then 5 to 15 a month —{" "}
+              then 5 to 15 a month.{" "}
               <span className="text-brand underline decoration-brand font-black underline-offset-2">
                 Or you don't pay
               </span>
@@ -267,8 +270,9 @@ const ApplyVSL = () => {
               title="Apply For Your Market"
               description={
                 <p>
-                  See if you qualify — and if your area is still open. We only
-                  take <strong>one agent per area</strong>.
+                  We're taking <strong>{INTAKE_SEATS} new agents for {INTAKE_YEAR}</strong>,
+                  and only <strong>one per area</strong>. See if yours is still
+                  open. Start now, or lock your area and launch in January.
                 </p>
               }
               bookingPath="/book"
@@ -317,8 +321,8 @@ const ApplyVSL = () => {
           If you're listing at least 1 property a month
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-slate-300">
-          Tap below to see if you qualify, and if your area's still open. We
-          only take one agent per area.
+          Tap below to see if your area's still open. We only take one agent
+          per area, and {INTAKE_SEATS} new agents for {INTAKE_YEAR}.
         </p>
         <button
           type="button"

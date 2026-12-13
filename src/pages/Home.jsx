@@ -1,5 +1,6 @@
 import { usePageMeta } from "../hooks/usePageMeta";
 import Nav from "../components/home/Nav";
+import IntakeBar from "../components/IntakeBar";
 import Hero from "../components/home/Hero";
 import Brokerages from "../components/home/Brokerages";
 import SocialProof from "../components/SocialProof";
@@ -26,6 +27,7 @@ export default function Home() {
 
   return (
     <div className="font-[Montserrat,sans-serif] antialiased bg-white text-slate-900">
+      <IntakeBar />
       <Nav />
       <Hero />
       <SocialProof />

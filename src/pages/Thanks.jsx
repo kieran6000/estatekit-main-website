@@ -11,6 +11,7 @@ import TestimonialVideo from "../components/TestimonialVideo";
 import calaccept from "../../assets/calaccept.webp";
 import sectionBg from "../../assets/section-bg.jpg";
 import logo from "../../assets/primary.svg";
+import { INTAKE_SEATS, INTAKE_YEAR } from "../lib/intake";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -20,20 +21,20 @@ const BENEFITS = [
   "Customized strategy. Scripts, ad funnels, and a CRM… all built for you",
   "Done-for-you CRM, custom landing pages, high-converting templates, and full video ad editing",
   "Follow-up & nurture strategies that convert cold & long term leads into closed deals",
-  "Bi-Weekly strategy & support calls with the team—plus an invite-only community",
+  "Bi-Weekly strategy & support calls with the team, plus an invite-only community",
 ];
 
 const FOR = [
-  "Experienced residential realtors closing 6+ deals/year—OR new agents ready to go ALL-IN on their real estate career.",
+  "Experienced residential realtors closing 6+ deals/year, OR new agents ready to go ALL-IN on their real estate career.",
   `Realtors tired of the "marketing hamster wheel" of chasing bad leads or wondering if next month will be dry.`,
   "Realtors committed to showing up, closing, and willing to execute proven systems (no ego, no coasting).",
   "Realtors ready to build habits before results and stay consistent.",
 ];
 
 const NOT_FOR = [
-  "Anyone looking for overnight results (we test, optimize, and book what works—no magic fixes).",
+  "Anyone looking for overnight results (we test, optimize, and book what works, no magic fixes).",
   "Anyone that is not ready to invest in their business or follow a repeatable process.",
-  `Anyone treating real estate as a "side hustle" or hoping for handouts—this requires hunger and execution.`,
+  `Anyone treating real estate as a "side hustle" or hoping for handouts. This requires hunger and execution.`,
 ];
 
 const BREAKOUTS = [
@@ -190,6 +191,11 @@ const Thanks = () => {
         </h1>
         <p className="text-2xl font-medium text-gray-800">
           Are Inside This Video
+        </p>
+        <p className="mt-4 max-w-xl mx-auto text-base text-gray-600">
+          Your area is held for you until our call. We're only taking{" "}
+          <strong>{INTAKE_SEATS} new agents for {INTAKE_YEAR}</strong>, one per
+          area, so if the time stops working, move it rather than miss it.
         </p>
       </section>
 
