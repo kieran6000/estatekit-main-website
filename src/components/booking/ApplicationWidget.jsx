@@ -100,6 +100,8 @@ export default function ApplicationWidget({
     seedAnswers && typeof seedAnswers === "object" ? seedAnswers : {},
   );
   const [errors, setErrors] = useState({});
+  // Optional extra invitees (a partner, a principal), as typed.
+  const [guestsText, setGuestsText] = useState("");
   const [date, setDate] = useState(null);
   const [slot, setSlot] = useState(null);
   const [slots, setSlots] = useState({});
@@ -403,6 +405,17 @@ export default function ApplicationWidget({
     const match = (slots[date] || []).find((s) => s.label === slot);
     if (!match) return;
 
+    const guestList = parseGuests(guestsText, form.email);
+    if (guestList.invalid.length) {
+      setBooking({
+        busy: false,
+        error: `Check the guest email${guestList.invalid.length > 1 ? "s" : ""}: ${guestList.invalid.join(", ")}`,
+        done: null,
+      });
+      return;
+    }
+    const guests = guestList.valid;
+
     setBooking({ busy: true, error: null, done: null });
     // Set synchronously, before the first write: the redirect below fires
     // pagehide before React has committed, and a booked lead must not also be
@@ -421,6 +434,7 @@ export default function ApplicationWidget({
         start: match.start,
         form,
         answers,
+        guests,
       });
       // onBook resolves to Promise.all([card, leadWrite]); the lead write's
       // response carries the id. Fall back gracefully to either shape.
@@ -445,6 +459,7 @@ export default function ApplicationWidget({
         // When the window was full this slot was offered as overflow; the flag
         // lets booking-create accept it as the 2nd booking an extra closer takes.
         overflow: match.overflow,
+        guests,
       });
 
       setBooking({ busy: false, error: null, done: result });
@@ -471,7 +486,7 @@ export default function ApplicationWidget({
       exitSent.current = false;
       setBooking({ busy: false, error: err.message, done: null });
     }
-  }, [slots, date, slot, form, answers, onBook, rebookFor]);
+  }, [slots, date, slot, form, answers, onBook, rebookFor, guestsText]);
 
   return (
     <div
@@ -771,6 +786,11 @@ export default function ApplicationWidget({
                     }}
                     dimmed={!formDone}
                     pickedSummary={!booking.done ? pickedRange : null}
+                    details={
+                      formDone ? (
+                        <GuestsField value={guestsText} onChange={setGuestsText} />
+                      ) : null
+                    }
                     timezoneLabel={
                       formDone
                         ? Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -795,6 +815,65 @@ export default function ApplicationWidget({
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+const MAX_GUESTS = 5;
+
+/** Splits typed guest emails; drops the booker's own and duplicates. */
+function parseGuests(text, ownEmail = "") {
+  const own = ownEmail.trim().toLowerCase();
+  const seen = new Set();
+  const valid = [];
+  const invalid = [];
+  for (const raw of String(text || "").split(/[\s,;]+/)) {
+    const email = raw.trim();
+    if (!email) continue;
+    const key = email.toLowerCase();
+    if (key === own || seen.has(key)) continue;
+    seen.add(key);
+    (EMAIL.test(email) ? valid : invalid).push(email);
+  }
+  return { valid: valid.slice(0, MAX_GUESTS), invalid };
+}
+
+/** "Add guests": collapsed to a link until they want it. */
+function GuestsField({ value, onChange }) {
+  const [open, setOpen] = useState(Boolean(value));
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex items-center gap-2 text-sm font-medium underline-offset-2 hover:underline"
+        style={{ color: BLUE }}
+      >
+        <span aria-hidden="true" className="w-4 text-center text-base leading-none">+</span>
+        Add guests
+      </button>
+    );
+  }
+  return (
+    <div>
+      <label htmlFor="ek-guests" className="text-sm font-medium" style={{ color: INK }}>
+        Add guests
+      </label>
+      <input
+        id="ek-guests"
+        type="text"
+        inputMode="email"
+        autoComplete="off"
+        autoFocus
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="partner@agency.co.za, principal@agency.co.za"
+        className="mt-1 w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2"
+        style={{ borderColor: LINE, color: INK }}
+      />
+      <p className="mt-1 text-xs" style={{ color: MUTED }}>
+        Up to {MAX_GUESTS}, separated by commas. They'll get the calendar invite too.
+      </p>
     </div>
   );
 }

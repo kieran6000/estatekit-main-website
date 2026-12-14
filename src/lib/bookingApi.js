@@ -115,10 +115,11 @@ export async function fetchSlots() {
  * @param {string}  args.phone
  * @param {{q: string, a: string}[]} [args.answers]
  * @param {boolean} [args.overflow] - slot was offered as overflow (window full)
+ * @param {string[]} [args.guests] - extra invitee emails for the calendar event
  * @returns {Promise<{booking_id: string, meet_url: string, event_link: string,
  *   starts_at: string, already?: boolean}>}
  */
-export async function createBooking({ startsAt, leadId, name, email, phone, answers, overflow }) {
+export async function createBooking({ startsAt, leadId, name, email, phone, answers, overflow, guests }) {
   const body = await callFunction("booking-create", {
     slug: SLUG,
     startsAt,
@@ -131,6 +132,7 @@ export async function createBooking({ startsAt, leadId, name, email, phone, answ
     // tells booking-create to accept a 2nd booking on a taken slot (rank 2);
     // without it the 2nd booking is rejected as a clash.
     overflow: overflow || undefined,
+    guests: guests?.length ? guests : undefined,
   });
 
   if (!body?.ok) {

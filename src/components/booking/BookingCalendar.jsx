@@ -75,6 +75,8 @@ export default function BookingCalendar({
       they're actually looking when they confirm, rather than up in the
       form panel they've already scrolled past. */
   pickedSummary = null,
+  /** Extra controls under the duration/Meet/timezone lines, e.g. "Add guests". */
+  details = null,
 }) {
   // A prerendered page was built in some month; the visitor may be in
   // another. useSyncExternalStore renders the build's month while hydrating,
@@ -154,6 +156,7 @@ export default function BookingCalendar({
                 <GlobeIcon /> {timezoneLabel}
               </p>
             )}
+            {details}
           </div>
         )}
 

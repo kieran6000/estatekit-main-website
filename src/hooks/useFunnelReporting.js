@@ -91,7 +91,7 @@ export function useFunnelReporting({ getVideoFields } = {}) {
     });
   }, []);
 
-  const onBook = useCallback(({ start, form, answers }) => {
+  const onBook = useCallback(({ start, form, answers, guests }) => {
     const email = form.email.trim();
     const name = form.fullName.trim();
 
@@ -107,6 +107,7 @@ export function useFunnelReporting({ getVideoFields } = {}) {
         }),
         Phone: form.phone,
         Email: email,
+        ...(guests?.length ? { Guests: guests.join(", ") } : {}),
       },
       link: `https://wa.me/${form.phone.replace(/\D/g, "")}`,
     });
