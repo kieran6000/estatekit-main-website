@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estatekit.co/sitemap.xml
+Sitemap: https://www.estatekit.co/sitemap.xml

@@ -1,7 +1,7 @@
 import { useContext, useEffect } from "react";
 import { HeadContext } from "../lib/head";
 
-export const SITE_URL = "https://estatekit.co";
+export const SITE_URL = "https://www.estatekit.co";
 
 /**
  * Fallback social-share image for any page that doesn't pass its own. Without

@@ -9,7 +9,7 @@ import { VIDEO_TESTIMONIALS, PROOF_STATS } from "../config/proof";
 import logo from "../../assets/primary.svg";
 import { firstRenderNow } from "../lib/renderClock";
 
-const SITE = "https://estatekit.co";
+const SITE = "https://www.estatekit.co";
 
 /**
  * Proof-only page. One headline, then nothing but evidence — filmed

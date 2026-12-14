@@ -32,7 +32,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
 const SSR = join(ROOT, "dist-ssr");
-const SITE = "https://estatekit.co";
+const SITE = "https://www.estatekit.co";
 
 // ── No network, at all ──────────────────────────────────────────────────────
 const attempts = [];
