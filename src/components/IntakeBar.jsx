@@ -15,9 +15,9 @@ export default function IntakeBar() {
         </>
       ) : (
         <>
-          January intake: {INTAKE_SEATS} new agents, one per area.{" "}
+          Missed December? Last spots of the {INTAKE_YEAR} intake, one agent per area.{" "}
           <span className="text-slate-300 font-normal">
-            Launching this month.
+            Get in before your area's taken.
           </span>
         </>
       )}

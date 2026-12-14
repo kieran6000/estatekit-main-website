@@ -279,8 +279,9 @@ const ApplyVSL = () => {
                   </p>
                 ) : intake === "jan" ? (
                   <p>
-                    We're taking <strong>{INTAKE_SEATS} new agents this January</strong>,
-                    and only <strong>one per area</strong>. See if yours is still
+                    Missed December? We're filling the <strong>last of our{" "}
+                    {INTAKE_SEATS} spots for {INTAKE_YEAR}</strong>, and only{" "}
+                    <strong>one agent per area</strong>. See if yours is still
                     open.
                   </p>
                 ) : (
@@ -339,7 +340,7 @@ const ApplyVSL = () => {
           Tap below to see if your area's still open. We only take one agent
           per area
           {intake === "dec" && `, and ${INTAKE_SEATS} new agents for ${INTAKE_YEAR}`}
-          {intake === "jan" && `, and ${INTAKE_SEATS} new agents this January`}.
+          {intake === "jan" && `, and these are the last spots for ${INTAKE_YEAR}`}.
         </p>
         <button
           type="button"

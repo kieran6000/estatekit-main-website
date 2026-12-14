@@ -195,11 +195,17 @@ const Thanks = () => {
         </p>
         {intake && (
           <p className="mt-4 max-w-xl mx-auto text-base text-gray-600">
-            Your area is held for you until our call. We're only taking{" "}
-            <strong>
-              {INTAKE_SEATS} new agents{" "}
-              {intake === "dec" ? `for ${INTAKE_YEAR}` : "this January"}
-            </strong>
+            Your area is held for you until our call.{" "}
+            {intake === "dec" ? (
+              <>
+                We're only taking{" "}
+                <strong>{INTAKE_SEATS} new agents for {INTAKE_YEAR}</strong>
+              </>
+            ) : (
+              <>
+                These are the <strong>last spots of our {INTAKE_YEAR} intake</strong>
+              </>
+            )}
             , one per area, so if the time stops working, move it rather than
             miss it.
           </p>
