@@ -80,6 +80,8 @@ export default function ApplicationWidget({
    * leaves this null — there are no fresh answers to re-attach.
    */
   seedAnswers = null,
+  /** No outer padding or card border, for a host (the apply pop-up) that is already the card. */
+  bare = false,
 }) {
   // The application walks one field at a time (Hicks's law): contact, then
   // email, then one qualifying question per step, with Back/Continue. `done`
@@ -524,12 +526,20 @@ export default function ApplicationWidget({
 
   return (
     <div
-      className="ek-embed-light flex flex-col items-center box-border px-4 pt-6 pb-8 min-w-full min-[520px]:px-0 min-[520px]:pt-14 min-[520px]:pb-6 text-left"
+      className={`ek-embed-light flex flex-col items-center box-border min-w-full text-left ${
+        bare ? "" : "px-4 pt-6 pb-8 min-[520px]:px-0 min-[520px]:pt-14 min-[520px]:pb-6"
+      }`}
       style={{ backgroundColor: "transparent", fontFamily: "Inter, system-ui, sans-serif" }}
     >
-      <div className="w-full max-w-[520px] min-[520px]:max-w-[480px] min-[900px]:w-fit min-[900px]:max-w-full">
+      <div
+        className={
+          bare
+            ? "w-full"
+            : "w-full max-w-[520px] min-[520px]:max-w-[480px] min-[900px]:w-fit min-[900px]:max-w-full"
+        }
+      >
         <div
-          className="bg-white border rounded-lg"
+          className={bare ? "bg-white" : "bg-white border rounded-lg"}
           style={{ borderColor: LINE }}
         >
           {/* Step tabs. Hidden on a rebook (one step), and on the apply-only
@@ -549,7 +559,11 @@ export default function ApplicationWidget({
             {/* ── Left: the application ─────────────────────────────── */}
             {!rebookFor && (
             <div
-              className={`w-full max-w-[520px] min-[520px]:max-w-[480px] px-5 pt-5 min-[900px]:w-[404px] min-[900px]:p-6 ${formDone ? "pb-4 min-[900px]:pb-6" : "pb-10"}`}
+              className={
+                bare
+                  ? "w-full px-6 pt-8 pb-7 sm:px-8"
+                  : `w-full max-w-[520px] min-[520px]:max-w-[480px] px-5 pt-5 min-[900px]:w-[404px] min-[900px]:p-6 ${formDone ? "pb-4 min-[900px]:pb-6" : "pb-10"}`
+              }
             >
               <h1
                 className="font-semibold text-[18px] sm:text-[20px] leading-6 break-words"
@@ -787,7 +801,7 @@ export default function ApplicationWidget({
             {!applyOnly && (
             <div
               ref={calendarRef}
-              className={`px-5 flex-1 min-w-0 scroll-mt-4 md:px-6 md:pr-[24px] md:pb-6 ${rebookFor ? "" : "min-[900px]:border-l"}`}
+              className={`px-5 flex-1 min-w-0 scroll-mt-4 md:px-6 md:pr-[24px] md:pb-6 ${rebookFor ? "" : "min-[900px]:border-l"} ${bare ? "flex flex-col items-center" : ""}`}
               style={{ borderColor: LINE }}
             >
               {rejected ? (

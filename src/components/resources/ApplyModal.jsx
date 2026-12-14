@@ -51,38 +51,44 @@ export default function ApplyModal({ open, onClose }) {
       aria-label={qualified ? "Book your strategy call" : "Apply for your market"}
       className={`fixed inset-0 z-[100] ${open ? "" : "hidden"}`}
     >
-      <div className="absolute inset-0 bg-slate-900/60" aria-hidden="true" />
       <div
-        ref={scrollRef}
-        className="relative h-full overflow-y-auto overscroll-contain sm:px-4 sm:py-8"
-        onClick={(e) => e.target === e.currentTarget && onClose()}
-      >
-        <div className="funnel relative mx-auto min-h-full w-full max-w-[960px] bg-white sm:min-h-0 sm:rounded-xl sm:shadow-2xl">
+        className="absolute inset-0 bg-slate-900/70 backdrop-blur-sm"
+        aria-hidden="true"
+        onClick={onClose}
+      />
+      <div className="pointer-events-none absolute inset-0 flex items-end justify-center sm:items-center sm:p-6">
+        <div
+          ref={scrollRef}
+          className={`funnel pointer-events-auto relative max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-2xl bg-white shadow-2xl sm:rounded-2xl ${
+            qualified ? "sm:max-w-[560px]" : "sm:max-w-[460px]"
+          }`}
+        >
           <button
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors hover:bg-slate-200"
           >
-            <FiX size={20} />
+            <FiX size={18} />
           </button>
 
           {qualified ? (
             <>
-              <div className="px-4 pt-12 text-center">
+              <div className="px-6 pt-9 text-center sm:px-8">
                 <div className="mx-auto flex w-fit items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-1.5 text-sm font-bold text-emerald-600">
                   <FaCheck className="text-xs" />
                   You're a fit{qualified.lead.firstName ? `, ${qualified.lead.firstName}` : ""}
                 </div>
-                <h2 className="mx-auto mt-5 max-w-2xl text-3xl font-extrabold capitalize leading-tight text-slate-900 sm:text-4xl">
+                <h2 className="mt-4 text-2xl font-extrabold capitalize leading-tight text-slate-900 sm:text-3xl">
                   Lock In Your <span className="text-brand">Strategy Call</span>
                 </h2>
-                <p className="mx-auto mt-4 max-w-xl text-base font-medium text-gray-600">
+                <p className="mt-3 text-sm font-medium text-gray-600">
                   You're not booked yet. Pick a time below, and we'll map exactly
                   what your first 7 days would look like in your market.
                 </p>
               </div>
               <ApplicationWidget
+                bare
                 title="Lock In Your Strategy Call"
                 rebookFor={qualified.lead}
                 seedAnswers={qualified.answers}
@@ -90,19 +96,18 @@ export default function ApplyModal({ open, onClose }) {
               />
             </>
           ) : (
-            <div className="pt-6">
-              <ApplicationWidget
-                title="Apply For Your Market"
-                description={
-                  <p>
-                    See if you qualify, and if your area is still open. We only
-                    take <strong>one agent per area</strong>.
-                  </p>
-                }
-                onQualified={setQualified}
-                {...reporting}
-              />
-            </div>
+            <ApplicationWidget
+              bare
+              title="Apply For Your Market"
+              description={
+                <p>
+                  See if you qualify, and if your area is still open. We only
+                  take <strong>one agent per area</strong>.
+                </p>
+              }
+              onQualified={setQualified}
+              {...reporting}
+            />
           )}
         </div>
       </div>
