@@ -45,6 +45,16 @@ function readCookie(name) {
   }
 }
 
+/**
+ * Fallback utm_* values for leads that start off the funnel pages (the apply
+ * pop-up on guides and area pages), so they don't blur into paid funnel
+ * leads. Real utm params on the URL always win.
+ */
+let leadSource = null;
+export function setLeadSource(source) {
+  leadSource = source;
+}
+
 function readAttribution() {
   try {
     const q = new URLSearchParams(window.location.search);
@@ -52,6 +62,11 @@ function readAttribution() {
     for (const key of ATTRIBUTION_KEYS) {
       const value = q.get(key);
       if (value) out[key] = value;
+    }
+    if (leadSource && !out.utm_source) {
+      for (const [key, value] of Object.entries(leadSource)) {
+        if (value && !out[key]) out[key] = value;
+      }
     }
     if (document.referrer) out.referrer = document.referrer;
 

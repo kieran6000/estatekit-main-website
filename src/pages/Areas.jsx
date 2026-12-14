@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { Link, useParams } from "react-router-dom";
 import { FiArrowRight, FiCheck, FiMapPin } from "react-icons/fi";
-import ResourceLayout, { BookCallCta } from "../components/resources/ResourceLayout";
+import ResourceLayout, { ApplyLink, BookCallCta } from "../components/resources/ResourceLayout";
 import NotFound from "./NotFound";
 import { usePageMeta, SITE_URL } from "../hooks/usePageMeta";
 import { useJsonLd } from "../hooks/useJsonLd";
@@ -199,12 +199,9 @@ function Area({ area }) {
           <p className="mt-5 text-lg font-medium leading-[1.7] text-slate-800">{area.blurb}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              to="/apply"
-              className="inline-block rounded bg-brand px-7 py-3.5 text-sm font-black uppercase tracking-wide text-white transition-opacity hover:opacity-90"
-            >
+            <ApplyLink className="inline-block rounded bg-brand px-7 py-3.5 text-sm font-black uppercase tracking-wide text-white transition-opacity hover:opacity-90">
               See if {area.name} is still open
-            </Link>
+            </ApplyLink>
             <span className="text-sm font-semibold text-slate-700">
               {area.cpl ? `${area.cpl} per seller lead in our ${area.name} campaign` : `Average ${AVERAGE_CPL} per lead across our areas`}
             </span>

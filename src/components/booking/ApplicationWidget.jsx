@@ -66,6 +66,12 @@ export default function ApplicationWidget({
    */
   bookingPath = null,
   /**
+   * Same two-step split as bookingPath, but the hand-off stays on the page:
+   * a qualified lead is passed to this callback as ({ lead, answers }) instead
+   * of navigating, so a host (the apply pop-up) can show the calendar itself.
+   */
+  onQualified = null,
+  /**
    * The qualifying answers (id -> value map) carried over from a prior step.
    * Used by /book, which runs in the rebookFor layout but is really the second
    * half of a fresh application: the answers were collected on /apply and must
@@ -106,7 +112,7 @@ export default function ApplicationWidget({
 
   // Apply-only mode: this widget is the first of two steps. It never shows a
   // calendar — a qualified lead is handed off to the booking step instead.
-  const applyOnly = Boolean(bookingPath) && !rebookFor;
+  const applyOnly = Boolean(bookingPath || onQualified) && !rebookFor;
 
   // The ordered steps. Easy, no-commitment questions first (city, then deals,
   // then registration) to build momentum before we ask for anything personal;
@@ -353,6 +359,19 @@ export default function ApplicationWidget({
         // They've applied, so they are a real lead, not a drop-off — stop the
         // exit handler before we navigate away.
         exitSent.current = true;
+        if (onQualified) {
+          const [firstName, ...rest] = contact.name.split(/\s+/);
+          onQualified({
+            lead: {
+              firstName: firstName || "",
+              lastName: rest.join(" "),
+              email: contact.email,
+              phone: contact.phone,
+            },
+            answers,
+          });
+          return;
+        }
         const params = new URLSearchParams({
           name: contact.name,
           email: contact.email,
