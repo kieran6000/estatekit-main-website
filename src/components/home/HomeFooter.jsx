@@ -62,6 +62,9 @@ export default function HomeFooter() {
             <Link to="/resources" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
               Free guides
             </Link>
+            <Link to="/areas" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
+              Areas
+            </Link>
             <Link to="/results" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
               Results
             </Link>
