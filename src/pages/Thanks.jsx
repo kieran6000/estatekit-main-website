@@ -11,7 +11,7 @@ import TestimonialVideo from "../components/TestimonialVideo";
 import calaccept from "../../assets/calaccept.webp";
 import sectionBg from "../../assets/section-bg.jpg";
 import logo from "../../assets/primary.svg";
-import { INTAKE_SEATS, INTAKE_YEAR } from "../lib/intake";
+import { INTAKE_SEATS, INTAKE_YEAR, useIntakePhase } from "../lib/intake";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -75,6 +75,7 @@ const EVENT_COLORS = {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const Thanks = () => {
+  const intake = useIntakePhase();
   useNightMode();
   usePageMeta({
     title: "Your Call Is Not Complete Yet | EstateKit",
@@ -192,11 +193,17 @@ const Thanks = () => {
         <p className="text-2xl font-medium text-gray-800">
           Are Inside This Video
         </p>
-        <p className="mt-4 max-w-xl mx-auto text-base text-gray-600">
-          Your area is held for you until our call. We're only taking{" "}
-          <strong>{INTAKE_SEATS} new agents for {INTAKE_YEAR}</strong>, one per
-          area, so if the time stops working, move it rather than miss it.
-        </p>
+        {intake && (
+          <p className="mt-4 max-w-xl mx-auto text-base text-gray-600">
+            Your area is held for you until our call. We're only taking{" "}
+            <strong>
+              {INTAKE_SEATS} new agents{" "}
+              {intake === "dec" ? `for ${INTAKE_YEAR}` : "this January"}
+            </strong>
+            , one per area, so if the time stops working, move it rather than
+            miss it.
+          </p>
+        )}
       </section>
 
       {/* Video Embed */}
