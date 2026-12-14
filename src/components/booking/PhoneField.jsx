@@ -28,7 +28,7 @@ const LINE = "var(--ek-line)";
  * reference widget's layout: flag + caret sit over the input's left padding
  * rather than in a separate control.
  */
-export default function PhoneField({ value, onChange, country, onCountry, invalid }) {
+export default function PhoneField({ value, onChange, onBlur, country, onCountry, invalid }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -51,6 +51,7 @@ export default function PhoneField({ value, onChange, country, onCountry, invali
         placeholder="Phone number here"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
         className="w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors"
         style={{ borderColor: invalid ? "#f87171" : LINE }}
       />

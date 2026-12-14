@@ -10,6 +10,7 @@ import {
 import { createBooking, fetchSlots, timeLabel } from "../../lib/bookingApi";
 import { submitFunnelLead, toFormAnswers } from "../../lib/dashboard";
 import { rememberLead } from "../../lib/rememberedLead";
+import { fixEmail, fixPhone } from "../../lib/fixTypos";
 
 // CSS variables so the widget follows the funnel's light/dark theme; the
 // values live in index.css (:root for light, html.dark .funnel for night).
@@ -102,6 +103,10 @@ export default function ApplicationWidget({
   const [errors, setErrors] = useState({});
   // Optional extra invitees (a partner, a principal), as typed.
   const [guestsText, setGuestsText] = useState("");
+  // A typo we corrected in their email, shown so they can undo it; and an
+  // address they chose to keep as typed, which is never "fixed" again.
+  const [emailFix, setEmailFix] = useState(null);
+  const [emailKept, setEmailKept] = useState(null);
   const [date, setDate] = useState(null);
   const [slot, setSlot] = useState(null);
   const [slots, setSlots] = useState({});
@@ -192,7 +197,7 @@ export default function ApplicationWidget({
       submitFunnelLead({
         name,
         phone: s.form.phone.trim(),
-        email: s.form.email.trim(),
+        email: fixEmail(s.form.email.trim()),
         answers: toFormAnswers(scored.breakdown),
         disqualified: scored.breakdown.length > 0 && !scored.qualified,
         // No startsAt: they never picked a time, so they land as a New Lead
@@ -264,7 +269,27 @@ export default function ApplicationWidget({
       startedRef.current = true;
       onStart?.();
     }
+    if (k === "email") setEmailFix(null);
     setForm((f) => ({ ...f, [k]: v }));
+  };
+
+  /** Corrects the email and phone; returns the values to use right now. */
+  const applyFixes = () => {
+    const typedEmail = form.email.trim();
+    const email = typedEmail && typedEmail !== emailKept ? fixEmail(typedEmail) : typedEmail;
+    const phone = fixPhone(form.phone, country.dial);
+    if (email !== typedEmail || phone !== form.phone) {
+      setForm((f) => ({ ...f, email, phone }));
+    }
+    if (email !== typedEmail) setEmailFix({ from: typedEmail, to: email });
+    return { email, phone };
+  };
+
+  const undoEmailFix = () => {
+    if (!emailFix) return;
+    setEmailKept(emailFix.from);
+    setForm((f) => ({ ...f, email: emailFix.from }));
+    setEmailFix(null);
   };
 
   // Set a question answer and drop any answer whose showIf no longer holds —
@@ -293,13 +318,17 @@ export default function ApplicationWidget({
   }, [formDone, form, answers, localDigits]);
 
   /** Messages, not just red borders — a silent rejection is a dead end. */
-  const validateStep = (desc) => {
+  const validateStep = (desc, fixed = null) => {
     const next = {};
     if (desc.kind === "contact") {
-      if (localDigits.replace(country.dial.replace("+", ""), "").length < 7)
+      const email = fixed ? fixed.email : form.email.trim();
+      const digits = fixed
+        ? fixed.phone.replace(/\D/g, "").replace(/^0+/, "")
+        : localDigits;
+      if (digits.replace(country.dial.replace("+", ""), "").length < 7)
         next.phone = "Enter your full number so we can reach you.";
       if (!form.fullName.trim()) next.fullName = "Your name is required.";
-      if (!EMAIL.test(form.email.trim()))
+      if (!EMAIL.test(email))
         next.email = "That email doesn't look right.";
     } else if (desc.kind === "question") {
       if (!answers[desc.q.id]) next[desc.q.id] = "Pick one to continue.";
@@ -316,14 +345,19 @@ export default function ApplicationWidget({
 
   const handleContinue = (e) => {
     e.preventDefault();
-    if (!validateStep(current)) return;
+    // Typos are corrected before checking, so "@gmail.xom" passes as gmail.com
+    // rather than being rejected or saved wrong.
+    const fixed = current.kind === "contact" ? applyFixes() : null;
+    if (!validateStep(current, fixed)) return;
+    const email = fixed ? fixed.email : form.email.trim();
+    const phone = fixed ? fixed.phone.trim() : form.phone.trim();
 
     // Name + number are in: report the reachable contact once, as before, the
     // moment they leave the first step.
     if (current.kind === "contact") {
       onReachedContact?.({
         name: form.fullName.trim(),
-        phone: form.phone.trim(),
+        phone,
       });
     }
 
@@ -337,8 +371,8 @@ export default function ApplicationWidget({
     const result = scoreAnswers(answers);
     const contact = {
       name: form.fullName.trim(),
-      email: form.email.trim(),
-      phone: form.phone.trim(),
+      email,
+      phone,
     };
     setOutcome(result);
     setDone(true);
@@ -620,16 +654,34 @@ export default function ApplicationWidget({
                           placeholder="Email address *"
                           value={form.email}
                           onChange={(e) => set("email", e.target.value)}
+                          onBlur={applyFixes}
                           className={inputClass}
                           style={{ borderColor: errors.email ? "#f87171" : LINE }}
                         />
                         <ErrorText>{errors.email}</ErrorText>
+                        {emailFix && !errors.email && (
+                          <p className="mt-1 text-xs" style={{ color: MUTED }}>
+                            Fixed a typo: <strong style={{ color: INK }}>{emailFix.to}</strong>.{" "}
+                            <button
+                              type="button"
+                              onClick={undoEmailFix}
+                              className="font-semibold underline"
+                              style={{ color: BLUE }}
+                            >
+                              Undo
+                            </button>
+                          </p>
+                        )}
                       </div>
 
                       <div className="col-span-2 w-full mb-4">
                         <PhoneField
                           value={form.phone}
                           onChange={(v) => set("phone", v)}
+                          onBlur={() => {
+                            const phone = fixPhone(form.phone, country.dial);
+                            if (phone !== form.phone) setForm((f) => ({ ...f, phone }));
+                          }}
                           country={country}
                           onCountry={(c) => {
                             setCountry(c);
@@ -828,7 +880,7 @@ function parseGuests(text, ownEmail = "") {
   const valid = [];
   const invalid = [];
   for (const raw of String(text || "").split(/[\s,;]+/)) {
-    const email = raw.trim();
+    const email = fixEmail(raw.trim());
     if (!email) continue;
     const key = email.toLowerCase();
     if (key === own || seen.has(key)) continue;
@@ -867,6 +919,14 @@ function GuestsField({ value, onChange }) {
         autoFocus
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={() => {
+          const fixed = value
+            .split(/[\s,;]+/)
+            .filter(Boolean)
+            .map(fixEmail)
+            .join(", ");
+          if (fixed !== value) onChange(fixed);
+        }}
         placeholder="partner@agency.co.za, principal@agency.co.za"
         className="mt-1 w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2"
         style={{ borderColor: LINE, color: INK }}
