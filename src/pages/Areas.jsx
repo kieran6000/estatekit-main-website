@@ -63,10 +63,10 @@ export function AreasIndex() {
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.1] text-slate-900 sm:text-5xl">
             Seller leads for estate agents, <span className="text-brand">area by area</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
-            We run Facebook and Instagram seller-lead campaigns for one agent per
-            area across South Africa. Pick your area to see what leads have cost
-            there and how the system works.
+          <p className="mt-5 max-w-2xl text-lg font-medium leading-[1.7] text-slate-800">
+            We run Facebook and Instagram ads that bring seller leads to one agent
+            per area in South Africa. Pick your area to see what leads cost there
+            and how it works.
           </p>
         </div>
       </section>
@@ -122,20 +122,20 @@ function Area({ area }) {
       {
         question: `How much do seller leads cost in ${area.name}?`,
         answerText: area.cpl
-          ? `In the seller campaign we ran in ${area.name}, leads came in at ${area.cpl} each across ${area.leads.toLocaleString("en-US")} leads. Across all seven areas we have run, the average was ${AVERAGE_CPL}. Your cost depends on your ads, your budget and the time of year.`
-          : `We haven't published a ${area.name} figure yet, but across the seven South African areas we have run, seller leads averaged ${AVERAGE_CPL}, with most areas under R20. Your cost depends on your ads, your budget and competition in ${area.name}.`,
+          ? `In our ${area.name} campaign, each seller lead cost ${area.cpl}. That was over ${area.leads.toLocaleString("en-US")} leads. Across all seven areas we have run, the average was ${AVERAGE_CPL}. Your cost will depend on your ads, your budget and the time of year.`
+          : `We don't have a ${area.name} number yet. Across the seven areas we have run in South Africa, a seller lead cost ${AVERAGE_CPL} on average. Most areas were under R20. Your cost will depend on your ads, your budget and how many other agents advertise in ${area.name}.`,
       },
       {
         question: `Do you already work with an agent in ${area.name}?`,
-        answerText: `We only take one agent per area, so we can run ads hard for you without competing against our own client. Book a call to check whether ${area.name} is still open.`,
+        answerText: `We only take one agent in each area. That way we never compete with our own client. Book a call to see if ${area.name} is still open.`,
       },
       {
         question: `How soon would I get leads in ${area.name}?`,
-        answerText: `Once your campaign is live, leads usually start coming in within the first few days, and they land straight on your WhatsApp with the homeowner's answers and a button to call. The first week is also when Meta is still learning, so costs settle after about seven days.`,
+        answerText: `Most agents get their first leads in the first few days. Each lead goes straight to your WhatsApp, with the homeowner's answers and a button to call. Costs settle after about a week, once Facebook learns who to show your ads to.`,
       },
       {
         question: `Do I need to be PPRA registered to work with EstateKit in ${area.name}?`,
-        answerText: `Yes. Our system only works for practitioners who can legally earn commission, which means being PPRA registered. If you are, we can build you a seller-lead campaign for ${area.name}.`,
+        answerText: `Yes. You need to be PPRA registered, so you can legally earn commission. If you are, we can build a seller-lead campaign for you in ${area.name}.`,
       },
     ],
     [area],
@@ -196,7 +196,7 @@ function Area({ area }) {
           <h1 className="mt-3 text-4xl font-black leading-[1.1] text-slate-900 sm:text-5xl">
             Seller leads for estate agents in <span className="text-brand">{area.name}</span>
           </h1>
-          <p className="mt-5 text-lg leading-relaxed text-slate-600">{area.blurb}</p>
+          <p className="mt-5 text-lg font-medium leading-[1.7] text-slate-800">{area.blurb}</p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
@@ -205,7 +205,7 @@ function Area({ area }) {
             >
               See if {area.name} is still open
             </Link>
-            <span className="text-sm font-semibold text-slate-500">
+            <span className="text-sm font-semibold text-slate-700">
               {area.cpl ? `${area.cpl} per seller lead in our ${area.name} campaign` : `Average ${AVERAGE_CPL} per lead across our areas`}
             </span>
           </div>
@@ -215,21 +215,21 @@ function Area({ area }) {
       <article className="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
         <section className="mt-10">
           <h2 className="text-2xl font-bold text-slate-900">How seller leads work in {area.name}</h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-slate-700">
-            Meta won't let property ads target by age or postcode, so in {area.name} the
-            ad itself does the sorting. When it names the suburb, the type of home and
-            the homeowner's situation, the right people in {area.province} stop scrolling.
-            They ask for a free home valuation, answer a few questions, and land on your
-            WhatsApp ready to call.
+          <p className="mt-4 text-lg font-medium leading-[1.7] text-slate-800">
+            Facebook won't let house ads pick people by age or area code. So the ad
+            has to find the right people on its own. Our ads name the suburb and the
+            kind of home. Homeowners in {area.name} who want to sell see it and stop
+            scrolling. They ask for a free home valuation and answer a few short
+            questions. Then they show up on your WhatsApp, ready for your call.
           </p>
           <ol className="mt-5 space-y-3">
             {[
-              `We build and run Facebook and Instagram ads aimed at homeowners in ${area.name}.`,
-              "A short form offers a free valuation and asks when they plan to sell and why.",
-              "The lead hits your WhatsApp instantly, with their answers and a click to call.",
-              "Automated follow-up keeps working the ones who don't answer, for months.",
+              `We make and run Facebook and Instagram ads for homeowners in ${area.name}.`,
+              "A short form offers a free home valuation. It asks when they want to sell, and why.",
+              "The lead goes straight to your WhatsApp. You see their answers and tap to call.",
+              "If they don't pick up, our messages keep following up for months.",
             ].map((step, i) => (
-              <li key={i} className="flex gap-3 text-[17px] leading-relaxed text-slate-700">
+              <li key={i} className="flex gap-3 text-lg font-medium leading-[1.7] text-slate-800">
                 <span className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-brand text-xs font-black text-white">
                   {i + 1}
                 </span>
@@ -241,20 +241,19 @@ function Area({ area }) {
 
         <section className="mt-10 rounded-xl border-2 border-brand/20 bg-blue-50/50 p-6">
           <h2 className="text-2xl font-bold text-slate-900">Only one agent per area</h2>
-          <p className="mt-3 text-[17px] leading-relaxed text-slate-700">
-            We take a single agent in {area.name}. That way we can run your ads as hard
-            as they'll go without bidding against our own client for the same homeowners,
-            and the leads are yours alone. It also means {area.name} can close, so it's
-            worth checking early.
+          <p className="mt-3 text-lg font-medium leading-[1.7] text-slate-800">
+            We only work with one agent in {area.name}. So we never compete with our
+            own client for the same homeowners. Every lead is yours. Once {area.name} is
+            taken, it is closed. So check early.
           </p>
           <ul className="mt-4 space-y-2">
             {[
-              `Exclusive to you in ${area.name}`,
-              "Leads on WhatsApp the moment they come in",
-              "Done-for-you ads, funnel and follow-up",
-              "Real numbers, no lock-in guesswork",
+              `Only you get leads in ${area.name}`,
+              "Leads hit your WhatsApp right away",
+              "We do the ads, the form and the follow-up",
+              "Real numbers, not guesses",
             ].map((point) => (
-              <li key={point} className="flex items-center gap-2 text-[17px] text-slate-700">
+              <li key={point} className="flex items-center gap-2 text-lg font-medium text-slate-800">
                 <FiCheck className="flex-shrink-0 text-brand" /> {point}
               </li>
             ))}
@@ -266,7 +265,7 @@ function Area({ area }) {
           {faq.map((f) => (
             <div key={f.question} className="mt-6">
               <h3 className="text-lg font-bold text-slate-900">{f.question}</h3>
-              <p className="mt-2 text-[17px] leading-relaxed text-slate-700">{f.answerText}</p>
+              <p className="mt-2 text-lg font-medium leading-[1.7] text-slate-800">{f.answerText}</p>
             </div>
           ))}
         </section>
