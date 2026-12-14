@@ -1,0 +1,34 @@
+# EstateKit
+
+> EstateKit runs done-for-you Meta (Facebook & Instagram) advertising, seller-lead funnels and CRM follow-up for South African residential estate agents and agencies. Since 2022 the team has worked with 70+ agents and booked 650+ seller appointments. The agent gets the lead on WhatsApp and makes the call; EstateKit builds and runs everything behind it.
+
+## About
+
+- Company: EstateKit
+- Founded: 2022
+- Serves: residential estate agents and agencies in South Africa
+- Model: done-for-you Meta ads + seller-lead funnel + CRM nurture, under Meta's Housing Special Ad Category
+- Founder: Kieran Ouseb
+
+## What EstateKit does
+
+- Builds and runs Facebook/Instagram seller-lead campaigns for a single agent per area (area exclusivity).
+- Captures seller leads through a short qualifying survey (usually a free home valuation offer) that lands on the agent's WhatsApp.
+- Runs six-plus months of automated follow-up (day-4 re-engagement, weekly nurture) so leads that aren't ready immediately still convert.
+- Provides a dashboard/CRM to manage leads, bookings and the pipeline.
+
+## Guides (original data from real campaigns)
+
+- [How SA estate agents get seller leads from Facebook ads](https://estatekit.co/resources/how-to-get-seller-leads-from-facebook-ads): how a seller-lead campaign works end to end, with data from 1,829 seller leads (June–November 2026).
+- [What Facebook seller leads cost in South Africa](https://estatekit.co/resources/facebook-seller-lead-cost-south-africa): real cost-per-lead benchmarks by area.
+- [How free home evaluation ads work](https://estatekit.co/resources/free-home-evaluation-ads): the valuation-offer angle and what seller reasons predict urgency.
+- [All guides](https://estatekit.co/resources)
+
+## Proof
+
+- [Results from agents EstateKit works with](https://estatekit.co/results)
+
+## Contact
+
+- Website: https://estatekit.co
+- Apply to work with EstateKit: https://estatekit.co/apply

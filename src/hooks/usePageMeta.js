@@ -3,6 +3,17 @@ import { HeadContext } from "../lib/head";
 
 export const SITE_URL = "https://estatekit.co";
 
+/**
+ * Fallback social-share image for any page that doesn't pass its own. Without
+ * one, most pages share as a bare text card with no picture — weak in feeds,
+ * chat unfurls and some AI previews.
+ *
+ * NOTE: public/og-cover.png is currently the logo as a stopgap. Replace it
+ * with proper 1200x630 branded social art (solid background, headline) and
+ * nothing else here needs to change.
+ */
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-cover.png`;
+
 function upsertMetaByName(name, content) {
   let el = document.querySelector(`meta[name="${name}"]`);
   if (!el) {
@@ -67,6 +78,8 @@ export function usePageMeta({
 
   useEffect(() => {
     const url = `${SITE_URL}${path}`;
+    // Every page gets a share image: its own if passed, else the site default.
+    const ogImage = image || DEFAULT_OG_IMAGE;
 
     document.title = title;
 
@@ -77,13 +90,12 @@ export function usePageMeta({
       upsertMetaByProperty("og:description", description),
       upsertMetaByProperty("og:url", url),
       upsertMetaByProperty("og:type", type),
-      upsertMetaByName("twitter:card", image ? "summary_large_image" : "summary"),
+      upsertMetaByName("twitter:card", "summary_large_image"),
       upsertMetaByName("twitter:title", title),
       upsertMetaByName("twitter:description", description),
+      upsertMetaByProperty("og:image", ogImage),
+      upsertMetaByName("twitter:image", ogImage),
     ];
-    if (image) {
-      tags.push(upsertMetaByProperty("og:image", image), upsertMetaByName("twitter:image", image));
-    }
     const canonical = upsertCanonical(url);
 
     return () => {

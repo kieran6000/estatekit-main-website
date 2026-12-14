@@ -4,7 +4,7 @@ import PageActivity from "./components/PageActivity";
 import ScrollToTop from "./components/ScrollToTop";
 import { useJsonLd } from "./hooks/useJsonLd";
 import { clearRenderTime } from "./lib/renderClock";
-import { ORGANIZATION_SCHEMA } from "./config/schema";
+import { ORGANIZATION_SCHEMA, WEBSITE_SCHEMA } from "./config/schema";
 import Home from "./pages/Home";
 import PitchVSL from "./pages/PitchVSL";
 import ApplyVSL from "./pages/ApplyVSL";
@@ -21,14 +21,17 @@ import Rebook from "./pages/Rebook";
 import RebookLink from "./pages/RebookLink";
 import Resources from "./pages/Resources";
 import ResourceArticle from "./pages/ResourceArticle";
+import AreaPage, { AreasIndex } from "./pages/Areas";
 import Author from "./pages/Author";
 import { AUTHOR } from "./config/schema";
 import BookingPage from "./pages/BookingPage";
 
 export default function App() {
   // Who EstateKit is, on every page, so a crawler landing anywhere can tie
-  // the page to the business.
+  // the page to the business. The WebSite node names the site as an entity
+  // and points at the same organisation as its publisher.
   useJsonLd(ORGANIZATION_SCHEMA, "ek-org-jsonld");
+  useJsonLd(WEBSITE_SCHEMA, "ek-website-jsonld");
 
   // Runs after every page component has mounted, so anything that rendered
   // the build's date to match the static HTML has already moved on to today.
@@ -60,6 +63,8 @@ export default function App() {
         <Route path="/sakhile-results" element={<SakhileResults />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/resources/:slug" element={<ResourceArticle />} />
+        <Route path="/areas" element={<AreasIndex />} />
+        <Route path="/areas/:area" element={<AreaPage />} />
         <Route path={AUTHOR.path} element={<Author />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
