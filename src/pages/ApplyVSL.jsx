@@ -273,21 +273,18 @@ const ApplyVSL = () => {
               description={
                 intake === "dec" ? (
                   <p>
-                    We're taking <strong>{INTAKE_SEATS} new agents for {INTAKE_YEAR}</strong>,
-                    and only <strong>one per area</strong>. See if yours is still
-                    open. Start now, or lock your area and launch in January.
+                    We're taking {INTAKE_SEATS} new agents for {INTAKE_YEAR}, one
+                    per area. You can start in December or January.
                   </p>
                 ) : intake === "jan" ? (
                   <p>
-                    Missed December? We're filling the <strong>last of our{" "}
-                    {INTAKE_SEATS} spots for {INTAKE_YEAR}</strong>, and only{" "}
-                    <strong>one agent per area</strong>. See if yours is still
+                    We're taking {INTAKE_SEATS} new agents for {INTAKE_YEAR}, one
+                    per area. Some areas are already taken. Check if yours is
                     open.
                   </p>
                 ) : (
                   <p>
-                    See if you qualify, and if your area is still open. We only
-                    take <strong>one agent per area</strong>.
+                    We take one agent per area. Check if yours is open.
                   </p>
                 )
               }
@@ -337,10 +334,10 @@ const ApplyVSL = () => {
           If you're listing at least 1 property a month
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-slate-300">
-          Tap below to see if your area's still open. We only take one agent
-          per area
+          We take one agent per area
           {intake === "dec" && `, and ${INTAKE_SEATS} new agents for ${INTAKE_YEAR}`}
-          {intake === "jan" && `, and these are the last spots for ${INTAKE_YEAR}`}.
+          {intake === "jan" && ". Some areas are already taken"}. Tap below to
+          check yours.
         </p>
         <button
           type="button"
