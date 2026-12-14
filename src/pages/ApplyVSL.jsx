@@ -23,7 +23,6 @@ import { FaArrowRight, FaStar } from "react-icons/fa6";
 import { SlStar } from "react-icons/sl";
 import { BiSolidStar, BiStar } from "react-icons/bi";
 import IntakeBar from "../components/IntakeBar";
-import { INTAKE_SEATS, INTAKE_YEAR, useIntakePhase } from "../lib/intake";
 
 /** The four-up proof strip above the application. */
 const APPLY_STATS = [
@@ -173,8 +172,6 @@ const ApplyVSL = () => {
     path: "/apply",
   });
 
-  const intake = useIntakePhase();
-
   return (
     <div className="funnel bg-white text-slate-900 antialiased">
       <IntakeBar />
@@ -271,22 +268,10 @@ const ApplyVSL = () => {
             <ApplicationWidget
               title="Apply For Your Market"
               description={
-                intake === "dec" ? (
-                  <p>
-                    We're taking {INTAKE_SEATS} new agents for {INTAKE_YEAR}, one
-                    per area. You can start in December or January.
-                  </p>
-                ) : intake === "jan" ? (
-                  <p>
-                    We're taking {INTAKE_SEATS} new agents for {INTAKE_YEAR}, one
-                    per area. Some areas are already taken. Check if yours is
-                    open.
-                  </p>
-                ) : (
-                  <p>
-                    We take one agent per area. Check if yours is open.
-                  </p>
-                )
+                <p>
+                  See if you qualify, and if your area is still open. We only
+                  take <strong>one agent per area</strong>.
+                </p>
               }
               bookingPath="/book"
               onComplete={handleComplete}
@@ -334,10 +319,8 @@ const ApplyVSL = () => {
           If you're listing at least 1 property a month
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-base text-slate-300">
-          We take one agent per area
-          {intake === "dec" && `, and ${INTAKE_SEATS} new agents for ${INTAKE_YEAR}`}
-          {intake === "jan" && ". Some areas are already taken"}. Tap below to
-          check yours.
+          Tap below to see if you qualify, and if your area's still open. We
+          only take one agent per area.
         </p>
         <button
           type="button"

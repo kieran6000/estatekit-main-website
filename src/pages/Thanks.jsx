@@ -11,7 +11,6 @@ import TestimonialVideo from "../components/TestimonialVideo";
 import calaccept from "../../assets/calaccept.webp";
 import sectionBg from "../../assets/section-bg.jpg";
 import logo from "../../assets/primary.svg";
-import { INTAKE_SEATS, INTAKE_YEAR, useIntakePhase } from "../lib/intake";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
@@ -75,7 +74,6 @@ const EVENT_COLORS = {
 // ─── Main Component ───────────────────────────────────────────────────────────
 
 const Thanks = () => {
-  const intake = useIntakePhase();
   useNightMode();
   usePageMeta({
     title: "Your Call Is Not Complete Yet | EstateKit",
@@ -193,12 +191,6 @@ const Thanks = () => {
         <p className="text-2xl font-medium text-gray-800">
           Are Inside This Video
         </p>
-        {intake && (
-          <p className="mt-4 max-w-xl mx-auto text-base text-gray-600">
-            We take one agent per area. Yours is held until our call. If the
-            time doesn't work anymore, reschedule.
-          </p>
-        )}
       </section>
 
       {/* Video Embed */}
