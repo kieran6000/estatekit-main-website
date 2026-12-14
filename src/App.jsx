@@ -21,6 +21,7 @@ import Rebook from "./pages/Rebook";
 import RebookLink from "./pages/RebookLink";
 import Resources from "./pages/Resources";
 import ResourceArticle from "./pages/ResourceArticle";
+import AreaPage, { AreasIndex } from "./pages/Areas";
 import Author from "./pages/Author";
 import { AUTHOR } from "./config/schema";
 import BookingPage from "./pages/BookingPage";
@@ -62,6 +63,8 @@ export default function App() {
         <Route path="/sakhile-results" element={<SakhileResults />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/resources/:slug" element={<ResourceArticle />} />
+        <Route path="/areas" element={<AreasIndex />} />
+        <Route path="/areas/:area" element={<AreaPage />} />
         <Route path={AUTHOR.path} element={<Author />} />
         <Route path="*" element={<NotFound />} />
       </Routes>

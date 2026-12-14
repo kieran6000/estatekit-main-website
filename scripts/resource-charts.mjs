@@ -7,9 +7,9 @@
  * Where the numbers come from (pulled 12 November 2026):
  *   COST_BY_AREA  Meta Ads Manager, seller campaigns only, 1 June to
  *                 11 November 2026, one agent per area.
- *   ARRIVALS      Supabase `leads`, Seller pipeline, test leads removed,
- *                 created_at in South African time. 1,829 leads, 28 June to
- *                 12 November 2026.
+ *   ARRIVALS      Supabase `leads`, seller cohort, created_at in South African
+ *                 time. 2,247 leads, 28 June to 11 December 2026.
+ *   STAGES        The same cohort's stage in the dashboard (what agents logged).
  *   TIMELINE      The same leads' answer to "how soon would you sell?"
  *                 (1,451 answered).
  *   HOT_BY_REASON The same leads, share answering ASAP or 1 to 3 months,
@@ -100,14 +100,28 @@ const COST_BY_AREA = [
 const AVERAGE_CPL = 11.68; // R39,476 spent / 3,379 leads, all seven together
 
 const ARRIVALS = [
-  ["Midnight to 6am", 132],
-  ["6am to 9am", 226],
-  ["9am to noon", 285],
-  ["Noon to 3pm", 311],
-  ["3pm to 6pm", 295],
-  ["6pm to 9pm", 357],
-  ["9pm to midnight", 223],
+  ["Midnight to 6am", 166],
+  ["6am to 9am", 294],
+  ["9am to noon", 346],
+  ["Noon to 3pm", 394],
+  ["3pm to 6pm", 361],
+  ["6pm to 9pm", 420],
+  ["9pm to midnight", 266],
 ];
+
+// Where each seller lead sits in the agent's dashboard. Supabase `leads`,
+// seller cohort, 2,247 leads, 28 June to 11 December 2026. Stage reflects only
+// what agents logged, so "New Lead" includes leads worked off-system.
+const STAGES = [
+  ["New Lead (not yet worked)", 1233, false],
+  ["Contacted", 283, false],
+  ["No answer", 249, false],
+  ["Lost", 310, false],
+  ["Invalid number", 71, false],
+  ["Booked a valuation", 71, true],
+  ["Mandate signed", 28, true],
+];
+const STAGE_TOTAL = 2247;
 
 const TIMELINE = [
   ["As soon as possible", 253, true],
@@ -164,7 +178,21 @@ hbar({
     text: pct(n, arrivalTotal),
     highlight: n === peak,
   })),
-  source: `Source: EstateKit dashboard, ${arrivalTotal.toLocaleString("en-US")} seller leads, June to November 2026`,
+  source: `Source: EstateKit dashboard, ${arrivalTotal.toLocaleString("en-US")} seller leads, June to December 2026`,
+});
+
+hbar({
+  file: "chart-seller-lead-stages.svg",
+  title: "Where 2,247 seller leads ended up",
+  subtitle: "Stage in the agent's dashboard, June to December 2026",
+  rows: STAGES.map(([label, n, hot]) => ({
+    label,
+    value: n,
+    text: pct(n, STAGE_TOTAL),
+    note: n.toLocaleString("en-US"),
+    highlight: hot,
+  })),
+  source: "Source: EstateKit dashboard, 2,247 seller leads. Stage is what agents logged.",
 });
 
 const timelineTotal = TIMELINE.reduce((s, [, n]) => s + n, 0);

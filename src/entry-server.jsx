@@ -15,11 +15,14 @@ import { setRenderTime } from "./lib/renderClock";
 import { PRERENDER_ROUTES } from "./routes";
 import { ARTICLES, articleSource, preloadForPath } from "./lib/resources";
 import { AUTHOR } from "./config/schema";
+import { AREAS } from "./config/areas";
 
 export const routes = [
   ...PRERENDER_ROUTES,
   "/resources",
   ...ARTICLES.map((a) => `/resources/${a.slug}`),
+  "/areas",
+  ...AREAS.map((a) => `/areas/${a.slug}`),
   AUTHOR.path,
 ];
 
@@ -27,6 +30,8 @@ export const routes = [
 export const sitemapExtras = [
   { path: "/resources" },
   ...ARTICLES.map((a) => ({ path: `/resources/${a.slug}`, updatedDate: a.updatedDate })),
+  { path: "/areas" },
+  ...AREAS.map((a) => ({ path: `/areas/${a.slug}` })),
   { path: AUTHOR.path },
 ];
 

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="412" viewBox="0 0 760 412" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Where 2,247 seller leads ended up">
+<rect width="760" height="412" fill="#ffffff"/>
+<text x="24" y="40" font-size="21" font-weight="700" fill="#0f172a">Where 2,247 seller leads ended up</text>
+<text x="24" y="66" font-size="14" fill="#475569">Stage in the agent's dashboard, June to December 2026</text>
+<line x1="204" y1="84" x2="204" y2="352" stroke="#e2e8f0" stroke-width="1"/>
+<text x="190" y="109" font-size="14" fill="#0f172a" text-anchor="end">New Lead (not yet worked)</text>
+<path d="M204 92h395.99999999999994a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-395.99999999999994z" fill="#b8dcff"/>
+<text x="612" y="109" font-size="14" font-weight="600" fill="#0f172a">55%</text>
+<text x="643.2" y="109" font-size="13" fill="#94a3b8">1,233</text>
+<text x="190" y="147" font-size="14" fill="#0f172a" text-anchor="end">Contacted</text>
+<path d="M204 130h87.80859691808597a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-87.80859691808597z" fill="#b8dcff"/>
+<text x="303.808596918086" y="147" font-size="14" font-weight="600" fill="#0f172a">13%</text>
+<text x="335.00859691808597" y="147" font-size="13" fill="#94a3b8">283</text>
+<text x="190" y="185" font-size="14" fill="#0f172a" text-anchor="end">No answer</text>
+<path d="M204 168h76.77858880778588a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-76.77858880778588z" fill="#b8dcff"/>
+<text x="292.77858880778587" y="185" font-size="14" font-weight="600" fill="#0f172a">11%</text>
+<text x="323.97858880778585" y="185" font-size="13" fill="#94a3b8">249</text>
+<text x="190" y="223" font-size="14" fill="#0f172a" text-anchor="end">Lost</text>
+<path d="M204 206h96.5677210056772a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-96.5677210056772z" fill="#b8dcff"/>
+<text x="312.5677210056772" y="223" font-size="14" font-weight="600" fill="#0f172a">14%</text>
+<text x="343.7677210056772" y="223" font-size="13" fill="#94a3b8">310</text>
+<text x="190" y="261" font-size="14" fill="#0f172a" text-anchor="end">Invalid number</text>
+<path d="M204 244h19.033252230332522a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-19.033252230332522z" fill="#b8dcff"/>
+<text x="235.03325223033252" y="261" font-size="14" font-weight="600" fill="#0f172a">3%</text>
+<text x="257.8332522303325" y="261" font-size="13" fill="#94a3b8">71</text>
+<text x="190" y="299" font-size="14" fill="#0f172a" text-anchor="end">Booked a valuation</text>
+<path d="M204 282h19.033252230332522a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-19.033252230332522z" fill="#0086ff"/>
+<text x="235.03325223033252" y="299" font-size="14" font-weight="600" fill="#0f172a">3%</text>
+<text x="257.8332522303325" y="299" font-size="13" fill="#94a3b8">71</text>
+<text x="190" y="337" font-size="14" fill="#0f172a" text-anchor="end">Mandate signed</text>
+<path d="M204 320h5.083536090835359a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-5.083536090835359z" fill="#0086ff"/>
+<text x="221.08353609083537" y="337" font-size="14" font-weight="600" fill="#0f172a">1%</text>
+<text x="243.88353609083538" y="337" font-size="13" fill="#94a3b8">28</text>
+<text x="24" y="392" font-size="12" fill="#94a3b8">Source: EstateKit dashboard, 2,247 seller leads. Stage is what agents logged.</text>
+<text x="736" y="392" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="end">estatekit.co</text>
+</svg>
