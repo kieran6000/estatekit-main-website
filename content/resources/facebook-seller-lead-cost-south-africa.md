@@ -27,7 +27,7 @@ R11.68 on average, across 3,379 seller leads in seven areas. Six of the seven ar
 | Midrand | R7,232 | 186 | R38.88 |
 | **All seven** | **R39,476** | **3,379** | **R11.68** |
 
-![Bar chart of cost per seller lead by area: all seven areas R11.68, Durban R5.12, Pietermaritzburg R6.78, Pretoria R10.67, Boksburg R13.00, Cape Town R17.79, Centurion R19.59, Midrand R38.88](images/chart-cost-per-lead-by-area.svg "Cost per seller lead, June to November 2026.")
+![Bar chart of cost per seller lead by area, with a dashed line at the R11.68 average: Durban R5.12, Pietermaritzburg R6.78, Pretoria R10.67, Boksburg R13.00, Cape Town R17.79, Centurion R19.59, and Midrand R38.88, the only area over R20](images/chart-cost-per-lead-by-area.svg "Cost per seller lead, June to November 2026.")
 
 How we got these: the figures come straight from Meta Ads Manager for each agent's seller campaigns, valuation and seller ads only, with buyer and recruitment campaigns left out. Each area is one agent's campaign, so read a single area's number as one example, not a rule for that city.
 
@@ -37,7 +37,7 @@ Mostly the ads, not the area. Where you are plays a part, because more agents ad
 
 In our Boksburg campaign, three ads ran side by side on the same budget in the same weeks. One brought in leads at R8.19, one at R11.33 and one at R15.07. Two ads tested later cost R66.48 and R92.74 a lead and were switched off. Same agent, same suburb, same offer: the picture and the words made a ten times difference.
 
-![A table of ad results from a split test, with two winning ads marked in red: 42 leads at R7.71 each and 124 opt-ins at R0.62 each, against other ads at R10.35, R51.41 and R63.80 a lead](images/split-testing-ads.webp "From one of our client training calls. The ads marked in red were kept and the rest were switched off.")
+![Bar chart of cost per seller lead for five ads in one Boksburg campaign: Ad 1 R8.19, Ad 2 R11.33, Ad 3 R15.07, then Ad 4 R66.48 and Ad 5 R92.74, both switched off](images/chart-same-suburb-five-ads.svg "Five ads in one Boksburg campaign. The two dearest were switched off.")
 
 This is why we test several ads at once and keep moving money to the winners. It's also why a cost per lead quoted without the ads behind it doesn't tell you much.
 

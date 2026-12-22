@@ -61,7 +61,7 @@ Not everyone picks up the first time, and most aren't ready the first week. So t
 
 Mostly when you're not at your desk. 67% of our seller leads arrived outside Monday to Friday, 8am to 5pm. The busiest three hours were 6pm to 9pm, and 29% came in on a Saturday or Sunday.
 
-![Bar chart of when seller leads come in: midnight to 6am 7%, 6am to 9am 12%, 9am to noon 16%, noon to 3pm 17%, 3pm to 6pm 16%, 6pm to 9pm 20%, 9pm to midnight 12%](images/chart-when-seller-leads-arrive.svg "1,829 seller leads, June to November 2026, by the time they filled in the form.")
+![Column chart of when seller leads come in, by time of day, South African time: midnight to 6am 7%, 6am to 9am 13%, 9am to noon 15%, noon to 3pm 18%, 3pm to 6pm 16%, 6pm to 9pm 19% (the busiest), 9pm to midnight 12%](images/chart-when-seller-leads-arrive.svg "2,247 seller leads, June to December 2026, by the time they filled in the form.")
 
 This is the main reason the alert goes to WhatsApp. A homeowner who asks for a valuation at 7pm on a Sunday is thinking about it at 7pm on a Sunday.
 
@@ -69,13 +69,15 @@ This is the main reason the alert goes to WhatsApp. A homeowner who asks for a v
 
 About a third. Of the 1,451 seller leads who answered the timeline question, 32% said as soon as possible or within 3 months. The biggest single answer was "not sure yet", at 35%.
 
-![Bar chart of answers to how soon would you sell: as soon as possible 17%, 1 to 3 months 15%, 3 to 6 months 14%, 6 to 12 months 14%, 12 months or more 4%, not sure yet 35%, not planning to sell 1%](images/chart-how-soon-sellers-would-sell.svg "What homeowners answered on the lead form.")
+![Bar chart of answers to how soon would you sell, with 1 in 3 planning to sell within 3 months: as soon as possible 17%, 1 to 3 months 15%, 3 to 6 months 14%, 6 to 12 months 14%, 12 months or more 4%, not sure yet 35%, not planning to sell 1%](images/chart-how-soon-sellers-would-sell.svg "What homeowners answered on the lead form.")
 
 The "not sure yet" group is where most agents give up too early. They're a big part of why the follow-up runs for months rather than days.
 
 ## How fast should you call a new seller lead?
 
 The same day. Among the seller leads where agents logged their calls in our dashboard, those first called within 24 hours were about twice as likely to end up as a booked appointment: 17.5% (46 of 263) against 8.7% (8 of 92) when the first call came later.
+
+![Bar chart of the share of seller leads that became a booked appointment: called within 24 hours 17.5%, called later 8.7%](images/chart-call-same-day.svg "Calls agents logged in the dashboard: 46 of 263 and 8 of 92. A small sample.")
 
 Those are small numbers, and plenty of agents call from their own phone without logging it, so treat it as a direction rather than a law. But it matches what agents tell us: the homeowner who just asked for a valuation still remembers asking.
 
@@ -87,7 +89,7 @@ Across seven of our agents' seller campaigns from June to November 2026, a lead 
 
 Yes. We've run seller campaigns for agents from Polokwane to the Garden Route, and in smaller towns as well as the metros.
 
-![Map of South Africa with ticks on Polokwane, Mahikeng, Rustenburg, Mbombela, Pretoria, Johannesburg, West Rand, East Rand, Kimberley, Bloemfontein, Pietermaritzburg, Durban, Ballito and the North Coast, East London, Gqeberha, the Garden Route, Stellenbosch and the Winelands, and Cape Town](images/areas-map.webp "Areas where we've run seller campaigns for agents.")
+![Map of South Africa with ticks on all 18 areas where we have run seller campaigns: Polokwane, Mahikeng, Rustenburg, Mbombela (Nelspruit), Kimberley, Bloemfontein, Pietermaritzburg, Durban, Ballito and the North Coast, East London, Gqeberha (Port Elizabeth), the Garden Route, Stellenbosch and the Winelands and Cape Town, plus Pretoria, West Rand, Johannesburg and East Rand in Gauteng](images/areas-map.webp "Areas where we've run seller campaigns for agents.")
 
 ## What does the whole system look like?
 

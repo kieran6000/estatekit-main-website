@@ -5,7 +5,7 @@ slug: what-happens-to-seller-leads
 publishedDate: 2026-12-11
 updatedDate: 2026-12-11
 image: images/chart-seller-lead-stages.svg
-imageAlt: Bar chart of where 2,247 seller leads ended up, with most still sitting as New Lead, 3% invalid numbers, 3% booked a valuation and 1% signing a mandate
+imageAlt: Bar chart of where 2,247 seller leads ended up, with the New Lead bar highlighted at 55% never worked, 3% invalid numbers, 3% booked an appointment and 1% signing a mandate
 shortAnswer: Of 2,247 seller leads from EstateKit campaigns between June and December 2026, only 3% were invalid numbers, so the leads are mostly real. But 55% were still sitting untouched as "New Lead" in the dashboard. Of the leads agents actually worked, about 1 in 10 booked a valuation or signed a mandate, and at least 28 of these leads became signed mandates. The gap between a good lead and a listing is follow-up, not lead quality.
 cta: call
 ---
@@ -26,7 +26,7 @@ Here is where all 2,247 ended up, by the stage agents moved them to.
 | Booked a valuation | 3% |
 | Mandate signed | 1% |
 
-![Bar chart of where 2,247 seller leads ended up: New Lead not yet worked 55%, Contacted 13%, No answer 11%, Lost 14%, Invalid number 3%, Booked a valuation 3%, Mandate signed 1%](images/chart-seller-lead-stages.svg "Where 2,247 seller leads ended up, by dashboard stage.")
+![Bar chart of where 2,247 seller leads ended up, with more than half never worked: New Lead not yet worked 55%, Contacted 13%, No answer 11%, Lost 14%, Invalid number 3%, Booked an appointment 3%, Mandate signed 1%](images/chart-seller-lead-stages.svg "Where 2,247 seller leads ended up, by dashboard stage.")
 
 Two numbers jump out before anything else: only 3% were invalid, and 55% were never moved past "New Lead". That tells you most of the problem isn't the leads. It's what happens, or doesn't happen, after they land.
 

@@ -5,7 +5,7 @@ slug: when-seller-leads-come-in-south-africa
 publishedDate: 2026-12-11
 updatedDate: 2026-12-11
 image: images/chart-when-seller-leads-arrive.svg
-imageAlt: Bar chart of when seller leads come in by time of day, South African time, peaking at 6pm to 9pm with 19% and lowest from midnight to 6am at 7%
+imageAlt: Column chart of when seller leads come in by time of day, South African time, peaking at 6pm to 9pm with 19% and lowest from midnight to 6am at 7%
 shortAnswer: Across 2,247 seller leads from EstateKit campaigns between June and December 2026, the busiest window was 6pm to 9pm, and more than half (52%) arrived before 8am or after 5pm, outside normal office hours. Sunday was the busiest single day. The lead that gets answered first usually wins, so the fix is to reply the moment one comes in, whatever the hour, not when you next sit at your desk.
 cta: call
 ---
@@ -26,7 +26,7 @@ Through the evening. The single busiest window was 6pm to 9pm, and the quietest 
 | **6pm to 9pm** | **19%** |
 | 9pm to midnight | 12% |
 
-![Bar chart of when seller leads come in by time of day, South African time: midnight to 6am 7%, 6am to 9am 13%, 9am to noon 15%, noon to 3pm 18%, 3pm to 6pm 16%, 6pm to 9pm 19%, 9pm to midnight 12%](images/chart-when-seller-leads-arrive.svg "When 2,247 seller leads filled in the form, South African time.")
+![Column chart of when seller leads come in by time of day, South African time: midnight to 6am 7%, 6am to 9am 13%, 9am to noon 15%, noon to 3pm 18%, 3pm to 6pm 16%, 6pm to 9pm 19%, 9pm to midnight 12%](images/chart-when-seller-leads-arrive.svg "When 2,247 seller leads filled in the form, South African time.")
 
 It makes sense once you picture it. People scroll Facebook and Instagram after work, after dinner, in bed. That's when a "what's your home worth?" ad catches them, and that's when they fill in the form. The middle of the afternoon is steady, but the real surge is from lunchtime into the evening: noon to 9pm holds more than half of every lead.
 

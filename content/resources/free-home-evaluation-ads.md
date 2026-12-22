@@ -32,7 +32,7 @@ So the reason they give on the form is the best clue you have about how soon the
 
 About 1 in 3. Of 1,451 homeowners who answered "If the valuation is good, how soon would you sell?", 32% said as soon as possible or within 3 months. The biggest single answer was "not sure yet", at 35%.
 
-![Bar chart of answers to how soon would you sell: as soon as possible 17%, 1 to 3 months 15%, 3 to 6 months 14%, 6 to 12 months 14%, 12 months or more 4%, not sure yet 35%, not planning to sell 1%](images/chart-how-soon-sellers-would-sell.svg "Answers to the timeline question on our seller forms.")
+![Bar chart of answers to how soon would you sell, with 1 in 3 planning to sell within 3 months: as soon as possible 17%, 1 to 3 months 15%, 3 to 6 months 14%, 6 to 12 months 14%, 12 months or more 4%, not sure yet 35%, not planning to sell 1%](images/chart-how-soon-sellers-would-sell.svg "Answers to the timeline question on our seller forms.")
 
 "Not sure yet" isn't a no. It usually means "it depends on the number", which is exactly what you're offering.
 
