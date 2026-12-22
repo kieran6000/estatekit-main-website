@@ -13,7 +13,7 @@ export default function GuideCard({ article, as: Heading = "h3" }) {
       className="group flex flex-col overflow-hidden rounded border-2 border-slate-200 bg-white text-left transition-all duration-200 hover:border-brand hover:shadow-lg hover:shadow-blue-50"
     >
       {article.image ? (
-        <div className="aspect-[16/9] overflow-hidden border-b border-slate-100 bg-slate-50">
+        <div className="relative aspect-[16/9] overflow-hidden border-b border-slate-100 bg-slate-50">
           <img
             src={article.image}
             alt=""
@@ -23,6 +23,10 @@ export default function GuideCard({ article, as: Heading = "h3" }) {
             decoding="async"
             className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
           />
+          {/* Chart covers are taller than the card, so fade the crop instead of cutting a row in half. */}
+          {article.image.endsWith(".svg") ? (
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-white to-transparent" />
+          ) : null}
         </div>
       ) : null}
       <div className="flex flex-1 flex-col p-6">
