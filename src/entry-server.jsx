@@ -28,6 +28,7 @@ export const routes = [
 
 /** For the sitemap: resource pages that aren't in public/sitemap.xml. */
 export const sitemapExtras = [
+  { path: "/get-found" },
   { path: "/resources" },
   ...ARTICLES.map((a) => ({ path: `/resources/${a.slug}`, updatedDate: a.updatedDate })),
   { path: "/areas" },

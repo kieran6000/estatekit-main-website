@@ -25,6 +25,7 @@ export const PRERENDER_ROUTES = [
   "/apply-vsl",
   "/webinar",
   "/results",
+  "/get-found",
 ];
 
 /** Client-only routes, served from the empty shell (app.html). */
