@@ -1,4 +1,4 @@
-import { FiShield, FiTrendingUp, FiDollarSign } from "react-icons/fi";
+import { FiShield, FiTrendingUp, FiCheckCircle } from "react-icons/fi";
 import SectionTag from "./SectionTag";
 
 const GUARANTEE = [
@@ -13,7 +13,7 @@ const GUARANTEE = [
     desc: "We're committed to delivering closed deals within your agreement timeline. Your success drives our partnership.",
   },
   {
-    Icon: FiDollarSign,
+    Icon: FiCheckCircle,
     title: "Guaranteed ROI",
     desc: "Our track record speaks for itself. We guarantee results within your contract term, or we refund your service investment.",
   },

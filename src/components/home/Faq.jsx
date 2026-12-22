@@ -17,7 +17,7 @@ const FAQS = [
   },
   {
     q: "What's included in your services?",
-    a: "Lead generation, ISA services, CRM & nurturing, and done-for-you marketing — all handled in-house by our expert team. Zero outsourcing.",
+    a: "Lead generation, CRM & nurturing, and done-for-you marketing — all handled in-house by our expert team. Zero outsourcing.",
   },
   {
     q: "How quickly can I expect results?",

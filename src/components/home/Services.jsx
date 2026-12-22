@@ -1,4 +1,4 @@
-import { FiTarget, FiUsers, FiDatabase, FiZap, FiCheck } from "react-icons/fi";
+import { FiTarget, FiMessageCircle, FiDatabase, FiZap, FiCheck } from "react-icons/fi";
 import SectionTag from "./SectionTag";
 
 const SERVICES = [
@@ -9,10 +9,10 @@ const SERVICES = [
     bullets: ["Multi-platform advertising", "Targeted campaigns", "ROI-focused strategies"],
   },
   {
-    Icon: FiUsers,
-    title: "ISA Services",
-    desc: "Book appointments on autopilot with our Inside Sales Agents who qualify and nurture your leads around the clock.",
-    bullets: ["Experienced ISA's", "24/7 lead follow-up", "Appointment booking"],
+    Icon: FiMessageCircle,
+    title: "WhatsApp Lead Alerts",
+    desc: "Every seller lead goes straight to your WhatsApp with their answers, so you can call while they still remember asking.",
+    bullets: ["Instant alerts", "Seller's answers included", "Tap to call"],
   },
   {
     Icon: FiDatabase,

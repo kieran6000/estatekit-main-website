@@ -1,4 +1,4 @@
-import { FiUsers, FiPhone, FiZap } from "react-icons/fi";
+import { FiUsers, FiTarget, FiZap } from "react-icons/fi";
 import SectionTag from "./SectionTag";
 import { TEAM } from "../../config/team";
 
@@ -9,9 +9,9 @@ const PILLARS = [
     desc: "Your dedicated success partner for strategy and growth",
   },
   {
-    Icon: FiPhone,
-    title: "Full-Time ISA's",
-    desc: "Professional lead follow-up that converts prospects to clients",
+    Icon: FiTarget,
+    title: "Media Buyers",
+    desc: "People who build, test and manage your seller ads",
   },
   {
     Icon: FiZap,
@@ -32,7 +32,7 @@ export default function Team() {
             Meet Your <span className="text-brand">Success Partners</span>
           </h2>
           <p className="text-slate-500 text-base max-w-xl mx-auto">
-            A dedicated team of marketing experts, ISAs, account managers, and
+            A dedicated team of marketing experts, account managers, and
             creative professionals working together to fuel your success.
           </p>
         </div>
