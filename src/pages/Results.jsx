@@ -6,7 +6,7 @@ import { TESTIMONIAL_IMAGES } from "../components/TestimonialProof";
 import { usePageMeta } from "../hooks/usePageMeta";
 import { useJsonLd } from "../hooks/useJsonLd";
 import { VIDEO_TESTIMONIALS, PROOF_STATS } from "../config/proof";
-import logo from "../../assets/primary.svg";
+import logo from "../../assets/secondary.svg";
 import { firstRenderNow } from "../lib/renderClock";
 
 const SITE = "https://www.estatekit.co";

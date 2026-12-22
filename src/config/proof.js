@@ -73,7 +73,7 @@ export const WRITTEN_REVIEWS = [
 
 /** Headline numbers. Each one is backed by a testimonial further down. */
 export const PROOF_STATS = [
-  { figure: "R9–R10", label: "Typical cost per seller lead" },
+  { figure: "R11.68", label: "Average cost per seller lead" },
   { figure: "11", label: "Listings for one agent in 6 weeks" },
   { figure: "65+", label: "Leads in 3 days for another" },
   { figure: "0", label: "Cold calls required" },
