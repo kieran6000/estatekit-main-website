@@ -76,7 +76,7 @@ export default function Resources() {
           <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.1] text-slate-900 sm:text-5xl">
             Seller lead guides for <span className="text-brand">South African</span> estate agents
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-slate-600">
+          <p className="mt-5 max-w-2xl text-xl leading-relaxed text-slate-800">
             Straight answers on Facebook ads, seller leads and follow-up, built on
             real numbers from the campaigns we run for agents across the country.
           </p>
@@ -91,7 +91,7 @@ export default function Resources() {
                   >
                     <p className="text-3xl font-black text-brand">{s.value}</p>
                     <p className="mt-1 text-sm font-semibold leading-snug text-slate-700">{s.label}</p>
-                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-400 transition-colors group-hover:text-brand">
+                    <p className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-slate-600 transition-colors group-hover:text-brand">
                       Where this comes from <FiArrowRight size={12} />
                     </p>
                   </Link>
@@ -106,7 +106,7 @@ export default function Resources() {
       {featured ? (
         <section aria-labelledby="start-here" className="px-4 pb-6 sm:px-6">
           <div className="mx-auto max-w-5xl">
-            <h2 id="start-here" className="text-xs font-black uppercase tracking-widest text-slate-400">
+            <h2 id="start-here" className="text-xs font-black uppercase tracking-widest text-slate-600">
               Start here
             </h2>
             <Link
@@ -128,8 +128,8 @@ export default function Resources() {
                 <p className="text-2xl font-black leading-tight text-slate-900 transition-colors group-hover:text-brand sm:text-3xl">
                   {featured.title}
                 </p>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">{featured.shortAnswer}</p>
-                <p className="mt-4 text-sm text-slate-400">Updated {formatDate(featured.updatedDate)}</p>
+                <p className="mt-3 text-lg leading-relaxed text-slate-800">{featured.shortAnswer}</p>
+                <p className="mt-4 text-sm text-slate-600">Updated {formatDate(featured.updatedDate)}</p>
                 <p className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-brand">
                   Read the guide <FiArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                 </p>
@@ -143,7 +143,7 @@ export default function Resources() {
       {rest.length ? (
         <section aria-labelledby="all-guides" className="px-4 pt-10 pb-16 sm:px-6">
           <div className="mx-auto max-w-5xl">
-            <h2 id="all-guides" className="text-xs font-black uppercase tracking-widest text-slate-400">
+            <h2 id="all-guides" className="text-xs font-black uppercase tracking-widest text-slate-600">
               More guides
             </h2>
             <div className="mt-4 grid gap-5 sm:grid-cols-2">
@@ -168,7 +168,7 @@ export default function Resources() {
               className="h-16 w-16 flex-shrink-0 rounded-full bg-slate-100 object-cover"
             />
           ) : null}
-          <p className="max-w-2xl text-base leading-relaxed text-slate-600">
+          <p className="max-w-2xl text-lg leading-relaxed text-slate-800">
             Written by{" "}
             <Link to={AUTHOR.path} rel="author" className="font-bold text-slate-900 hover:text-brand">
               {AUTHOR.name}

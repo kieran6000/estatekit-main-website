@@ -80,7 +80,7 @@ function CtaBlock({ title, text, button, to, apply = false }) {
     <section className="border-t border-slate-100 bg-slate-50 px-4 py-14 text-center sm:px-6">
       <h2 className="mx-auto max-w-xl text-2xl font-black leading-tight sm:text-3xl">{title}</h2>
       {text ? (
-        <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-slate-600">{text}</p>
+        <p className="mx-auto mt-3 max-w-xl text-lg leading-relaxed text-slate-800">{text}</p>
       ) : null}
       {apply ? (
         <ApplyLink className={buttonClass}>{button}</ApplyLink>

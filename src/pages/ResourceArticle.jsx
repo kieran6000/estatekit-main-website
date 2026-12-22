@@ -14,10 +14,10 @@ import { AUTHOR, AUTHOR_REF } from "../config/schema";
  * (:::mistakes, :::proof) and tables are styled in index.css.
  */
 const PROSE = [
-  "text-[17px] leading-relaxed text-slate-700",
+  "text-[19px] leading-[1.75] text-slate-800",
   "[&_h2]:mt-10 [&_h2]:mb-3 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-snug [&_h2]:text-slate-900",
   "[&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-bold [&_h3]:text-slate-900",
-  "[&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1",
+  "[&_p]:my-4 [&_ul]:my-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1.5",
   "[&_a]:font-semibold [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-2",
   "[&_strong]:text-slate-900",
 ].join(" ");
@@ -130,13 +130,13 @@ function Article({ meta }) {
   return (
     <ResourceLayout>
       <article className="mx-auto max-w-2xl px-4 pt-10 pb-14 sm:px-6">
-        <nav aria-label="Breadcrumb" className="text-sm text-slate-500">
+        <nav aria-label="Breadcrumb" className="text-base text-slate-700">
           <Link to="/resources" className="hover:text-brand">Resources</Link>
         </nav>
 
         <h1 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">{meta.title}</h1>
 
-        <p className="mt-4 text-sm text-slate-500">
+        <p className="mt-4 text-base text-slate-700">
           By{" "}
           <Link to={AUTHOR.path} rel="author" className="font-semibold text-slate-700 hover:text-brand">
             {AUTHOR.name}
@@ -159,7 +159,7 @@ function Article({ meta }) {
 
         <aside aria-label="Short answer" className="mt-8 border-l-4 border-brand bg-slate-50 px-5 py-4">
           <p className="text-xs font-black uppercase tracking-widest text-brand">Short answer</p>
-          <p className="mt-2 text-[17px] leading-relaxed text-slate-800">{meta.shortAnswer}</p>
+          <p className="mt-2 text-[19px] leading-relaxed text-slate-900">{meta.shortAnswer}</p>
         </aside>
 
         {article ? (
@@ -170,7 +170,7 @@ function Article({ meta }) {
                   <figure key={i} className="my-8">
                     <WistiaPlayer mediaId={part.video} />
                     {part.caption ? (
-                      <figcaption className="mt-2 text-sm text-slate-500">{part.caption}</figcaption>
+                      <figcaption className="mt-2 text-base text-slate-700">{part.caption}</figcaption>
                     ) : null}
                   </figure>
                 ) : (
@@ -199,7 +199,7 @@ function Article({ meta }) {
             </section>
           </>
         ) : failed ? (
-          <p className="mt-8 text-[17px] text-slate-700">
+          <p className="mt-8 text-[19px] text-slate-800">
             This guide didn't load.{" "}
             <a href={path} className={LINK}>Try again</a>
           </p>
@@ -207,7 +207,7 @@ function Article({ meta }) {
           <div aria-busy="true" className="mt-8 min-h-[50vh]" />
         )}
 
-        <nav aria-label="Related" className="mt-12 border-t border-slate-100 pt-8 text-[17px]">
+        <nav aria-label="Related" className="mt-12 border-t border-slate-100 pt-8 text-[19px]">
           <h2 className="text-lg font-bold">Keep reading</h2>
           <ul className="mt-3 space-y-2">
             {more.map((a) => (

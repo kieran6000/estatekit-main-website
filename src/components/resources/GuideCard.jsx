@@ -33,7 +33,7 @@ export default function GuideCard({ article, as: Heading = "h3" }) {
         <Heading className="text-lg font-extrabold leading-snug text-slate-900 transition-colors group-hover:text-brand">
           {article.title}
         </Heading>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-500">{article.description}</p>
+        <p className="mt-2 flex-1 text-base leading-relaxed text-slate-700">{article.description}</p>
         <p className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-brand">
           Read the guide <FiArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
         </p>
