@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="752" viewBox="0 0 640 752" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Same suburb, same offer. The ad changed the price.">
+<title>Same suburb, same offer. The ad changed the price.</title>
+<rect width="640" height="752" fill="#ffffff"/>
+<text x="28" y="66" font-size="36" font-weight="700" fill="#0f172a">Same suburb, same offer.</text>
+<text x="28" y="108" font-size="36" font-weight="700" fill="#0f172a">The ad changed the price.</text>
+<text x="28" y="146" font-size="22" fill="#475569">Cost per seller lead for five</text>
+<text x="28" y="174" font-size="22" fill="#475569">ads in one Boksburg campaign</text>
+<path d="M28 240h32.967157894736836a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-32.967157894736836z" fill="#0086ff"/>
+<path d="M28 336h47.90694736842105a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-47.90694736842105z" fill="#0086ff"/>
+<path d="M28 432h65.70147368421053a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-65.70147368421053z" fill="#0086ff"/>
+<path d="M28 528h310.30484210526316a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-310.30484210526316z" fill="#cbd5e1"/>
+<path d="M28 624h435.2471578947368a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-435.2471578947368z" fill="#cbd5e1"/>
+<text x="28" y="228" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Ad 1</text>
+<text x="78.96715789473683" y="267" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">R8.19</text>
+<text x="28" y="324" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Ad 2</text>
+<text x="93.90694736842104" y="363" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">R11.33</text>
+<text x="28" y="420" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Ad 3</text>
+<text x="111.70147368421053" y="459" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">R15.07</text>
+<text x="28" y="516" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Ad 4</text>
+<text x="612" y="516" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">switched off</text>
+<text x="356.30484210526316" y="555" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">R66.48</text>
+<text x="28" y="612" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Ad 5</text>
+<text x="612" y="612" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">switched off</text>
+<text x="481.2471578947368" y="651" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">R92.74</text>
+<text x="28" y="704" font-size="18" fill="#64748b">Source: Meta Ads Manager, one Boksburg seller campaign</text>
+<text x="612" y="730" font-size="18" font-weight="700" fill="#64748b" text-anchor="end">estatekit.co</text>
+</svg>

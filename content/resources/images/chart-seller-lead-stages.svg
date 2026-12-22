@@ -1,36 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="412" viewBox="0 0 760 412" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Where 2,247 seller leads ended up">
-<rect width="760" height="412" fill="#ffffff"/>
-<text x="24" y="40" font-size="21" font-weight="700" fill="#0f172a">Where 2,247 seller leads ended up</text>
-<text x="24" y="66" font-size="14" fill="#475569">Stage in the agent's dashboard, June to December 2026</text>
-<line x1="204" y1="84" x2="204" y2="352" stroke="#e2e8f0" stroke-width="1"/>
-<text x="190" y="109" font-size="14" fill="#0f172a" text-anchor="end">New Lead (not yet worked)</text>
-<path d="M204 92h395.99999999999994a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-395.99999999999994z" fill="#b8dcff"/>
-<text x="612" y="109" font-size="14" font-weight="600" fill="#0f172a">55%</text>
-<text x="643.2" y="109" font-size="13" fill="#94a3b8">1,233</text>
-<text x="190" y="147" font-size="14" fill="#0f172a" text-anchor="end">Contacted</text>
-<path d="M204 130h87.80859691808597a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-87.80859691808597z" fill="#b8dcff"/>
-<text x="303.808596918086" y="147" font-size="14" font-weight="600" fill="#0f172a">13%</text>
-<text x="335.00859691808597" y="147" font-size="13" fill="#94a3b8">283</text>
-<text x="190" y="185" font-size="14" fill="#0f172a" text-anchor="end">No answer</text>
-<path d="M204 168h76.77858880778588a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-76.77858880778588z" fill="#b8dcff"/>
-<text x="292.77858880778587" y="185" font-size="14" font-weight="600" fill="#0f172a">11%</text>
-<text x="323.97858880778585" y="185" font-size="13" fill="#94a3b8">249</text>
-<text x="190" y="223" font-size="14" fill="#0f172a" text-anchor="end">Lost</text>
-<path d="M204 206h96.5677210056772a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-96.5677210056772z" fill="#b8dcff"/>
-<text x="312.5677210056772" y="223" font-size="14" font-weight="600" fill="#0f172a">14%</text>
-<text x="343.7677210056772" y="223" font-size="13" fill="#94a3b8">310</text>
-<text x="190" y="261" font-size="14" fill="#0f172a" text-anchor="end">Invalid number</text>
-<path d="M204 244h19.033252230332522a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-19.033252230332522z" fill="#b8dcff"/>
-<text x="235.03325223033252" y="261" font-size="14" font-weight="600" fill="#0f172a">3%</text>
-<text x="257.8332522303325" y="261" font-size="13" fill="#94a3b8">71</text>
-<text x="190" y="299" font-size="14" fill="#0f172a" text-anchor="end">Booked a valuation</text>
-<path d="M204 282h19.033252230332522a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-19.033252230332522z" fill="#0086ff"/>
-<text x="235.03325223033252" y="299" font-size="14" font-weight="600" fill="#0f172a">3%</text>
-<text x="257.8332522303325" y="299" font-size="13" fill="#94a3b8">71</text>
-<text x="190" y="337" font-size="14" fill="#0f172a" text-anchor="end">Mandate signed</text>
-<path d="M204 320h5.083536090835359a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-5.083536090835359z" fill="#0086ff"/>
-<text x="221.08353609083537" y="337" font-size="14" font-weight="600" fill="#0f172a">1%</text>
-<text x="243.88353609083538" y="337" font-size="13" fill="#94a3b8">28</text>
-<text x="24" y="392" font-size="12" fill="#94a3b8">Source: EstateKit dashboard, 2,247 seller leads. Stage is what agents logged.</text>
-<text x="736" y="392" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="end">estatekit.co</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="968" viewBox="0 0 640 968" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="More than half were never worked">
+<title>More than half were never worked</title>
+<rect width="640" height="968" fill="#ffffff"/>
+<text x="28" y="66" font-size="36" font-weight="700" fill="#0f172a">More than half</text>
+<text x="28" y="108" font-size="36" font-weight="700" fill="#0f172a">were never worked</text>
+<text x="28" y="146" font-size="22" fill="#475569">Stage in the agent's dashboard,</text>
+<text x="28" y="174" font-size="22" fill="#475569">June to December 2026</text>
+<path d="M28 240h446a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-446z" fill="#0086ff"/>
+<path d="M28 336h97.74371451743716a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-97.74371451743716z" fill="#cbd5e1"/>
+<path d="M28 432h85.27980535279806a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-85.27980535279806z" fill="#cbd5e1"/>
+<path d="M28 528h107.64152473641525a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-107.64152473641525z" fill="#cbd5e1"/>
+<path d="M28 624h20.02757502027575a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-20.02757502027575z" fill="#cbd5e1"/>
+<path d="M28 720h20.02757502027575a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-20.02757502027575z" fill="#cbd5e1"/>
+<path d="M28 816h5.1321978913219795a5.1321978913219795 5.1321978913219795 0 0 1 5.1321978913219795 5.1321978913219795v25.73560421735604a5.1321978913219795 5.1321978913219795 0 0 1 -5.1321978913219795 5.1321978913219795h-5.1321978913219795z" fill="#cbd5e1"/>
+<text x="28" y="228" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">New Lead (not yet worked)</text>
+<text x="612" y="228" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1,233</text>
+<text x="492" y="267" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">55%</text>
+<text x="28" y="324" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Contacted</text>
+<text x="612" y="324" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">283</text>
+<text x="143.74371451743716" y="363" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">13%</text>
+<text x="28" y="420" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">No answer</text>
+<text x="612" y="420" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">249</text>
+<text x="131.27980535279806" y="459" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">11%</text>
+<text x="28" y="516" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Lost</text>
+<text x="612" y="516" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">310</text>
+<text x="153.64152473641525" y="555" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">14%</text>
+<text x="28" y="612" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Invalid number</text>
+<text x="612" y="612" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">71</text>
+<text x="66.02757502027575" y="651" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">3%</text>
+<text x="28" y="708" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Booked an appointment</text>
+<text x="612" y="708" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">71</text>
+<text x="66.02757502027575" y="747" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">3%</text>
+<text x="28" y="804" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Mandate signed</text>
+<text x="612" y="804" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">28</text>
+<text x="50.26439578264396" y="843" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">1%</text>
+<text x="28" y="896" font-size="18" fill="#64748b">Source: EstateKit dashboard, 2,247 seller leads. Stage is what</text>
+<text x="28" y="920" font-size="18" fill="#64748b">agents logged.</text>
+<text x="612" y="946" font-size="18" font-weight="700" fill="#64748b" text-anchor="end">estatekit.co</text>
 </svg>

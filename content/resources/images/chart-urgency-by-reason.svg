@@ -1,36 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="412" viewBox="0 0 760 412" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Who wants to sell soonest">
-<rect width="760" height="412" fill="#ffffff"/>
-<text x="24" y="40" font-size="21" font-weight="700" fill="#0f172a">Who wants to sell soonest</text>
-<text x="24" y="66" font-size="14" fill="#475569">Share planning to sell within 3 months, by reason for selling</text>
-<line x1="204" y1="84" x2="204" y2="352" stroke="#e2e8f0" stroke-width="1"/>
-<text x="190" y="109" font-size="14" fill="#0f172a" text-anchor="end">Relocating</text>
-<path d="M204 92h318.4a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-318.4z" fill="#0086ff"/>
-<text x="534.4" y="109" font-size="14" font-weight="600" fill="#0f172a">40%</text>
-<text x="565.6" y="109" font-size="13" fill="#94a3b8">of 273</text>
-<text x="190" y="147" font-size="14" fill="#0f172a" text-anchor="end">Financial reasons</text>
-<path d="M204 130h311.2a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-311.2z" fill="#0086ff"/>
-<text x="527.2" y="147" font-size="14" font-weight="600" fill="#0f172a">39%</text>
-<text x="558.4000000000001" y="147" font-size="13" fill="#94a3b8">of 94</text>
-<text x="190" y="185" font-size="14" fill="#0f172a" text-anchor="end">Inherited property</text>
-<path d="M204 168h222.4a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-222.4z" fill="#b8dcff"/>
-<text x="438.4" y="185" font-size="14" font-weight="600" fill="#0f172a">28%</text>
-<text x="469.59999999999997" y="185" font-size="13" fill="#94a3b8">of 46</text>
-<text x="190" y="223" font-size="14" fill="#0f172a" text-anchor="end">Retirement</text>
-<path d="M204 206h216a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-216z" fill="#b8dcff"/>
-<text x="432" y="223" font-size="14" font-weight="600" fill="#0f172a">28%</text>
-<text x="463.2" y="223" font-size="13" fill="#94a3b8">of 80</text>
-<text x="190" y="261" font-size="14" fill="#0f172a" text-anchor="end">Upgrading</text>
-<path d="M204 244h188.8a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-188.8z" fill="#b8dcff"/>
-<text x="404.8" y="261" font-size="14" font-weight="600" fill="#0f172a">24%</text>
-<text x="436" y="261" font-size="13" fill="#94a3b8">of 145</text>
-<text x="190" y="299" font-size="14" fill="#0f172a" text-anchor="end">Downsizing</text>
-<path d="M204 282h178.4a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-178.4z" fill="#b8dcff"/>
-<text x="394.4" y="299" font-size="14" font-weight="600" fill="#0f172a">23%</text>
-<text x="425.59999999999997" y="299" font-size="13" fill="#94a3b8">of 232</text>
-<text x="190" y="337" font-size="14" fill="#0f172a" text-anchor="end">Just curious</text>
-<path d="M204 320h149.6a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4h-149.6z" fill="#b8dcff"/>
-<text x="365.6" y="337" font-size="14" font-weight="600" fill="#0f172a">19%</text>
-<text x="396.8" y="337" font-size="13" fill="#94a3b8">of 52</text>
-<text x="24" y="392" font-size="12" fill="#94a3b8">Source: EstateKit dashboard, seller leads who answered both questions</text>
-<text x="736" y="392" font-size="12" font-weight="700" fill="#94a3b8" text-anchor="end">estatekit.co</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="926" viewBox="0 0 640 926" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Who wants to sell soonest">
+<title>Who wants to sell soonest</title>
+<rect width="640" height="926" fill="#ffffff"/>
+<text x="28" y="66" font-size="36" font-weight="700" fill="#0f172a">Who wants to sell soonest</text>
+<text x="28" y="104" font-size="22" fill="#475569">Share planning to sell within 3</text>
+<text x="28" y="132" font-size="22" fill="#475569">months, by reason for selling</text>
+<path d="M28 198h358.31199999999995a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-358.31199999999995z" fill="#0086ff"/>
+<path d="M28 294h350.17599999999993a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-350.17599999999993z" fill="#0086ff"/>
+<path d="M28 390h249.832a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-249.832z" fill="#b8dcff"/>
+<path d="M28 486h242.59999999999997a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-242.59999999999997z" fill="#b8dcff"/>
+<path d="M28 582h211.864a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-211.864z" fill="#b8dcff"/>
+<path d="M28 678h200.112a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-200.112z" fill="#b8dcff"/>
+<path d="M28 774h167.56799999999998a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-167.56799999999998z" fill="#b8dcff"/>
+<text x="28" y="186" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Relocating</text>
+<text x="612" y="186" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 273</text>
+<text x="404.31199999999995" y="225" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">40%</text>
+<text x="28" y="282" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Financial reasons</text>
+<text x="612" y="282" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 94</text>
+<text x="396.17599999999993" y="321" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">39%</text>
+<text x="28" y="378" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Inherited property</text>
+<text x="612" y="378" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 46</text>
+<text x="295.832" y="417" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">28%</text>
+<text x="28" y="474" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Retirement</text>
+<text x="612" y="474" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 80</text>
+<text x="288.59999999999997" y="513" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">28%</text>
+<text x="28" y="570" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Upgrading</text>
+<text x="612" y="570" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 145</text>
+<text x="257.86400000000003" y="609" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">24%</text>
+<text x="28" y="666" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Downsizing</text>
+<text x="612" y="666" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 232</text>
+<text x="246.112" y="705" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">23%</text>
+<text x="28" y="762" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Just curious</text>
+<text x="612" y="762" font-size="20" fill="#64748b" text-anchor="end" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">of 52</text>
+<text x="213.56799999999998" y="801" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">19%</text>
+<text x="28" y="854" font-size="18" fill="#64748b">Source: EstateKit dashboard, seller leads who answered both</text>
+<text x="28" y="878" font-size="18" fill="#64748b">questions</text>
+<text x="612" y="904" font-size="18" font-weight="700" fill="#64748b" text-anchor="end">estatekit.co</text>
 </svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="464" viewBox="0 0 640 464" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" role="img" aria-label="Call the same day, book twice as many">
+<title>Call the same day, book twice as many</title>
+<rect width="640" height="464" fill="#ffffff"/>
+<text x="28" y="66" font-size="36" font-weight="700" fill="#0f172a">Call the same day,</text>
+<text x="28" y="108" font-size="36" font-weight="700" fill="#0f172a">book twice as many</text>
+<text x="28" y="146" font-size="22" fill="#475569">Share of seller leads that</text>
+<text x="28" y="174" font-size="22" fill="#475569">became a booked appointment</text>
+<path d="M28 240h389.5a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-389.5z" fill="#0086ff"/>
+<path d="M28 336h190.62a6 6 0 0 1 6 6v24a6 6 0 0 1 -6 6h-190.62z" fill="#cbd5e1"/>
+<text x="28" y="228" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Called within 24 hours</text>
+<text x="435.5" y="267" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">17.5%</text>
+<text x="28" y="324" font-size="26" font-weight="600" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">Called later</text>
+<text x="236.62" y="363" font-size="28" font-weight="700" fill="#0f172a" stroke="#ffffff" stroke-width="7" paint-order="stroke" stroke-linejoin="round">8.7%</text>
+<text x="28" y="416" font-size="18" fill="#64748b">Calls agents logged: 46 of 263 and 8 of 92. A small sample.</text>
+<text x="612" y="442" font-size="18" font-weight="700" fill="#64748b" text-anchor="end">estatekit.co</text>
+</svg>
