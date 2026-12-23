@@ -9,6 +9,7 @@ Everything here is loaded by name (webp, jpg, png or svg).
 | agent-johan, agent-zanele, home-brick, reviewer | Small photos in the Google examples |
 | chat-juani, chat-sakhile | Real WhatsApp messages from clients, cropped from assets/juani.png and assets/sakhile-01.png |
 | google-logo.svg | Google wordmark |
+| google-logo-bold.svg | The same, thicker, to match the heavy headings |
 
 The site images are rendered, not drawn by hand. To change a photo, replace the
 file with the same name in scripts/website-designs/photos/ and run:

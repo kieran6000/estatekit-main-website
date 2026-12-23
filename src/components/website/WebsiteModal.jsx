@@ -121,8 +121,8 @@ export default function WebsiteModal({ open, plan = "google", onClose }) {
               </>
             ) : (
               <>
-                <h2 className="text-2xl font-black leading-tight text-brand [text-wrap:balance] sm:text-[1.9rem]">Get Your Website Live In 7 Days For Just</h2>
-                <p className="mt-1 text-3xl font-black italic sm:text-4xl">{price.price}/month</p>
+                <h2 className="font-[Arial,Helvetica,sans-serif] text-[1.7rem] font-bold leading-tight text-brand [text-wrap:balance] sm:text-4xl sm:leading-tight">We Help Estate Agents Get More Leads For Just</h2>
+                <p className="mt-1.5 font-[Arial,Helvetica,sans-serif] text-[1.7rem] font-extrabold italic sm:text-4xl">{price.price}/month</p>
 
                 <div role="progressbar" aria-valuenow={progress} aria-valuemin={0} aria-valuemax={100} aria-label="How far you are" className="mt-5 h-6 w-full overflow-hidden rounded-full bg-slate-200">
                   <div className="ek-stripes flex h-full items-center justify-center rounded-full bg-brand text-xs font-bold text-white transition-[width] duration-500" style={{ width: `${progress}%` }}>{progress}%</div>

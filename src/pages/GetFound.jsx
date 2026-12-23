@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiCheck, FiChevronDown, FiHelpCircle, FiMinus, FiTag, FiUsers } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiChevronDown, FiHelpCircle, FiTag, FiUsers } from "react-icons/fi";
 import logo from "../../assets/secondary.svg";
 import heroBg from "../../assets/hero-bg.webp";
 import HomeFooter from "../components/home/HomeFooter";
@@ -37,19 +37,6 @@ const PLANS = [
     contract: "R299",
     monthly: "R599",
     highlights: ["Your own one-page website", "Home evaluation form to your WhatsApp", "Hosting and security", "Help turning past clients into reviews"],
-    full: [
-      ["One-page website: photo, story, areas, reviews, recent sales", true],
-      ["Home evaluation form, enquiries to your WhatsApp", true],
-      ["WhatsApp and call buttons", true],
-      ["Hosting and security", true],
-      ["Help turning past clients into reviews", true],
-      ["Small website changes", "1 a month"],
-      ["Google Business Profile set up or cleaned up", false],
-      ["QR code for reviews", false],
-      ["Google posts", false],
-      ["Replies drafted for new reviews", false],
-      ["Monthly update on WhatsApp", false],
-    ],
   },
   {
     name: "Website + Google",
@@ -57,21 +44,11 @@ const PLANS = [
     monthly: "R899",
     featured: true,
     highlights: ["Everything in Website", "Google profile set up or cleaned up", "QR code and review replies drafted", "2 Google posts a month", "Monthly update on WhatsApp"],
-    full: [
-      ["One-page website: photo, story, areas, reviews, recent sales", true],
-      ["Home evaluation form, enquiries to your WhatsApp", true],
-      ["WhatsApp and call buttons", true],
-      ["Hosting and security", true],
-      ["Help turning past clients into reviews", true],
-      ["Small website changes", "2 a month"],
-      ["Google Business Profile set up or cleaned up", true],
-      ["QR code for reviews", true],
-      ["Google posts", "2 a month"],
-      ["Replies drafted for new reviews", true],
-      ["Monthly update on WhatsApp", true],
-    ],
   },
 ];
+
+/* Lebogang is left off this page only. */
+const VIDEOS = VIDEO_TESTIMONIALS.filter((t) => t.name !== "Lebogang M.");
 
 const STEPS = [
   ["Tell us about you", "Answer 4 quick questions, watch a short video and pick a time for a call."],
@@ -84,7 +61,7 @@ const FAQ = [
   { q: "When do I pay?", a: "After you have seen your website and you like it. There is no setup fee." },
   { q: "Who owns the domain?", a: "You do. You pick it, we buy it in your name, and we invoice you for it separately." },
   { q: "What happens if I cancel?", a: "You keep your domain, photos, words and Google profile. We own the design and hosting, so the website comes down." },
-  { q: "Will this get me leads?", a: "It helps people who look you up trust you enough to call. We do not promise a number of leads or first place on Google. If you want new sellers every month, that is our main service." },
+  { q: "Will this get me leads?", a: "That is what it is built for. Sellers who look you up find you, trust you and message you on WhatsApp. How many depends on your area and how many people look you up." },
   { q: "What if I have no reviews yet?", a: "We start there and help you get your first ones from past clients. They are always real. We never write, buy or filter reviews." },
   { q: "What is not included?", a: "Ads, property listing feeds, and writing or buying reviews." },
   { q: "Can my whole team get websites?", a: "Yes. Tell us how many agents you have on the call and we will give you a team price." },
@@ -168,26 +145,6 @@ function PlanCard({ plan, mode, onStart }) {
   );
 }
 
-function CompareTable() {
-  const cell = (v) => (v === true ? <FiCheck className="mx-auto text-brand" size={20} aria-label="Included" /> : v === false ? <FiMinus className="mx-auto text-slate-300" size={20} aria-label="Not included" /> : v);
-  return (
-    <div className="mt-12 overflow-hidden rounded-2xl border-2 border-slate-200 bg-white">
-      <table className="w-full text-left text-sm sm:text-base">
-        <thead className="bg-slate-50 text-slate-900">
-          <tr><th className="px-4 py-4 font-black sm:px-6">What you get</th><th className="w-24 px-2 py-4 text-center font-black sm:w-44">Website</th><th className="w-24 px-2 py-4 text-center font-black text-brand sm:w-44">Website + Google</th></tr>
-        </thead>
-        <tbody>
-          {PLANS[0].full.map(([label, v], i) => (
-            <tr key={label} className="border-t border-slate-200 font-medium text-slate-800">
-              <td className="px-4 py-3.5 sm:px-6">{label}</td><td className="px-2 text-center">{cell(v)}</td><td className="px-2 text-center">{cell(PLANS[1].full[i][1])}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 /* ── Page ────────────────────────────────────────────────────────────── */
 
 export default function GetFound() {
@@ -239,10 +196,12 @@ export default function GetFound() {
       <section className="bg-[#e6f0ff] pt-9 sm:pt-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand sm:text-sm sm:tracking-[0.16em]">For South African estate agents</p>
-          <h1 className="mx-auto mt-4 max-w-4xl text-[1.55rem] font-black leading-[1.2] text-slate-900 [text-wrap:balance] sm:text-3xl lg:text-4xl lg:leading-[1.18]">
-            Get a website that turns visitors into <span className="text-brand">appointments</span> and past clients into <span className="text-brand">referrals</span>, live in 7 days for just R599 a month
+          {/* Same type as the page this is modelled on: two plain lines, then the price on its own */}
+          <h1 className="-mx-3 mt-3 font-[Arial,Helvetica,sans-serif] text-[30px] font-bold leading-[1.25] text-brand [text-wrap:balance] md:text-[38px] lg:mx-0 xl:-mx-14 xl:text-[48px]">
+            Get a Website That Turns Visitors Into Appointments and Past Clients Into Referrals for Just
+            <span className="mt-2 block whitespace-nowrap text-[25px] font-extrabold italic text-black sm:text-[1em]">R599/mo, Live in 7 Days👇</span>
           </h1>
-          <div className="mx-auto mt-8 max-w-2xl"><VslPreview onClick={startGoogle} /></div>
+          <div className="mx-auto mt-7 max-w-3xl"><VslPreview onClick={startGoogle} /></div>
           <StartButton onClick={startGoogle} className="mt-9 w-full sm:w-auto" />
         </div>
       </section>
@@ -277,23 +236,23 @@ export default function GetFound() {
       <section className="bg-white py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-6">
           <Heading sub="Sellers look you up before they call. We set up your website and your Google profile so they find you, not an old listing.">
-            Get found on <img src={pageImage("google-logo")} alt="Google" className="ml-1 inline-block h-[1em] w-auto align-[-0.24em]" />
+            Get found on <img src={pageImage("google-logo-bold")} alt="Google" className="inline-block h-[1.2em] w-auto align-[-0.315em]" />
           </Heading>
           <GoogleSearch />
-          <p className="mt-6 text-center text-sm text-slate-600">Example search. The agents and websites on this page are samples. The Google profile is part of the Website + Google plan.</p>
+          <p className="mt-6 text-center text-sm text-slate-600">Example search. Agents shown on this page are samples.</p>
         </div>
       </section>
 
       <section className="border-y border-blue-200 bg-[#e6f0ff] py-20 sm:py-24">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 md:grid-cols-2 lg:gap-20">
-          <div className="md:order-2">
+        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2 lg:gap-20">
+          <div className="lg:order-2">
             <h2 className="text-4xl font-black leading-tight [text-wrap:balance] sm:text-5xl">Turn past clients into <span className="text-brand">reviews and referrals</span></h2>
             <p className="mt-5 text-lg leading-relaxed text-slate-700">Your past clients already like you. Now everyone who searches for an agent in your area can see it.</p>
             <Ticks items={["More reviews on your Google profile", "A stronger spot when sellers search near you", "More people sent to you by past clients"]} />
           </div>
           <div>
             <GoogleGrowth />
-            <p className="mt-6 text-center text-sm text-slate-600">Example profile. Results are different for every agent.</p>
+            <p className="mt-6 text-center text-sm text-slate-600">Example profile</p>
           </div>
         </div>
       </section>
@@ -304,8 +263,8 @@ export default function GetFound() {
           <Heading icon={FiUsers} tag="Who we work with" sub="Real agents, talking about the seller ads we run for them.">
             Agents who <span className="text-brand">work with us</span>
           </Heading>
-          <div className="grid gap-x-8 md:grid-cols-2">
-            {VIDEO_TESTIMONIALS.map((t) => <TestimonialVideo key={t.mediaId} type="wistia" mediaId={t.mediaId} name={t.name} result={t.headline} />)}
+          <div className="grid gap-x-6 md:grid-cols-3">
+            {VIDEOS.map((t) => <TestimonialVideo key={t.mediaId} type="wistia" mediaId={t.mediaId} name={t.name} result={t.headline} />)}
           </div>
           {/* Real messages from clients, cropped but not edited. */}
           <div className="mx-auto grid max-w-3xl gap-8 sm:grid-cols-2">
@@ -352,7 +311,6 @@ export default function GetFound() {
           <div className="mt-10 grid gap-8 md:grid-cols-2">
             {PLANS.map((p) => <PlanCard key={p.name} plan={p} mode={mode} onStart={() => start(p.featured ? "google" : "website")} />)}
           </div>
-          <CompareTable />
           <p className="mt-6 text-center text-base text-slate-600">You pick and own your domain. We buy it in your name and invoice it separately.</p>
         </div>
       </section>

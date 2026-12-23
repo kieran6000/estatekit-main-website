@@ -53,20 +53,24 @@ function Results({ phone, ios }) {
       {phone ? (
         <StatusBar ios={ios} className="text-black" />
       ) : (
-        <div className="flex items-center gap-2 border-b border-[#dadce0] bg-[#f1f3f4] px-4 py-2.5">
-          <span className="h-3 w-3 rounded-full bg-[#ff5f57]" /><span className="h-3 w-3 rounded-full bg-[#febc2e]" /><span className="h-3 w-3 rounded-full bg-[#28c840]" />
-          <span className="ml-4 w-[30%] truncate rounded-full bg-white px-4 py-1 text-sm text-[#202124]">google.com</span>
-        </div>
+        <>
+          {/* Level with the camera notch, like a real Mac */}
+          <div className="flex h-[22px] items-center gap-4 bg-[#1d1d1f] px-5 text-xs text-white"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><span className="ml-auto">Wed 9:41</span></div>
+          <div className="relative flex h-11 items-center gap-2 border-b border-[#dadce0] bg-[#f1f3f4] px-5">
+            <span className="h-3 w-3 rounded-full bg-[#ff5f57]" /><span className="h-3 w-3 rounded-full bg-[#febc2e]" /><span className="h-3 w-3 rounded-full bg-[#28c840]" />
+            <span className="absolute left-1/2 w-[42%] -translate-x-1/2 rounded-full bg-white py-1.5 text-center text-sm text-[#202124]">google.com</span>
+          </div>
+        </>
       )}
-      <div className={`flex items-center px-4 pt-4 ${phone ? "flex-col gap-3" : "gap-8 sm:px-7"}`}>
+      <div className={`flex items-center ${phone ? "flex-col gap-3 px-4 pt-4" : "gap-8 px-9 pt-5"}`}>
         <img src={pageImage("google-logo")} alt="" className="h-[30px] flex-shrink-0" />
         <div className="flex w-full min-w-0 flex-1"><SearchBox>johan jansen estate agent</SearchBox></div>
       </div>
-      <div className={`mt-3 flex gap-5 overflow-hidden border-b border-[#ebebeb] px-4 text-sm text-[#5f6368] ${phone ? "" : "sm:gap-6 sm:px-7 sm:pl-[9.8rem]"}`}>
+      <div className={`mt-3 flex overflow-hidden border-b border-[#ebebeb] text-sm text-[#5f6368] ${phone ? "gap-5 px-4" : "gap-7 pl-[11.1rem]"}`}>
         <span className="border-b-[3px] border-[#1a73e8] pb-2.5 font-medium text-[#1a73e8]">All</span>
         {["Images", "Maps", "News", "Videos"].map((t) => <span key={t} className="pb-2.5">{t}</span>)}
       </div>
-      <div className={`grid gap-6 px-4 py-5 ${phone ? "[&>*:last-child]:order-first" : "grid-cols-[1fr_19rem] px-7"}`}>
+      <div className={`grid ${phone ? "gap-6 px-4 py-5 [&>*:last-child]:order-first" : "grid-cols-[1fr_19.5rem] gap-8 px-9 py-5"}`}>
         <div className="space-y-7">
           <Result
             icon={<img src={pageImage("agent-johan")} alt="" className="h-9 w-9 rounded-full object-cover" loading="lazy" />}
@@ -115,7 +119,12 @@ export function GoogleSearch() {
   const ios = usePhoneType() === "ios";
   return (
     <>
-      <Device type="macbook" className="mx-auto hidden w-full max-w-5xl md:block"><Results /></Device>
+      <Device type="macbook" className="mx-auto hidden w-full max-w-5xl md:block">
+        {/* Laid out once at 860px and scaled, so it looks the same at every size. */}
+        <div className="h-full" style={{ containerType: "inline-size" }}>
+          <div className="h-[561px] w-[860px] origin-top-left" style={{ transform: "scale(tan(atan2(100cqw, 860px)))" }}><Results /></div>
+        </div>
+      </Device>
       <Device type={ios ? "iphone" : "pixel"} className="mx-auto w-full max-w-[330px] md:hidden"><Results phone ios={ios} /></Device>
     </>
   );

@@ -52,9 +52,10 @@ const PHONE = `(() => { const n = document.querySelector("nav"); n.style.padding
   document.body.prepend(s); })()`;
 
 /** The site open in a browser, sized for a device screen. */
-const desktop = (d, w, h) => `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:${w}px;height:${h}px;overflow:hidden;font:500 13px Inter,Arial,sans-serif;color:#1d1d1f;background:#fff}
-.t{height:46px;background:#f7f7f8;border-bottom:1px solid #dcdce0;display:flex;align-items:center;padding:0 18px;gap:8px}.t s{width:12px;height:12px;border-radius:50%}.u{margin-left:22px;width:32%;background:#e9e9ec;border-radius:8px;text-align:center;padding:5px;font-size:17px;color:#3a3a3c}
-iframe{border:0;width:${w}px;height:${h - 46}px;display:block}</style><div class="t"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s><div class="u">${d.url}</div></div><iframe src="${d.id}.html"></iframe>`;
+const desktop = (d, w, h, notch) => `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:${w}px;height:${h}px;overflow:hidden;font:500 13px Inter,Arial,sans-serif;color:#1d1d1f;background:#fff}
+.m{height:${notch}px;background:#1d1d1f}
+.t{position:relative;height:46px;background:#f7f7f8;border-bottom:1px solid #dcdce0;display:flex;align-items:center;padding:0 18px;gap:8px}.t s{width:12px;height:12px;border-radius:50%}.u{position:absolute;left:32%;width:36%;background:#e9e9ec;border-radius:8px;text-align:center;padding:5px;font-size:17px;color:#3a3a3c}
+iframe{border:0;width:${w}px;height:${h - 46 - notch}px;display:block}</style>${notch ? `<div class="m"></div>` : ""}<div class="t"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s><div class="u">${d.url}</div></div><iframe src="${d.id}.html"></iframe>`;
 
 // Only the pictures the page uses. The narrow sizes keep the text readable
 // once the picture is shrunk into a device frame.
@@ -69,7 +70,7 @@ for (const d of DESIGNS.filter((x) => SHOTS[x.id] && (!only.length || only.inclu
   else {
     const [w, h] = kind === "laptop" ? [800, 520] : [1000, 563];
     const wrap = join(dir, `${d.id}-${kind}.html`);
-    writeFileSync(wrap, desktop(d, w, h));
+    writeFileSync(wrap, desktop(d, w, h, kind === "laptop" ? 19 : 0));
     await shot(wrap, name, w, h, 1.6, 84);
   }
 }
