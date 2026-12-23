@@ -26,7 +26,6 @@ import Author from "./pages/Author";
 import { AUTHOR } from "./config/schema";
 import BookingPage from "./pages/BookingPage";
 import GetFound from "./pages/GetFound";
-import GetFoundDemo from "./pages/GetFoundDemo";
 
 export default function App() {
   // Who EstateKit is, on every page, so a crawler landing anywhere can tie
@@ -56,7 +55,6 @@ export default function App() {
         <Route path="/book" element={<BookingPage />} />
         <Route path="/results" element={<Results />} />
         <Route path="/get-found" element={<GetFound />} />
-        <Route path="/get-found/demo" element={<GetFoundDemo />} />
         <Route path="/thank-you" element={<Thanks />} />
         <Route path="/rebook" element={<Rebook />} />
         <Route path="/rebook/link" element={<RebookLink />} />

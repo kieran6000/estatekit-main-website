@@ -26,7 +26,6 @@ export const PRERENDER_ROUTES = [
   "/webinar",
   "/results",
   "/get-found",
-  "/get-found/demo",
 ];
 
 /** Client-only routes, served from the empty shell (app.html). */
