@@ -45,6 +45,7 @@ const PAGE_NAMES = {
   "/training/thank-you": "Training thank you",
   "/juani-results": "Juani results",
   "/sakhile-results": "Sakhile results",
+  "/get-found": "Agent websites",
 };
 
 function pagePath() {
@@ -68,6 +69,9 @@ export const ACTIVITY = {
   played: { title: "🎬 Played a video", color: 0x8b5cf6 },
   booked: { title: "🌱 Booked a call", color: 0x22c55e },
   disqualified: { title: "🚫 Lead disqualified", color: 0xef4444 },
+  websiteQualified: { title: "💻 Website lead qualified", color: 0x22c55e },
+  websiteMonthly: { title: "💳 Website lead wants month to month", color: 0xf59e0b },
+  websiteCall: { title: "📞 Website lead picked a call time. Confirm on WhatsApp", color: 0x22c55e },
   dropped: { title: "🚪 Did not book", color: 0x6b7280 },
 };
 
@@ -94,13 +98,15 @@ function trafficSource() {
  * @param {Record<string,string>} [opts.fields] - extra inline columns
  * @param {string} [opts.note] - full-width detail under the fields
  * @param {string} [opts.link] - e.g. a WhatsApp link to the lead
+ * @param {string} [opts.pipeline] - for offers other than the main funnel
+ * @param {boolean} [opts.ping] - also post to the bookings channel, with a ping
  */
-export function postActivity(kind, { who, fields = {}, note, link } = {}) {
+export function postActivity(kind, { who, fields = {}, note, link, pipeline = FUNNEL.pipeline, ping = false } = {}) {
   const meta = ACTIVITY[kind] || ACTIVITY.started;
 
   // Pipeline / Source / Page first, so every card in the feed lines up.
   const embedFields = [
-    { name: "Pipeline", value: FUNNEL.pipeline, inline: true },
+    { name: "Pipeline", value: pipeline, inline: true },
     { name: "Source", value: trafficSource(), inline: true },
     { name: "Page", value: currentPage(), inline: true },
   ];
@@ -117,7 +123,7 @@ export function postActivity(kind, { who, fields = {}, note, link } = {}) {
   });
 
   const embed = {
-    author: { name: who ? `${who} · ${FUNNEL.pipeline}` : FUNNEL.owner },
+    author: { name: who ? `${who} · ${pipeline}` : FUNNEL.owner },
     title: meta.title,
     color: meta.color,
     fields: embedFields,
@@ -136,6 +142,12 @@ export function postActivity(kind, { who, fields = {}, note, link } = {}) {
         content: "@everyone",
       }),
     ]);
+  }
+  if (ping) {
+    return Promise.all([
+      postDiscordEmbed(embed),
+      postDiscordEmbed(embed, { url: BOOKINGS_WEBHOOK, content: "@everyone" }),
+    ]).then((sent) => sent.some(Boolean));
   }
   return postDiscordEmbed(embed);
 }

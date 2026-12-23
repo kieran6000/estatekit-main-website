@@ -5,7 +5,7 @@ export const DISCORD_WEBHOOK_URL =
   import.meta.env.VITE_DISCORD_WEBHOOK_URL || DEFAULT_WEBHOOK_URL;
 
 /**
- * Posts a raw Discord embed. Never throws.
+ * Posts a raw Discord embed. Never throws; resolves to whether it was accepted.
  *
  * @param {object} embed
  * @param {object} [opts]
@@ -17,7 +17,7 @@ export const DISCORD_WEBHOOK_URL =
  */
 export async function postDiscordEmbed(embed, { username, url, content } = {}) {
   try {
-    await fetch(url || DISCORD_WEBHOOK_URL, {
+    const res = await fetch(url || DISCORD_WEBHOOK_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -29,8 +29,10 @@ export async function postDiscordEmbed(embed, { username, url, content } = {}) {
           : undefined,
       }),
     });
+    return res.ok;
   } catch (err) {
     console.error("Discord log failed:", err);
+    return false;
   }
 }
 

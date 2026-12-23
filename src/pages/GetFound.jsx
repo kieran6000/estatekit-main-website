@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiArrowRight, FiCheck, FiChevronDown, FiHelpCircle, FiMinus, FiSearch, FiStar, FiTag, FiUsers, FiZap } from "react-icons/fi";
 import logo from "../../assets/secondary.svg";
@@ -7,6 +7,8 @@ import HomeFooter from "../components/home/HomeFooter";
 import SectionTag from "../components/home/SectionTag";
 import RatingStars from "../components/home/Stars";
 import SocialProof from "../components/SocialProof";
+import Device from "../components/website/Device";
+import WebsiteModal from "../components/website/WebsiteModal";
 import TestimonialVideo from "../components/TestimonialVideo";
 import { VIDEO_TESTIMONIALS, WRITTEN_REVIEWS } from "../config/proof";
 import { TEAM } from "../config/team";
@@ -17,15 +19,11 @@ import { pageImage } from "../lib/pageImages";
 /**
  * /get-found: the done-for-you agent website offer. Copy stays plain (3rd to
  * 5th grade) and follows the offer rules: "home evaluation" not "valuation",
- * no promise of leads or Google rank, and the sign-up is a plain WhatsApp
- * message so it never counts as a Lead on the main pixel.
+ * no promise of leads or Google rank. Every button opens WebsiteModal, which
+ * qualifies the agent and never counts as a Lead on the main pixel.
  *
  * The agent sites shown are samples, built by scripts/website-designs.
  */
-
-const WHATSAPP = "https://wa.me/264858149056";
-const msg = (text) => `${WHATSAPP}?text=${encodeURIComponent(text)}`;
-const START_LINK = msg("Hi Kieran, I would like a website for my estate agent business.");
 
 const TITLE = "Estate Agent Websites Built in 7 Days | EstateKit";
 const DESCRIPTION =
@@ -74,7 +72,7 @@ const PLANS = [
 ];
 
 const STEPS = [
-  ["Tell us about you", "Send your photo, your areas and any reviews you have on WhatsApp."],
+  ["Tell us about you", "Answer a few questions and pick a time for a call. We talk about your areas and your reviews."],
   ["See your website in 48 hours", "We send you a link. Open it on your phone and tell us what to change. You have not paid yet."],
   ["Go live in 7 days", "Pay, fill in one short form, and your website is live within 7 days."],
 ];
@@ -87,7 +85,7 @@ const FAQ = [
   { q: "Will this get me leads?", a: "It helps people who look you up trust you enough to call. We do not promise a number of leads or first place on Google. If you want new sellers every month, that is our main service." },
   { q: "What if I have no reviews yet?", a: "We start there. You get a review link and messages to send. You ask every past client, not only happy ones, and give nothing in return. We never write, buy or filter reviews." },
   { q: "What is not included?", a: "Ads, property listing feeds, and writing or buying reviews." },
-  { q: "Can my whole team get websites?", a: "Yes. Send us a message with the number of agents and we will send you a team price." },
+  { q: "Can my whole team get websites?", a: "Yes. Tell us how many agents you have on the call and we will give you a team price." },
 ];
 
 /* ── Google results page, drawn to match the real thing ──────────────── */
@@ -108,11 +106,23 @@ function Stars() {
   );
 }
 
-function GoogleSerp() {
+/** The strip at the top of a real screen: menu bar on a Mac, clock on a phone. */
+function ScreenBar({ phone, dark = false }) {
+  return phone ? (
+    <div className={`flex items-center justify-between px-8 pb-3 pt-4 text-sm font-semibold ${dark ? "bg-[#008069] text-white" : "text-black"}`}>
+      <span>9:41</span><span className="h-2.5 w-5 rounded-[3px] bg-current" />
+    </div>
+  ) : (
+    <div className="flex h-7 items-center gap-4 bg-[#e9ecf2] px-4 text-xs text-black"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><span className="ml-auto">Tue 9:41</span></div>
+  );
+}
+
+function GoogleSerp({ phone = false }) {
   return (
-    <div className="overflow-hidden rounded-xl bg-white text-left shadow-xl ring-1 ring-black/10" style={G_FONT}>
+    <div className="h-full overflow-hidden bg-white text-left" style={G_FONT}>
+      <ScreenBar phone={phone} />
       {/* browser bar */}
-      <div className="flex items-center gap-2 border-b border-[#dadce0] bg-[#f1f3f4] px-3 py-2">
+      <div className="hidden items-center gap-2 border-b border-[#dadce0] bg-[#f1f3f4] px-3 py-2 md:flex">
         <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" /><span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" /><span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
         <span className="ml-3 flex-1 truncate rounded-full bg-white px-4 py-1 text-xs text-[#202124]">google.com/search?q=johan+jansen+estate+agent</span>
       </div>
@@ -189,11 +199,26 @@ function GoogleSerp() {
 
 /* ── Building blocks ─────────────────────────────────────────────────── */
 
-function StartButton({ children = "Get My Website", href = START_LINK, className = "" }) {
+function StartButton({ onClick, className = "" }) {
   return (
-    <a href={href} className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-7 py-4 text-base font-bold text-white transition-colors hover:bg-blue-700 ${className}`}>
-      {children} <FiArrowRight size={20} aria-hidden="true" />
-    </a>
+    <button type="button" onClick={onClick} className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-7 py-4 text-base font-bold text-white transition-colors hover:bg-blue-700 ${className}`}>
+      Get My Website <FiArrowRight size={20} aria-hidden="true" />
+    </button>
+  );
+}
+
+/* A paused sales video that opens the questions when clicked. There is no
+   recording yet: when there is, swap the picture and play it in the pop-up. */
+function VideoCard({ onClick }) {
+  return (
+    <button type="button" onClick={onClick} aria-label="See how it works" className="group relative block aspect-video w-full overflow-hidden rounded-xl bg-slate-900 shadow-2xl ring-1 ring-black/10">
+      <img src={pageImage("site-classic-laptop")} alt="" className="h-full w-full scale-105 object-cover object-top blur-[3px]" />
+      <span className="absolute inset-0 bg-black/30" />
+      <img src={TEAM[0].photo} alt="" className="absolute bottom-[5%] left-[3%] aspect-square w-[21%] rounded-full border-4 border-white bg-white object-cover shadow-xl" />
+      <span className="absolute left-1/2 top-1/2 flex h-14 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl border-[3px] border-white bg-[#ff0000] shadow-xl transition-transform group-hover:scale-110 sm:h-16 sm:w-24">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.500v15l13-7.500z" /></svg>
+      </span>
+    </button>
   );
 }
 
@@ -207,27 +232,7 @@ function Heading({ icon, tag, children, sub }) {
   );
 }
 
-function Browser({ url, children, className = "" }) {
-  return (
-    <div className={`overflow-hidden rounded-xl bg-white ring-1 ring-black/10 ${className}`}>
-      <div className="flex items-center gap-1.5 border-b border-slate-200 bg-slate-100 px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-slate-300" /><span className="h-2 w-2 rounded-full bg-slate-300" /><span className="h-2 w-2 rounded-full bg-slate-300" />
-        <span className="ml-2 min-w-0 flex-1 truncate rounded-md bg-white px-3 py-0.5 text-left text-[11px] text-slate-500">{url}</span>
-      </div>
-      {children}
-    </div>
-  );
-}
-
-function Phone({ src, alt, className = "", eager }) {
-  return (
-    <div className={`overflow-hidden rounded-[1.9rem] border-[6px] border-slate-900 bg-slate-900 shadow-2xl ring-1 ring-white/20 ${className}`}>
-      <img src={src} alt={alt} width="624" height="1350" loading={eager ? "eager" : "lazy"} className="block w-full rounded-[1.5rem]" />
-    </div>
-  );
-}
-
-function PageNav() {
+function PageNav({ onStart }) {
   const [pastHero, setPastHero] = useState(false);
   useEffect(() => {
     const fn = () => setPastHero(window.scrollY > 600);
@@ -243,7 +248,7 @@ function PageNav() {
           {[["How it works", "#how"], ["Pricing", "#pricing"], ["Questions", "#questions"]].map(([label, href]) => (
             <a key={href} href={href} className="hidden text-sm font-semibold text-black transition-colors hover:text-brand md:block">{label}</a>
           ))}
-          {pastHero ? <a href={START_LINK} className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-700">Get My Website</a> : null}
+          {pastHero ? <button type="button" onClick={onStart} className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-700">Get My Website</button> : null}
         </div>
       </div>
     </nav>
@@ -266,23 +271,27 @@ function Ticks({ items }) {
 function ReviewChat() {
   const bubble = "relative max-w-[85%] rounded-lg px-3 py-2 text-[15px] leading-snug text-[#111b21] shadow-sm";
   return (
-    <div className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl text-left shadow-xl ring-1 ring-black/10" style={{ fontFamily: "Arimo, Arial, sans-serif" }}>
+    <Device type="iphone" className="mx-auto w-[300px] drop-shadow-2xl">
+      <div className="flex h-full flex-col text-left" style={{ fontFamily: "Arimo, Arial, sans-serif" }}>
+      <ScreenBar phone dark />
       <div className="flex items-center gap-3 bg-[#008069] px-4 py-3 text-white">
         <img src={pageImage("agent-zanele")} alt="" className="h-10 w-10 rounded-full object-cover" loading="lazy" />
         <div className="leading-tight"><p className="font-bold">Zanele Mbatha</p><p className="text-xs text-white/80">online</p></div>
       </div>
-      <div className="space-y-2.5 bg-[#efeae2] px-4 py-5">
+      <div className="flex-1 space-y-2.5 bg-[#efeae2] px-3 py-5">
         <div className={`${bubble} bg-white`}>Hi Karen, I hope the new house feels like home already. Would you leave me a short Google review? It helps other sellers find me.<span className="mt-1 block text-[#027eb5]">g.page/r/mbatha-realty/review</span><span className="block text-right text-[11px] text-[#667781]">09:14</span></div>
         <div className={`${bubble} ml-auto bg-[#d9fdd3]`}>Of course! Just did it now.<span className="block text-right text-[11px] text-[#667781]">09:31</span></div>
         <div className={`${bubble} ml-auto bg-[#d9fdd3]`}>My sister wants to sell in Ruimsig too. Can I give her your number?<span className="block text-right text-[11px] text-[#667781]">09:32</span></div>
       </div>
-    </div>
+      <div className="bg-[#efeae2] px-3 pb-8"><p className="rounded-full bg-white px-4 py-2.5 text-[15px] text-[#667781] shadow-sm">Message</p></div>
+      </div>
+    </Device>
   );
 }
 
 /* ── Pricing ─────────────────────────────────────────────────────────── */
 
-function PlanCard({ plan, mode }) {
+function PlanCard({ plan, mode, onStart }) {
   const price = mode === "contract" ? plan.contract : plan.monthly;
   return (
     <div className={`relative flex flex-col rounded-2xl border-2 bg-white p-8 ${plan.featured ? "border-brand shadow-xl shadow-blue-100" : "border-slate-200"}`}>
@@ -291,12 +300,13 @@ function PlanCard({ plan, mode }) {
       <p className="mt-2 text-sm font-semibold text-slate-600">{mode === "contract" ? "12-month contract" : "Month to month"} · No setup fee · Domain extra</p>
       <Ticks items={plan.highlights} />
       <div className="mt-auto pt-8">
-        <a
-          href={msg(`Hi Kieran, I would like the ${plan.name} plan (${price} a month, ${mode === "contract" ? "12-month contract" : "month to month"}).`)}
-          className={`block rounded-lg px-6 py-4 text-center text-base font-bold transition-colors ${plan.featured ? "bg-brand text-white hover:bg-blue-700" : "border-2 border-slate-200 text-slate-900 hover:border-brand hover:text-brand"}`}
+        <button
+          type="button"
+          onClick={onStart}
+          className={`block w-full rounded-lg px-6 py-4 text-center text-base font-bold transition-colors ${plan.featured ? "bg-brand text-white hover:bg-blue-700" : "border-2 border-slate-200 text-slate-900 hover:border-brand hover:text-brand"}`}
         >
           Choose {plan.name}
-        </a>
+        </button>
       </div>
     </div>
   );
@@ -327,6 +337,14 @@ function CompareTable() {
 export default function GetFound() {
   usePageMeta({ title: TITLE, description: DESCRIPTION, path: "/get-found" });
   const [mode, setMode] = useState("contract");
+  const [plan, setPlan] = useState("google");
+  const [applying, setApplying] = useState(false);
+  const start = (id) => {
+    setPlan(id);
+    setApplying(true);
+  };
+  const startGoogle = () => start("google");
+  const closeModal = useCallback(() => setApplying(false), []);
   const heroStyle = { backgroundImage: `url('${heroBg}')`, backgroundSize: "cover", backgroundPosition: "center" };
 
   const schema = useMemo(
@@ -359,34 +377,32 @@ export default function GetFound() {
 
   return (
     <div className="bg-white font-[Montserrat,sans-serif] text-slate-900 antialiased">
-      <PageNav />
+      <PageNav onStart={startGoogle} />
 
       {/* Hero: who it is for, the result and the price, one button, then the websites */}
-      <section className="overflow-hidden bg-gradient-to-b from-white to-blue-50 pt-10 sm:pt-14">
+      <section className="bg-[#e6f0ff] pt-9 sm:pt-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand sm:text-base">For South African estate agents</p>
-          <h1 className="mx-auto mt-5 max-w-5xl text-[2.1rem] font-black leading-[1.1] text-slate-900 [text-wrap:balance] sm:text-5xl lg:text-6xl">
-            Get a website that turns visitors into <span className="text-brand">appointments</span> and past clients into <span className="text-brand">referrals</span>, for just R299 a month
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand">For South African estate agents</p>
+          <h1 className="mx-auto mt-4 max-w-4xl text-[1.9rem] font-black leading-[1.12] text-slate-900 [text-wrap:balance] sm:text-4xl lg:text-5xl">
+            Get a website that turns visitors into <span className="text-brand">appointments</span> and past clients into <span className="text-brand">referrals</span>, for just R599 a month
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-slate-700">
-            We build it for you in 7 days, with no setup fee. We can get you found on Google too.
+          <p className="mx-auto mt-5 max-w-2xl text-lg font-medium leading-relaxed text-slate-700 [text-wrap:balance]">
+            We build it for you in 7 days, with no setup fee, and we get you found on Google too.
           </p>
-          <StartButton className="mt-8 w-full sm:w-auto sm:px-12 sm:py-5 sm:text-lg" />
-          <p className="mt-3 text-sm text-slate-500">R299 a month on a 12-month contract. Domain extra.</p>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
-            <RatingStars size={15} />
-            <span className="text-sm font-bold">4.7 Rating</span>
-            <span className="text-sm text-slate-600">Trusted by <strong className="text-slate-900">70+</strong> Real Estate Agents</span>
-          </div>
-
-          <div className="relative mx-auto mt-14 h-[250px] max-w-5xl sm:h-[440px]">
-            <Browser url="visserproperty.co.za" className="absolute left-0 top-16 hidden w-[46%] shadow-2xl sm:block"><img src={pageImage("site-coast-top")} alt="Coastal sample website design" width="1600" height="1000" /></Browser>
-            <Browser url="adamshomes.co.za" className="absolute right-0 top-16 hidden w-[46%] shadow-2xl sm:block"><img src={pageImage("site-bold-top")} alt="Bold sample website design" width="1600" height="1000" /></Browser>
-            <Browser url="molefeprivate.co.za" className="absolute left-0 top-0 w-[92%] shadow-2xl sm:left-[17%] sm:w-[66%]"><img src={pageImage("site-prestige-top")} alt="Prestige sample website design" width="1600" height="1000" fetchpriority="high" /></Browser>
-            <Phone eager src={pageImage("site-warm-phone")} alt="Warm sample website design on a phone" className="absolute right-0 top-14 w-[112px] sm:right-[8%] sm:top-20 sm:w-[190px]" />
-          </div>
+          <div className="mx-auto mt-7 max-w-2xl"><VideoCard onClick={startGoogle} /></div>
+          <StartButton onClick={startGoogle} className="mt-7 w-full sm:w-auto sm:px-12 sm:py-5 sm:text-lg" />
+          <p className="mt-3 text-sm text-slate-600">R599 a month on a 12-month contract, or R899 month to month. Domain extra.</p>
         </div>
       </section>
+
+      {/* The devices sit half on the hero, half on the white below it */}
+      <div className="px-4 pt-12 sm:px-6" style={{ background: "linear-gradient(#e6f0ff 55%, #fff 55%)" }}>
+        <div className="relative mx-auto aspect-[100/70] max-w-4xl sm:aspect-[100/54]">
+          <Device eager type="monitor" src={pageImage("site-prestige-monitor")} alt="Sample estate agent website on a monitor" className="absolute left-0 top-0 w-[88%] sm:left-[17%] sm:w-[66%]" />
+          <Device eager type="macbook" src={pageImage("site-coast-laptop")} alt="Sample estate agent website on a laptop" className="absolute bottom-0 left-0 hidden w-[46%] drop-shadow-2xl sm:block" />
+          <Device eager type="iphone" src={pageImage("site-warm-phone")} alt="Sample estate agent website on a phone" className="absolute bottom-0 right-0 w-[27%] drop-shadow-2xl sm:right-[5%] sm:w-[17%]" />
+        </div>
+      </div>
 
       {/* Same logo strip as /apply */}
       <section className="bg-white pt-12 text-center">
@@ -404,7 +420,7 @@ export default function GetFound() {
             <Ticks items={["Home evaluation form on your website", "WhatsApp and call buttons", "Made for phones first"]} />
           </div>
           <div className="relative mx-auto w-full max-w-md pb-10">
-            <Phone src={pageImage("site-classic-phone")} alt="Agent website on a phone with a home evaluation button" className="mx-auto w-[260px]" />
+            <Device type="iphone" src={pageImage("site-classic-phone")} alt="Agent website on a phone with a home evaluation button" className="mx-auto w-[270px] drop-shadow-2xl" />
             <div className="absolute bottom-0 left-0 right-0 mx-auto w-full max-w-[21rem] rounded-2xl bg-white p-4 text-left shadow-2xl ring-1 ring-black/5">
               <p className="flex justify-between text-xs font-semibold text-slate-500"><span>WhatsApp</span><span>now</span></p>
               <p className="mt-1 text-base font-bold">New home evaluation request</p>
@@ -419,7 +435,8 @@ export default function GetFound() {
           <Heading icon={FiSearch} tag="Get found" sub="Sellers look you up before they call. We set up your website and your Google profile so they find you, not an old listing.">
             Get found on <span className="text-brand">Google</span>
           </Heading>
-          <GoogleSerp />
+          <Device type="macbook" className="mx-auto hidden w-full max-w-5xl md:block"><GoogleSerp /></Device>
+          <Device type="iphone" className="mx-auto w-[300px] md:hidden"><GoogleSerp phone /></Device>
           <p className="mt-4 text-center text-sm text-slate-500">Example search. The agents and websites on this page are samples. The Google profile is part of the Website + Google plan.</p>
         </div>
       </section>
@@ -485,7 +502,7 @@ export default function GetFound() {
             </div>
           </div>
           <div className="mt-10 grid gap-8 md:grid-cols-2">
-            {PLANS.map((p) => <PlanCard key={p.name} plan={p} mode={mode} />)}
+            {PLANS.map((p) => <PlanCard key={p.name} plan={p} mode={mode} onStart={() => start(p.featured ? "google" : "website")} />)}
           </div>
           <CompareTable />
           <p className="mt-6 text-center text-base text-slate-600">You pick and own your domain. We buy it in your name and invoice it separately.</p>
@@ -527,12 +544,13 @@ export default function GetFound() {
         <div className="pointer-events-none absolute inset-0 bg-black/75" />
         <div className="relative z-10 mx-auto max-w-3xl px-6">
           <h2 className="text-4xl font-black leading-tight [text-wrap:balance] sm:text-6xl">Your website, live in <span className="text-brand">7 days</span></h2>
-          <p className="mx-auto mt-5 max-w-xl text-lg">Send us a message and see your design within 48 hours.</p>
-          <StartButton className="mt-8" />
+          <p className="mx-auto mt-5 max-w-xl text-lg">Answer a few quick questions and pick a time for your call.</p>
+          <StartButton onClick={startGoogle} className="mt-8" />
         </div>
       </section>
 
       <HomeFooter />
+      <WebsiteModal open={applying} plan={plan} onClose={closeModal} />
     </div>
   );
 }
