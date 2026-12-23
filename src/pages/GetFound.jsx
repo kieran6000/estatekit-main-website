@@ -196,10 +196,10 @@ export default function GetFound() {
       <section className="bg-[#e6f0ff] pt-9 sm:pt-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
           <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand sm:text-sm sm:tracking-[0.16em]">For South African estate agents</p>
-          {/* Same type as the page this is modelled on: two plain lines, then the price on its own */}
-          <h1 className="-mx-3 mt-3 font-[Arial,Helvetica,sans-serif] text-[30px] font-bold leading-[1.25] text-brand [text-wrap:balance] md:text-[38px] lg:mx-0 xl:-mx-14 xl:text-[48px]">
+          {/* Two plain lines, then the price on its own */}
+          <h1 className="-mx-3 mt-3 text-[27px] font-bold leading-[1.25] tracking-tight text-brand [text-wrap:balance] md:text-[34px] lg:mx-0 xl:-mx-14 xl:text-[43px]">
             Get a Website That Turns Visitors Into Appointments and Past Clients Into Referrals for Just
-            <span className="mt-2 block whitespace-nowrap text-[25px] font-extrabold italic text-black sm:text-[1em]">R599/mo, Live in 7 Days👇</span>
+            <span className="mt-2 block whitespace-nowrap text-[22px] font-extrabold italic text-black sm:text-[1em]">R599/mo, Live in 7 Days👇</span>
           </h1>
           <div className="mx-auto mt-7 max-w-3xl"><VslPreview onClick={startGoogle} /></div>
           <StartButton onClick={startGoogle} className="mt-9 w-full sm:w-auto" />
