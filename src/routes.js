@@ -7,8 +7,8 @@
  * article are added on top by entry-server.jsx, straight from
  * content/resources, so a new guide never needs listing here.
  *
- * Deliberately missing: /thank-you, /training/thank-you, /rebook and
- * /rebook/link. They are noindex, read the visitor's own query string, and
+ * Deliberately missing: /thank-you, /training/thank-you, /rebook,
+ * /rebook/link and /get-found/book. They are noindex, read the visitor's own query string, and
  * have nothing a crawler should see, so they stay client-rendered from the
  * empty app shell.
  */
@@ -29,4 +29,4 @@ export const PRERENDER_ROUTES = [
 ];
 
 /** Client-only routes, served from the empty shell (app.html). */
-export const SHELL_ROUTES = ["/thank-you", "/training/thank-you", "/rebook", "/rebook/link"];
+export const SHELL_ROUTES = ["/thank-you", "/training/thank-you", "/rebook", "/rebook/link", "/get-found/book"];

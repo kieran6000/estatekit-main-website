@@ -46,6 +46,7 @@ const PAGE_NAMES = {
   "/juani-results": "Juani results",
   "/sakhile-results": "Sakhile results",
   "/get-found": "Agent websites",
+  "/get-found/book": "Agent websites (book)",
 };
 
 function pagePath() {
@@ -70,7 +71,6 @@ export const ACTIVITY = {
   booked: { title: "🌱 Booked a call", color: 0x22c55e },
   disqualified: { title: "🚫 Lead disqualified", color: 0xef4444 },
   websiteQualified: { title: "💻 Website lead qualified", color: 0x22c55e },
-  websiteMonthly: { title: "💳 Website lead wants month to month", color: 0xf59e0b },
   websiteCall: { title: "📞 Website lead picked a call time. Confirm on WhatsApp", color: 0x22c55e },
   dropped: { title: "🚪 Did not book", color: 0x6b7280 },
 };

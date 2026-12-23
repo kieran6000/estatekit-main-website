@@ -51,21 +51,26 @@ const PHONE = `(() => { const n = document.querySelector("nav"); n.style.padding
   s.innerHTML = '<span>9:41</span><svg width="76" height="14" viewBox="0 0 76 14" fill="currentColor"><rect x="0" y="9" width="3" height="4" rx="1"/><rect x="5" y="6.500" width="3" height="6.500" rx="1"/><rect x="10" y="3.500" width="3" height="9.500" rx="1"/><rect x="15" y="0.500" width="3" height="12.500" rx="1"/><path d="M33 2.200c2.800 0 5.300 1.100 7.100 2.900l-1.500 1.600A8 8 0 0 0 33 4.500a8 8 0 0 0-5.600 2.200l-1.500-1.600A10.300 10.300 0 0 1 33 2.200zm0 4.500c1.500 0 2.900.6 3.900 1.600L33 12.500l-3.900-4.200c1-1 2.400-1.600 3.900-1.600z"/><rect x="48.500" y="0.800" width="23" height="12" rx="3.500" fill="none" stroke="currentColor" opacity=".5"/><rect x="50" y="2.300" width="20" height="9" rx="2.200"/><rect x="73" y="4.800" width="1.800" height="4" rx="1" opacity=".5"/></svg>';
   document.body.prepend(s); })()`;
 
-/** The site open in a browser on a Mac, sized for a device screen. */
+/** The site open in a browser, sized for a device screen. */
 const desktop = (d, w, h) => `<!doctype html><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0}body{width:${w}px;height:${h}px;overflow:hidden;font:500 13px Inter,Arial,sans-serif;color:#1d1d1f;background:#fff}
-.m{height:32px;background:#e9ecf2;display:flex;gap:20px;align-items:center;padding:0 18px}.m b{font-weight:700}.m i{margin-left:auto;font-style:normal}
-.t{height:50px;background:#f7f7f8;border-bottom:1px solid #dcdce0;display:flex;align-items:center;padding:0 18px;gap:8px}.t s{width:12px;height:12px;border-radius:50%}.u{margin:0 auto;width:44%;background:#e9e9ec;border-radius:8px;text-align:center;padding:7px;color:#3a3a3c;position:relative;left:-26px}
-iframe{border:0;width:${w}px;height:${h - 82}px;display:block}</style><div class="m"><b>Safari</b><span>File</span><span>Edit</span><span>View</span><span>History</span><i>Tue 9:41</i></div>
-<div class="t"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s><div class="u">${d.url}</div></div><iframe src="${d.id}.html"></iframe>`;
+.t{height:46px;background:#f7f7f8;border-bottom:1px solid #dcdce0;display:flex;align-items:center;padding:0 18px;gap:8px}.t s{width:12px;height:12px;border-radius:50%}.u{margin-left:22px;width:32%;background:#e9e9ec;border-radius:8px;text-align:center;padding:5px;font-size:17px;color:#3a3a3c}
+iframe{border:0;width:${w}px;height:${h - 46}px;display:block}</style><div class="t"><s style="background:#ff5f57"></s><s style="background:#febc2e"></s><s style="background:#28c840"></s><div class="u">${d.url}</div></div><iframe src="${d.id}.html"></iframe>`;
 
-for (const d of DESIGNS.filter((x) => !only.length || only.includes(x.id))) {
+// Only the pictures the page uses. The narrow sizes keep the text readable
+// once the picture is shrunk into a device frame.
+const SHOTS = { coast: "laptop", prestige: "monitor", warm: "phone", classic: "full" };
+for (const d of DESIGNS.filter((x) => SHOTS[x.id] && (!only.length || only.includes(x.id)))) {
   const file = join(dir, `${d.id}.html`);
+  const kind = SHOTS[d.id];
+  const name = `site-${d.id}-${kind}.webp`;
   writeFileSync(file, html(d, img));
-  await shot(file, `site-${d.id}-phone.webp`, 402, 874, 1.75, 82, PHONE);
-  for (const [name, w, h] of [["laptop", 1440, 936], ["monitor", 1664, 936]]) {
-    const wrap = join(dir, `${d.id}-${name}.html`);
+  if (kind === "phone") await shot(file, name, 340, 736, 2, 84, PHONE);
+  else if (kind === "full") await shot(file, name, 1280, 0, 0.6, 60);
+  else {
+    const [w, h] = kind === "laptop" ? [800, 520] : [1000, 563];
+    const wrap = join(dir, `${d.id}-${kind}.html`);
     writeFileSync(wrap, desktop(d, w, h));
-    await shot(wrap, `site-${d.id}-${name}.webp`, w, h, 1, 80);
+    await shot(wrap, name, w, h, 1.6, 84);
   }
 }
 ws.close();

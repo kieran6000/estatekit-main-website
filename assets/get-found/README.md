@@ -4,9 +4,10 @@ Everything here is loaded by name (webp, jpg, png or svg).
 
 | File | What it is |
 |---|---|
-| site-ID-laptop, site-ID-monitor | A sample design (coast, prestige, bold, classic, warm) in a browser, sized for each screen |
-| site-ID-phone.webp | The same design on a phone |
-| agent-johan, agent-zanele, home-brick | Small photos in the Google and WhatsApp examples |
+| site-prestige-monitor, site-coast-laptop, site-warm-phone | The sample websites in the hero, sized for each screen |
+| site-classic-full | A whole sample website. Moves behind the play button |
+| agent-johan, agent-zanele, home-brick, reviewer | Small photos in the Google examples |
+| chat-juani, chat-sakhile | Real WhatsApp messages from clients, cropped from assets/juani.png and assets/sakhile-01.png |
 | google-logo.svg | Google wordmark |
 
 The site images are rendered, not drawn by hand. To change a photo, replace the
@@ -14,7 +15,7 @@ file with the same name in scripts/website-designs/photos/ and run:
 
     node scripts/website-designs/render.mjs
 
-The people in the photos are AI generated. No real agent or client is shown.
+The people on the sample websites are AI generated. Only the chat pictures are from real clients.
 
 The laptop, monitor and phone frames are in assets/devices/ (Apple's device
 frames, via github.com/jamesjingyi/mockup-device-frames).
