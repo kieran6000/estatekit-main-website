@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import TestimonialVideo from "./TestimonialVideo";
 import bennie from "../../assets/bennie.mp3";
 import bennieThumb from "../../assets/bennie-thumbnail.png";
@@ -44,12 +45,16 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function TestimonialsSection() {
+/** `midway` is optional content shown after the third testimonial. */
+export default function TestimonialsSection({ midway }) {
   return (
     <section className="max-w-2xl lg:max-w-3xl mx-auto px-4 sm:px-6 pb-6 font-">
       {TESTIMONIALS.filter((t) => t.type !== "youtube" || t.youtubeId).map(
         (t, i) => (
-          <TestimonialVideo key={i} {...t} />
+          <Fragment key={i}>
+            <TestimonialVideo {...t} />
+            {i === 2 ? midway : null}
+          </Fragment>
         ),
       )}
     </section>
