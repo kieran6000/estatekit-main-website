@@ -1,0 +1,80 @@
+/**
+ * The sample agent websites shown on /get-found. Each is a full page in
+ * the template's section order, with its own hero, fonts and colours. The
+ * agents, reviews and sales are made up. Rendered to images by render.mjs.
+ */
+export const PHOTOS = {
+  lauren: "lauren.jpg", kagiso: "kagiso.jpg", michelle: "michelle.jpg", johan: "johan.jpg", zanele: "zanele.jpg",
+  brick: "home-brick.jpg", estate: "home-estate.jpg", cape: "../../../assets/hero-bg.webp",
+};
+
+/* home: photo for the "just sold" feature. Without one, sales show as a list. */
+export const DESIGNS = [
+  { id: "coast", name: "Lauren Visser", area: "Sea Point", areas: ["Sea Point", "Green Point", "Camps Bay"], agency: "Visser Property", photo: "lauren", stats: [["12", "years"], ["140", "homes sold"], ["4.9", "on Google"]], display: "Playfair Display", body: "Inter", c: "#0f3d4c", accent: "#0f3d4c", bg: "#ffffff", soft: "#eef4f5", ink: "#14262c", r: 4, line: "Sell your home on the Atlantic Seaboard with someone who knows every street." },
+  { id: "prestige", name: "Kagiso Molefe", area: "Sandhurst", areas: ["Sandhurst", "Hyde Park", "Bryanston"], agency: "Molefe Private Sales", photo: "kagiso", home: "estate", stats: [["15", "years"], ["118", "homes sold"], ["5.0", "on Google"]], display: "Cormorant Garamond", body: "Jost", c: "#c8a45c", accent: "#c8a45c", bg: "#0d0d0e", soft: "#161618", ink: "#f4efe6", r: 0, dark: true, line: "Private, careful sales of Johannesburg's finest homes." },
+  { id: "bold", name: "Michelle Adams", area: "Centurion", areas: ["Irene", "Eldoraigne", "Midstream"], agency: "Adams Homes", photo: "michelle", stats: [["8", "years"], ["96", "homes sold"], ["4.8", "on Google"]], display: "Archivo Black", body: "Poppins", c: "#c9601a", accent: "#1b1b1f", bg: "#ffffff", soft: "#fff4ea", ink: "#1b1b1f", r: 18, line: "Straight talk. Fair price. Sold." },
+  { id: "classic", name: "Johan Jansen", area: "Pretoria East", areas: ["Faerie Glen", "Garsfontein", "Silver Lakes"], agency: "Jansen & Co", photo: "johan", home: "brick", stats: [["21", "years"], ["310", "homes sold"], ["4.9", "on Google"]], display: "Libre Baskerville", body: "Source Sans 3", c: "#1c3557", accent: "#b3262e", bg: "#ffffff", soft: "#f3f5f8", ink: "#182234", r: 6, line: "Twenty-one years of selling family homes in Pretoria East." },
+  { id: "warm", name: "Zanele Mbatha", area: "Roodepoort", areas: ["Wilgeheuvel", "Ruimsig", "Strubens Valley"], agency: "Mbatha Realty", photo: "zanele", stats: [["9", "years"], ["84", "homes sold"], ["4.9", "on Google"]], display: "DM Serif Display", body: "DM Sans", c: "#7d2738", accent: "#7d2738", bg: "#fbf6f0", soft: "#f3e9dd", ink: "#2e1a1d", r: 26, line: "Your home has a story. I help the right buyer hear it." },
+];
+
+const REVIEWS = [
+  ["We had three offers in the first two weeks and a clear plan from day one.", "Thabo K."],
+  ["Honest about the price and always answered the phone. That is rare.", "Karen D."],
+  ["They handled everything while we were already packing. So easy.", "Pieter V."],
+];
+const STEPS = [["Home evaluation", "I visit, look at recent sales nearby and give you an honest price."], ["Get it ready", "Photos, small fixes and a listing that shows your home at its best."], ["Find the buyer", "Viewings that suit you, with feedback after every one."], ["Close the sale", "I look after the paperwork until the keys change hands."]];
+
+const wa = `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.100.1-1.800-.1-3.300-1.100-5.900-4.300-6-4.500-.200-.200-1.200-1.600-1.200-3s.8-2.100 1-2.400c.3-.3.6-.4.800-.4h.6c.2 0 .4 0 .6.500l.9 2.100c0 .2.1.300 0 .500l-.8 1c-.2.200-.3.400-.1.700.9 1.500 2 2.400 3.400 3 .300.100.500.100.600-.100l.9-1.100c.2-.300.400-.2.700-.1l2 1c.300.100.500.200.500.300.100.200.100.700-.100 1.200z"/></svg>`;
+const stars = `<span class="stars">★★★★★</span>`;
+
+export function html(d, img) {
+  const p = (k) => img(PHOTOS[k]);
+  const btns = `<div class="btns"><a class="b1">What is my home worth?</a><a class="b2">${wa} WhatsApp me</a></div>`;
+  const nav = `<nav><b>${d.agency}</b><div class="links"><span>About</span><span>Reviews</span><span>Sold</span><span>Areas</span></div><a class="b1 sm">Home evaluation</a></nav>`;
+  const stat = `<div class="stats">${d.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("")}</div>`;
+  const heroes = {
+    coast: `<header class="h-coast" style="background-image:linear-gradient(180deg,rgba(6,28,36,.55),rgba(6,28,36,.12) 45%,rgba(6,28,36,.75)),url(${p("cape")})">${nav}<div class="in"><p class="k">Estate agent in ${d.area}</p><h1>${d.name}</h1><p class="lead">${d.line}</p>${btns}</div></header>${stat}`,
+    prestige: `<header class="h-pres">${nav}<div class="big" style="background-image:linear-gradient(0deg,#0d0d0e 2%,rgba(13,13,14,.15) 60%,rgba(13,13,14,.6)),url(${p("estate")})"></div><div class="in"><p class="k">${d.area} · Johannesburg</p><h1>${d.name}</h1><p class="lead">${d.line}</p>${btns}</div></header>${stat}`,
+    bold: `<header class="h-bold">${nav}<div class="row"><div><p class="k">Estate agent in ${d.area}</p><h1>Michelle<br>Adams</h1><p class="lead">${d.line}</p>${btns}</div><div class="pic" style="background-image:url(${p("michelle")})"></div></div></header>${stat}`,
+    classic: `<header class="h-class">${nav}<div class="row"><div class="txt"><p class="k">Your ${d.area} specialist</p><h1>${d.name}</h1><p class="lead">${d.line}</p>${btns}<p class="rate">${stars} 4.9 from 61 Google reviews</p></div><div class="pics"><div class="a" style="background-image:url(${p("brick")})"></div><div class="b" style="background-image:url(${p("johan")})"></div></div></div></header>${stat}`,
+    warm: `<header class="h-warm">${nav}<div class="row"><div class="pic" style="background-image:url(${p("zanele")})"></div><div><p class="k">Estate agent in ${d.area}</p><h1>Hello, I'm Zanele.</h1><p class="lead">${d.line}</p>${btns}</div></div></header>${stat}`,
+  };
+  const about = `<section class="about"><div class="ph" style="background-image:url(${p(d.photo)})"></div><div><p class="k">About me</p><h2>A local agent who picks up the phone</h2><p>I live and work in ${d.area}. I have helped families buy and sell here for years, and I know what buyers look for. You get an honest price, clear advice and regular updates until your home is sold.</p><p class="ag">${d.agency}</p></div></section>`;
+  const reviews = `<section class="rev"><p class="k">Reviews</p><h2>What sellers say</h2><div class="g3">${REVIEWS.map(([t, w]) => `<div class="card">${stars}<p>${t}</p><b>${w}</b><small>Google review</small></div>`).join("")}</div></section>`;
+  const steps = `<section class="steps"><p class="k">How it works</p><h2>How I sell your home</h2><div class="g4">${STEPS.map(([a, b], i) => `<div><i>${i + 1}</i><b>${a}</b><p>${b}</p></div>`).join("")}</div></section>`;
+  const SALES = [["3 bedrooms, 2 bathrooms", "Sold in 19 days"], ["2 bedrooms, 2 bathrooms", "Sold in 26 days"], ["4 bedrooms, 3 bathrooms", "Sold in 31 days"]];
+  const crop = (size, pos) => `background-image:url(${p(d.home)});background-size:${size};background-position:${pos}`;
+  const crops = d.home === "estate" ? ["230%", "72% 78%", "250%", "62% 22%"] : ["230%", "78% 40%", "240%", "12% 38%"];
+  const sold = d.home
+    ? `<section class="sold"><p class="k">Recent sale</p><h2>Just sold in ${d.areas[0]}</h2><div class="feat"><div class="main" style="${crop("cover", "center")}"><em>Sold</em></div><div style="${crop(crops[0], crops[1])}"></div><div style="${crop(crops[2], crops[3])}"></div></div><div class="facts"><b>${SALES[2][0]}</b><span>${SALES[2][1]}</span></div></section>`
+    : `<section class="sold"><p class="k">Recent sales</p><h2>Just sold</h2><div class="list">${SALES.map(([a, b], i) => `<div><b>${d.areas[i]}</b><span>${a}</span><em>${b}</em></div>`).join("")}</div></section>`;
+  const cta = `<section class="cta"><div><h2>What is your home worth?</h2><p>Get a free home evaluation on WhatsApp.</p></div><div class="form"><span>Your home's address</span><span>Your name</span><span>WhatsApp number</span><a class="b1">Get my home evaluation</a></div></section>`;
+  const foot = `<footer><b>${d.name}</b><span>${d.agency} · Registered with the PPRA</span><span>Privacy · Website by EstateKit</span></footer>`;
+  const order = { coast: [about, sold, reviews, steps], prestige: [sold, about, reviews, steps], bold: [reviews, about, sold, steps], classic: [about, reviews, sold, steps], warm: [about, steps, reviews, sold] }[d.id];
+  const fam = (f) => f.replace(/ /g, "+");
+  const onAccent = d.dark ? "#0d0d0e" : "#fff";
+  return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${fam(d.display)}${["Archivo Black", "DM Serif Display"].includes(d.display) ? "" : ":wght@500;700"}&family=${fam(d.body)}:wght@400;500;600;700&display=block"><style>
+*{box-sizing:border-box;margin:0}body{font-family:"${d.body}",sans-serif;background:${d.bg};color:${d.ink};font-size:17px;line-height:1.6}
+::-webkit-scrollbar{display:none}h1,h2{font-family:"${d.display}",serif;font-weight:${["Archivo Black", "DM Serif Display"].includes(d.display) ? 400 : d.display === "Cormorant Garamond" ? 500 : 700};line-height:1.06;letter-spacing:-.015em}h2{font-size:46px;margin:8px 0 18px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:22px 56px;position:relative;z-index:3}nav b{font-family:"${d.display}",serif;font-size:21px;font-weight:${d.display === "Archivo Black" ? 400 : 700}}.links{display:flex;gap:34px;font-size:15px;font-weight:500}
+.k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:${d.c}}.lead{font-size:21px;line-height:1.5;margin:18px 0 30px;max-width:520px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}.b1,.b2{display:inline-flex;align-items:center;gap:9px;padding:17px 28px;border-radius:${d.r}px;font-weight:700;font-size:16px;white-space:nowrap}.b1{background:${d.accent};color:${onAccent}}.b2{border:1.5px solid currentColor}.sm{padding:11px 20px;font-size:14px}
+.stats{display:flex;justify-content:center;gap:110px;padding:38px 40px;text-align:center;border-bottom:1px solid ${d.dark ? "#2a2a2c" : "rgba(0,0,0,.08)"}}.stats b{display:block;font-family:"${d.display}",serif;font-size:44px;line-height:1.1;color:${d.c}}.stats span{font-size:15px;font-weight:600;opacity:.8}
+section{padding:88px 72px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:26px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:26px}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center}.about .ph{height:460px;background-size:cover;background-position:center 20%;border-radius:${d.r}px}.about p:not(.k){font-size:19px;opacity:.88}.ag{margin-top:22px;font-weight:700;border-left:4px solid ${d.c};padding-left:14px;opacity:1!important}
+.rev{background:${d.soft}}.card{background:${d.dark ? "#1f1f22" : "#fff"};padding:30px;border-radius:${d.r}px}.card p{margin:12px 0 18px;font-size:18px}.card small{display:block;opacity:.65;font-size:14px}.stars{color:#f5b301;letter-spacing:2px;font-size:18px}
+.g4 i{display:block;font-style:normal;font-family:"${d.display}",serif;font-size:40px;color:${d.c};line-height:1}.g4>div{border-top:2px solid ${d.c};padding-top:20px}.g4 b{display:block;font-size:19px;margin:10px 0 4px}.g4 p{font-size:16px;opacity:.82}
+.feat{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:210px 210px;gap:14px;margin-top:26px}.feat div{background-size:cover;border-radius:${d.r}px;position:relative}.feat .main{grid-row:1/3}.feat em{position:absolute;left:16px;top:16px;background:${d.accent};color:${onAccent};font-style:normal;font-weight:700;font-size:14px;padding:7px 15px;border-radius:${Math.min(d.r, 8)}px}.facts{display:flex;justify-content:space-between;margin-top:18px;font-size:19px}
+.list{margin-top:20px;border-top:1px solid rgba(0,0,0,.14)}.list div{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;padding:24px 0;border-bottom:1px solid rgba(0,0,0,.14)}.list b{font-size:24px}.list em{font-style:normal;font-weight:700;color:${d.c}}
+.cta{background:${d.dark ? "#161618" : d.c};color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.cta p{font-size:19px;opacity:.9}.form{background:#fff;padding:26px;border-radius:${d.r}px;display:grid;gap:12px}.form span{border:1px solid #cfd4da;border-radius:${Math.min(d.r, 10)}px;padding:14px 16px;color:#7b828a;font-size:16px}.form .b1{justify-content:center}
+footer{padding:34px 72px;display:flex;justify-content:space-between;font-size:14px;opacity:.85}
+.h-coast{background-size:cover;background-position:center 40%;color:#fff;height:680px;display:flex;flex-direction:column}.h-coast .in{margin-top:auto;padding:0 56px 60px}.h-coast h1{font-size:98px}.h-coast .k{color:#fff}.h-coast .b1{background:#fff;color:${d.c}}
+.h-pres{height:700px;position:relative;text-align:center}.h-pres .big{position:absolute;inset:0;background-size:cover;background-position:center}.h-pres .in{position:absolute;left:0;right:0;bottom:46px;z-index:2}.h-pres h1{font-size:112px;letter-spacing:-.02em}.h-pres .lead{margin:14px auto 28px}.h-pres .btns{justify-content:center}
+.h-bold{background:${d.c};color:#fff}.h-bold .row{display:grid;grid-template-columns:1.05fr .95fr;align-items:end}.h-bold .row>div:first-child{padding:20px 0 80px 56px}.h-bold h1{font-size:122px;line-height:.92;margin-top:14px}.h-bold .k{color:#fff}.h-bold .pic{height:600px;background-size:cover;background-position:center top;border-top-left-radius:70px}.h-bold .b2{border-color:#fff}
+.h-class{background:${d.soft}}.h-class .row{display:grid;grid-template-columns:1fr 1.1fr;gap:50px;padding:34px 56px 76px;align-items:center}.h-class h1{font-size:68px;margin-top:12px}.pics{position:relative;height:500px}.pics .a{position:absolute;inset:0 0 60px 0;background-size:cover;background-position:center;border-radius:8px}.pics .b{position:absolute;left:-34px;bottom:0;width:210px;height:250px;background-size:cover;background-position:center top;border:8px solid #fff;border-radius:8px}.rate{margin-top:24px;font-weight:600}
+.h-warm .row{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;padding:16px 56px 70px;align-items:center}.h-warm .pic{height:560px;border-radius:280px 280px 26px 26px;background-size:cover;background-position:center 12%}.h-warm h1{font-size:88px;margin-top:12px}
+@media(max-width:700px){nav{padding:18px 20px}.links{display:none}nav b{font-size:17px}h2{font-size:32px}section{padding:52px 20px}.lead{font-size:18px;margin:12px 0 20px}.btns{flex-direction:column}.b1,.b2{justify-content:center}.h-pres .btns{padding:0 20px}.stats{gap:0;justify-content:space-around;padding:24px 10px}.stats b{font-size:30px}.stats span{font-size:13px}.g3,.g4,.about,.cta{grid-template-columns:1fr;gap:20px}
+.h-coast{height:640px}.h-coast .in{padding:0 20px 32px}.h-coast h1{font-size:54px}.h-pres{height:640px}.h-pres h1{font-size:58px}.h-pres .lead{padding:0 24px}.h-pres .big{background-position:60% center}
+.h-bold .row,.h-class .row,.h-warm .row{grid-template-columns:1fr;padding:6px 20px 28px;gap:22px}.h-bold .row{padding:0}.h-bold .row>div:first-child{padding:8px 20px 24px}.h-bold h1{font-size:66px}.h-bold .pic{height:300px;border-radius:40px 0 0 0}.h-class h1{font-size:42px}.pics{height:270px}.pics .b{width:110px;height:130px;left:12px;border-width:5px}.h-warm .pic{height:300px;border-radius:150px 150px 20px 20px;width:250px;margin:auto}.h-warm h1{font-size:46px}.feat{grid-template-rows:220px 120px;grid-template-columns:1fr 1fr}.feat .main{grid-row:1;grid-column:1/3}.facts{font-size:16px}.list div{grid-template-columns:1fr auto;gap:2px 12px;padding:16px 0}.list b{font-size:19px;grid-column:1/3}.list span{font-size:15px}.list em{font-size:15px}footer{flex-direction:column;gap:6px;padding:24px 20px}}
+</style></head><body>${heroes[d.id]}${order.join("")}${cta}${foot}</body></html>`;
+}

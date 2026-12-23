@@ -1,13 +1,18 @@
 # /get-found images
 
-Drop files here with these exact names (webp, jpg, png; google-logo can be svg).
-Anything missing is skipped, the page never shows an empty box.
+Everything here is loaded by name (webp, jpg, png or svg).
 
 | File | What it is |
 |---|---|
-| hero-visual | One image under the hero button: laptop and phone showing a real demo site (screenshots from the service delivery dashboard) |
-| shot-top | Screenshot of the top of a demo site (photo, name, buttons, numbers) |
-| shot-reviews | Screenshot of the reviews section |
-| shot-form | Screenshot of the home evaluation form |
-| shot-mobile | Phone screenshot of a demo site |
-| google-logo | Official Google wordmark (svg). Used in the search results mock-up |
+| site-ID.webp | Full page of a sample design (coast, prestige, bold, classic, warm) |
+| site-ID-top.webp | Top of the same design, used in the hero |
+| site-ID-phone.webp | The same design on a phone |
+| agent-johan, agent-zanele, home-brick | Small photos in the Google and WhatsApp examples |
+| google-logo.svg | Google wordmark |
+
+The site images are rendered, not drawn by hand. To change a photo, replace the
+file with the same name in scripts/website-designs/photos/ and run:
+
+    node scripts/website-designs/render.mjs
+
+The people in the photos are AI generated. No real agent or client is shown.
