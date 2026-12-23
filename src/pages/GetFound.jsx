@@ -27,9 +27,9 @@ import { pageImage } from "../lib/pageImages";
  * The agent sites shown are samples, built by scripts/website-designs.
  */
 
-const TITLE = "Estate Agent Websites Built in 7 Days | EstateKit";
+const TITLE = "Estate Agent Websites South Africa, Live in 7 Days | EstateKit";
 const DESCRIPTION =
-  "We build your estate agent website in 7 days and get you found on Google. Made to turn visitors into appointments, and past clients into reviews and referrals. From R299 a month.";
+  "We build estate agent websites in South Africa, live in 7 days. Turn visitors into appointments and get found on Google. From R299 a month.";
 
 const PLANS = [
   {
@@ -148,7 +148,7 @@ function PlanCard({ plan, mode, onStart }) {
 /* ── Page ────────────────────────────────────────────────────────────── */
 
 export default function GetFound() {
-  usePageMeta({ title: TITLE, description: DESCRIPTION, path: "/get-found" });
+  usePageMeta({ title: TITLE, description: DESCRIPTION, path: "/get-found", image: `${SITE_URL}/og-get-found.jpg` });
   const [mode, setMode] = useState("contract");
   const [plan, setPlan] = useState("google");
   const [applying, setApplying] = useState(false);
@@ -195,7 +195,7 @@ export default function GetFound() {
       {/* Hero: who it is for, the result and the price, one button, then the websites */}
       <section className="bg-[#e6f0ff] pt-9 sm:pt-12">
         <div className="mx-auto max-w-6xl px-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-brand sm:text-sm sm:tracking-[0.16em]">For South African estate agents</p>
+          <p className="-mx-3 text-[11px] font-bold uppercase tracking-[0.02em] text-brand sm:mx-0 sm:text-sm sm:tracking-[0.16em]">Websites for South African estate agents</p>
           {/* Two plain lines, then the price on its own */}
           <h1 className="-mx-3 mt-3 text-[27px] font-bold leading-[1.25] tracking-tight text-brand [text-wrap:balance] md:text-[34px] lg:mx-0 xl:-mx-14 xl:text-[43px]">
             Get a Website That Turns Visitors Into Appointments and Past Clients Into Referrals for Just
