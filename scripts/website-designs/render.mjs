@@ -47,7 +47,6 @@ async function shot(file, name, width, height, scale, quality) {
 for (const d of DESIGNS.filter((x) => !only.length || only.includes(x.id))) {
   const file = join(dir, `${d.id}.html`);
   writeFileSync(file, html(d, img));
-  await shot(file, `site-${d.id}.webp`, 1280, 0, 0.75, 78);
   await shot(file, `site-${d.id}-top.webp`, 1280, 800, 1.25, 80);
   await shot(file, `site-${d.id}-phone.webp`, 390, 844, 1.6, 80);
 }

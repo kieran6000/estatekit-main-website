@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FiArrowRight, FiCheck, FiChevronDown, FiGrid, FiHelpCircle, FiMinus, FiSearch, FiStar, FiTag, FiUsers, FiZap } from "react-icons/fi";
+import { FiArrowRight, FiCheck, FiChevronDown, FiHelpCircle, FiMinus, FiSearch, FiStar, FiTag, FiUsers, FiZap } from "react-icons/fi";
 import logo from "../../assets/secondary.svg";
 import heroBg from "../../assets/hero-bg.webp";
-import Brokerages from "../components/home/Brokerages";
 import HomeFooter from "../components/home/HomeFooter";
 import SectionTag from "../components/home/SectionTag";
 import RatingStars from "../components/home/Stars";
+import SocialProof from "../components/SocialProof";
 import TestimonialVideo from "../components/TestimonialVideo";
 import { VIDEO_TESTIMONIALS, WRITTEN_REVIEWS } from "../config/proof";
 import { TEAM } from "../config/team";
@@ -71,14 +71,6 @@ const PLANS = [
       ["Monthly update on WhatsApp", true],
     ],
   },
-];
-
-const DESIGNS = [
-  { id: "coast", name: "Coastal", url: "visserproperty.co.za", text: "A big view and a calm, clean feel." },
-  { id: "prestige", name: "Prestige", url: "molefeprivate.co.za", text: "Dark and gold, for high-end homes." },
-  { id: "bold", name: "Bold", url: "adamshomes.co.za", text: "Your face and name, big and proud." },
-  { id: "classic", name: "Classic", url: "jansenandco.co.za", text: "Trusted and steady, for family homes." },
-  { id: "warm", name: "Warm", url: "mbatharealty.co.za", text: "Soft and friendly, like a good chat." },
 ];
 
 const STEPS = [
@@ -248,7 +240,7 @@ function PageNav() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <Link to="/" aria-label="EstateKit home"><img src={logo} className="w-32" alt="EstateKit" /></Link>
         <div className="flex items-center gap-9">
-          {[["Designs", "#designs"], ["How it works", "#how"], ["Pricing", "#pricing"], ["Questions", "#questions"]].map(([label, href]) => (
+          {[["How it works", "#how"], ["Pricing", "#pricing"], ["Questions", "#questions"]].map(([label, href]) => (
             <a key={href} href={href} className="hidden text-sm font-semibold text-black transition-colors hover:text-brand md:block">{label}</a>
           ))}
           {pastHero ? <a href={START_LINK} className="rounded-lg bg-brand px-5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-blue-700">Get My Website</a> : null}
@@ -369,21 +361,22 @@ export default function GetFound() {
     <div className="bg-white font-[Montserrat,sans-serif] text-slate-900 antialiased">
       <PageNav />
 
-      {/* Hero: one headline, one button, then the websites */}
-      <section className="relative overflow-hidden pt-14 sm:pt-20" style={heroStyle}>
-        <div className="pointer-events-none absolute inset-0 bg-black/75" />
-        <div className="relative z-10 mx-auto max-w-6xl px-6 text-center text-white">
-          <h1 className="mx-auto max-w-4xl text-4xl font-black leading-[1.06] sm:text-6xl lg:text-[4.25rem]">
-            We build your website in <span className="text-brand">7 days</span> and get you found on Google
+      {/* Hero: who it is for, the result and the price, one button, then the websites */}
+      <section className="overflow-hidden bg-gradient-to-b from-white to-blue-50 pt-10 sm:pt-14">
+        <div className="mx-auto max-w-6xl px-6 text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.16em] text-brand sm:text-base">For South African estate agents</p>
+          <h1 className="mx-auto mt-5 max-w-5xl text-[2.1rem] font-black leading-[1.1] text-slate-900 [text-wrap:balance] sm:text-5xl lg:text-6xl">
+            Get a website that turns visitors into <span className="text-brand">appointments</span> and past clients into <span className="text-brand">referrals</span>, for just R299 a month
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white">
-            Made to turn visitors into appointments, and past clients into Google reviews and referrals. From R299 a month.
+          <p className="mx-auto mt-6 max-w-2xl text-lg font-medium leading-relaxed text-slate-700">
+            We build it for you in 7 days, with no setup fee. We can get you found on Google too.
           </p>
-          <StartButton className="mt-8 w-full sm:w-auto" />
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <StartButton className="mt-8 w-full sm:w-auto sm:px-12 sm:py-5 sm:text-lg" />
+          <p className="mt-3 text-sm text-slate-500">R299 a month on a 12-month contract. Domain extra.</p>
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
             <RatingStars size={15} />
             <span className="text-sm font-bold">4.7 Rating</span>
-            <span className="text-sm text-slate-300">· Trusted by <strong className="text-white">70+</strong> Real Estate Agents</span>
+            <span className="text-sm text-slate-600">Trusted by <strong className="text-slate-900">70+</strong> Real Estate Agents</span>
           </div>
 
           <div className="relative mx-auto mt-14 h-[250px] max-w-5xl sm:h-[440px]">
@@ -395,34 +388,10 @@ export default function GetFound() {
         </div>
       </section>
 
-      <Brokerages />
-
-      {/* Designs */}
-      <section id="designs" className="scroll-mt-16 bg-white py-20 sm:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <Heading icon={FiGrid} tag="Website designs" sub="These are sample designs. Yours gets your photo, your areas and your own reviews.">
-            Pick a look. We make it <span className="text-brand">yours</span>.
-          </Heading>
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {DESIGNS.map((d) => (
-              <figure key={d.id} className="group">
-                <Browser url={d.url} className="shadow-lg transition-shadow group-hover:shadow-2xl">
-                  <img
-                    src={pageImage(`site-${d.id}`)}
-                    alt={`${d.name} estate agent website design`}
-                    loading="lazy"
-                    className="h-80 w-full object-cover object-top transition-[object-position] duration-[1200ms] ease-in-out group-hover:object-bottom group-hover:duration-[6000ms] motion-reduce:transition-none"
-                  />
-                </Browser>
-                <figcaption className="mt-4"><p className="text-xl font-black">{d.name}</p><p className="mt-1 text-base text-slate-600">{d.text}</p></figcaption>
-              </figure>
-            ))}
-            <div className="flex min-h-[22rem] flex-col justify-center rounded-xl bg-brand p-8 text-white lg:mb-[4.75rem]">
-              <p className="text-3xl font-black leading-tight">Not sure which one fits you?</p>
-              <p className="mt-4 text-lg leading-relaxed">Tell us your areas and the homes you sell. We pick the design and set it up for you.</p>
-            </div>
-          </div>
-        </div>
+      {/* Same logo strip as /apply */}
+      <section className="bg-white pt-12 text-center">
+        <p className="mb-6 px-6 text-sm font-bold text-slate-600">Trusted by agents from leading brokerages</p>
+        <SocialProof />
       </section>
 
       {/* What it does */}
@@ -451,7 +420,7 @@ export default function GetFound() {
             Get found on <span className="text-brand">Google</span>
           </Heading>
           <GoogleSerp />
-          <p className="mt-4 text-center text-sm text-slate-500">Example of a search for an agent&apos;s name. The Google profile is part of the Website + Google plan.</p>
+          <p className="mt-4 text-center text-sm text-slate-500">Example search. The agents and websites on this page are samples. The Google profile is part of the Website + Google plan.</p>
         </div>
       </section>
 

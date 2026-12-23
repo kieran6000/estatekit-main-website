@@ -4,8 +4,7 @@ Everything here is loaded by name (webp, jpg, png or svg).
 
 | File | What it is |
 |---|---|
-| site-ID.webp | Full page of a sample design (coast, prestige, bold, classic, warm) |
-| site-ID-top.webp | Top of the same design, used in the hero |
+| site-ID-top.webp | Top of a sample design (coast, prestige, bold, classic, warm) |
 | site-ID-phone.webp | The same design on a phone |
 | agent-johan, agent-zanele, home-brick | Small photos in the Google and WhatsApp examples |
 | google-logo.svg | Google wordmark |
