@@ -17,14 +17,16 @@ const OUT_COPY = {
 
 /**
  * The website offer's application: one question per screen, contact details
- * last. People who qualify go to /website/book to watch the video and book.
+ * last. People who qualify go to /website/book to watch the video and book, or,
+ * with `weContact`, to /grow/thanks: no booking, the team messages them, so the
+ * lead itself pings the team.
  *
  * This does NOT use submitFunnelLead. That belongs to the seller ads funnel: a
  * row in that table starts its emails and can overwrite an existing client's
  * card. No Meta Lead event is fired either. Website leads go to the team's
  * Discord.
  */
-export default function WebsiteModal({ open, plan = "google", onClose }) {
+export default function WebsiteModal({ open, plan = "google", weContact = false, onClose }) {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState({});
@@ -89,14 +91,15 @@ export default function WebsiteModal({ open, plan = "google", onClose }) {
     setBusy(true);
     const verdict = judgeWebsiteLead(answers);
     const fields = { Plan: price.name, Phone: phone, Email: email, ...verdict.fields };
-    await postActivity(verdict.out ? "disqualified" : "websiteQualified", { who: name, pipeline: PIPELINE, fields, link: whatsappThem(phone) });
+    const qualified = weContact ? "websiteContact" : "websiteQualified";
+    const sent = await postActivity(verdict.out ? "disqualified" : qualified, { who: name, pipeline: PIPELINE, fields, link: whatsappThem(phone), ping: weContact && !verdict.out });
     setBusy(false);
     if (verdict.out) {
       setOut(verdict.out);
       return;
     }
-    saveWebsiteLead({ name, phone, fields });
-    navigate("/website/book");
+    saveWebsiteLead({ name, phone, fields, sent });
+    navigate(weContact ? "/grow/thanks" : "/website/book");
   };
 
   const inputClass = (key, pad = "px-4") =>

@@ -47,6 +47,7 @@ const PAGE_NAMES = {
   "/sakhile-results": "Sakhile results",
   "/website": "Agent websites",
   "/grow": "Agent websites (ads)",
+  "/grow/thanks": "Agent websites (ads thank you)",
   "/website/book": "Agent websites (book)",
 };
 
@@ -72,6 +73,7 @@ export const ACTIVITY = {
   booked: { title: "🌱 Booked a call", color: 0x22c55e },
   disqualified: { title: "🚫 Lead disqualified", color: 0xef4444 },
   websiteQualified: { title: "💻 Website lead qualified", color: 0x22c55e },
+  websiteContact: { title: "📲 New website lead. Message them on WhatsApp", color: 0x22c55e },
   websiteCall: { title: "📞 Website lead picked a call time. Confirm on WhatsApp", color: 0x22c55e },
   dropped: { title: "🚪 Did not book", color: 0x6b7280 },
 };

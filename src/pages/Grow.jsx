@@ -10,7 +10,8 @@ import { usePageMeta, SITE_URL } from "../hooks/usePageMeta";
 /**
  * /grow: the page for cold ad traffic to the website offer. One video, one
  * button (repeated), then the same testimonials and screenshots as /apply, and
- * no links out. The full page is /website. Kept out of search so the two don't
+ * no links out. Nobody books a call here: they land on /grow/thanks and the
+ * team messages them. The full page is /website. Kept out of search so the two don't
  * compete. The testimonials are about our seller ads, so the page says so.
  *
  * Shadows use drop-shadow: index.css turns box-shadow off site-wide.
@@ -63,7 +64,7 @@ export default function Grow() {
       <div className="px-4 text-center sm:px-6"><StartButton onClick={start} /></div>
       <footer className="px-6 pb-12 pt-16 text-center text-sm text-slate-500 sm:pt-20">© Copyright EstateKit 2026 | All Rights Reserved</footer>
 
-      <WebsiteModal open={open} onClose={close} />
+      <WebsiteModal weContact open={open} onClose={close} />
     </div>
   );
 }

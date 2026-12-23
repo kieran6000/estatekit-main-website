@@ -27,6 +27,7 @@ import { AUTHOR } from "./config/schema";
 import BookingPage from "./pages/BookingPage";
 import Website from "./pages/Website";
 import Grow from "./pages/Grow";
+import GrowThanks from "./pages/GrowThanks";
 import WebsiteBooking from "./pages/WebsiteBooking";
 
 export default function App() {
@@ -58,6 +59,7 @@ export default function App() {
         <Route path="/results" element={<Results />} />
         <Route path="/website" element={<Website />} />
         <Route path="/grow" element={<Grow />} />
+        <Route path="/grow/thanks" element={<GrowThanks />} />
         <Route path="/website/book" element={<WebsiteBooking />} />
         <Route path="/thank-you" element={<Thanks />} />
         <Route path="/rebook" element={<Rebook />} />
