@@ -1,5 +1,5 @@
 /**
- * Qualifying questions for the website offer pop-up on /get-found. Separate
+ * Qualifying questions for the website offer pop-up on /website. Separate
  * from qualifyingQuestions.js (the seller ads funnel) on purpose: this offer
  * has a different price and a different test. Each question is one tap, and
  * between them they cover authority (ppra), budget (sold), need (site) and
@@ -11,8 +11,8 @@ export const WEBSITE_PLANS = {
 };
 
 /**
- * The Wistia ID of the video people click on /get-found. It plays on
- * /get-found/book. Until this is filled in, that page shows the calendar only
+ * The Wistia ID of the video people click on /website. It plays on
+ * /website/book. Until this is filled in, that page shows the calendar only
  * (and a "video goes here" box when running locally).
  */
 export const WEBSITE_VSL_ID = "";

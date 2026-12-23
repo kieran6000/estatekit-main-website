@@ -277,7 +277,7 @@ wistia-player[media-id="ahm5osiwq8"]:not(:defined) {
   @apply mx-auto mt-3 max-w-xl text-center text-sm leading-snug text-slate-500;
 }
 
-/* Website offer (/get-found): the moving preview behind the play button, and
+/* Website offer (/website): the moving preview behind the play button, and
    the striped progress bar in the pop-up. */
 @keyframes ek-preview-scroll {
   from { transform: translateY(0); }

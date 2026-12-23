@@ -27,8 +27,11 @@ const LINE = "var(--ek-line)";
  * Phone input with a country dropdown pinned inside the field, matching the
  * reference widget's layout: flag + caret sit over the input's left padding
  * rather than in a separate control.
+ *
+ * Pass `inputClass` to make it match a form with its own input style; it
+ * replaces the default look, border colour included.
  */
-export default function PhoneField({ value, onChange, onBlur, country, onCountry, invalid }) {
+export default function PhoneField({ value, onChange, onBlur, country, onCountry, invalid, inputClass }) {
   const [open, setOpen] = useState(false);
   const wrapRef = useRef(null);
 
@@ -52,8 +55,8 @@ export default function PhoneField({ value, onChange, onBlur, country, onCountry
         value={value}
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
-        className="w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors"
-        style={{ borderColor: invalid ? "#f87171" : LINE }}
+        className={inputClass || "w-full rounded-lg h-10 py-2.5 pl-[58px] pr-4 border text-sm font-normal bg-[#F9FAFB] text-gray-900 placeholder:text-gray-400 outline-none transition-colors"}
+        style={inputClass ? undefined : { borderColor: invalid ? "#f87171" : LINE }}
       />
 
       <button
@@ -62,7 +65,7 @@ export default function PhoneField({ value, onChange, onBlur, country, onCountry
         onClick={() => setOpen((o) => !o)}
         aria-label="Select country code"
         aria-expanded={open}
-        className="absolute left-[2px] top-[2px] bottom-[2px] flex items-center gap-1 rounded-l-md px-2.5 hover:bg-[#f1f1f1]"
+        className={`absolute left-[2px] top-[2px] bottom-[2px] flex items-center gap-1 rounded-l-md hover:bg-[#f1f1f1] ${inputClass ? "pl-4 pr-2" : "px-2.5"}`}
       >
         <img
           src={country.flag}
@@ -78,7 +81,7 @@ export default function PhoneField({ value, onChange, onBlur, country, onCountry
       {open && (
         <ul
           role="listbox"
-          className="absolute left-0 top-[44px] z-20 max-h-56 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white py-1 shadow-lg"
+          className="absolute left-0 top-[calc(100%+4px)] z-20 max-h-56 w-full overflow-y-auto rounded-lg border border-gray-300 bg-white py-1 shadow-lg"
         >
           {COUNTRIES.map((c) => (
             <li key={c.code}>

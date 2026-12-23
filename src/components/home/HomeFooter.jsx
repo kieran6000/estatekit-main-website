@@ -65,7 +65,7 @@ export default function HomeFooter() {
             <Link to="/areas" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
               Areas
             </Link>
-            <Link to="/get-found" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
+            <Link to="/website" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">
               Agent websites
             </Link>
             <Link to="/results" className="text-slate-400 text-xs font-semibold hover:text-brand transition-colors">

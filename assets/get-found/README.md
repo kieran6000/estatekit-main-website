@@ -1,4 +1,4 @@
-# /get-found images
+# /website images
 
 Everything here is loaded by name (webp, jpg, png or svg).
 

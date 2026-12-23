@@ -17,7 +17,7 @@ const OUT_COPY = {
 
 /**
  * The website offer's application: one question per screen, contact details
- * last. People who qualify go to /get-found/book to watch the video and book.
+ * last. People who qualify go to /website/book to watch the video and book.
  *
  * This does NOT use submitFunnelLead. That belongs to the seller ads funnel: a
  * row in that table starts its emails and can overwrite an existing client's
@@ -96,11 +96,11 @@ export default function WebsiteModal({ open, plan = "google", onClose }) {
       return;
     }
     saveWebsiteLead({ name, phone, fields });
-    navigate("/get-found/book");
+    navigate("/website/book");
   };
 
-  const inputClass = (key) =>
-    `h-14 w-full rounded-xl border-2 bg-white px-4 text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand ${errors[key] ? "border-red-400" : "border-slate-200"}`;
+  const inputClass = (key, pad = "px-4") =>
+    `h-14 w-full rounded-xl border-2 bg-white ${pad} text-base text-slate-900 outline-none placeholder:text-slate-500 focus:border-brand ${errors[key] ? "border-red-400" : "border-slate-200"}`;
 
   return (
     <div role="dialog" aria-modal="true" aria-label="Get your website" className={`fixed inset-0 z-[200] ${open ? "" : "hidden"}`}>
@@ -177,6 +177,7 @@ export default function WebsiteModal({ open, plan = "google", onClose }) {
                             setForm((f) => ({ ...f, phone: c.dial }));
                           }}
                           invalid={Boolean(errors.phone)}
+                          inputClass={inputClass("phone", "pl-[68px] pr-4")}
                         />
                         {errors.phone && <p className="mt-1 text-sm text-red-600">{errors.phone}</p>}
                       </div>

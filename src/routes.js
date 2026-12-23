@@ -8,7 +8,7 @@
  * content/resources, so a new guide never needs listing here.
  *
  * Deliberately missing: /thank-you, /training/thank-you, /rebook,
- * /rebook/link and /get-found/book. They are noindex, read the visitor's own query string, and
+ * /rebook/link and /website/book. They are noindex, read the visitor's own query string, and
  * have nothing a crawler should see, so they stay client-rendered from the
  * empty app shell.
  */
@@ -25,8 +25,9 @@ export const PRERENDER_ROUTES = [
   "/apply-vsl",
   "/webinar",
   "/results",
-  "/get-found",
+  "/website",
+  "/grow",
 ];
 
 /** Client-only routes, served from the empty shell (app.html). */
-export const SHELL_ROUTES = ["/thank-you", "/training/thank-you", "/rebook", "/rebook/link", "/get-found/book"];
+export const SHELL_ROUTES = ["/thank-you", "/training/thank-you", "/rebook", "/rebook/link", "/website/book"];

@@ -19,7 +19,7 @@ import { useJsonLd } from "../hooks/useJsonLd";
 import { pageImage } from "../lib/pageImages";
 
 /**
- * /get-found: the done-for-you agent website offer. Copy stays plain (3rd to
+ * /website: the done-for-you agent website offer. Copy stays plain (3rd to
  * 5th grade) and follows the offer rules: "home evaluation" not "valuation",
  * no promise of leads or Google rank. Every button opens WebsiteModal, which
  * qualifies the agent and never counts as a Lead on the main pixel.
@@ -147,8 +147,8 @@ function PlanCard({ plan, mode, onStart }) {
 
 /* ── Page ────────────────────────────────────────────────────────────── */
 
-export default function GetFound() {
-  usePageMeta({ title: TITLE, description: DESCRIPTION, path: "/get-found", image: `${SITE_URL}/og-get-found.jpg` });
+export default function Website() {
+  usePageMeta({ title: TITLE, description: DESCRIPTION, path: "/website", image: `${SITE_URL}/og-website.jpg` });
   const [mode, setMode] = useState("contract");
   const [plan, setPlan] = useState("google");
   const [applying, setApplying] = useState(false);
@@ -165,10 +165,10 @@ export default function GetFound() {
       {
         "@context": "https://schema.org",
         "@type": "Service",
-        "@id": `${SITE_URL}/get-found#service`,
+        "@id": `${SITE_URL}/website#service`,
         name: "Done-for-you estate agent website",
         description: DESCRIPTION,
-        url: `${SITE_URL}/get-found`,
+        url: `${SITE_URL}/website`,
         provider: { "@id": `${SITE_URL}/#organization` },
         areaServed: { "@type": "Country", name: "South Africa" },
         offers: [

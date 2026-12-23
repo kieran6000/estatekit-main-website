@@ -13,7 +13,7 @@ import { PIPELINE, readWebsiteLead, whatsappThem, whatsappUs } from "../lib/webs
 const BUTTON = "mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-8 py-4 text-lg font-bold text-white transition-colors hover:bg-blue-700 sm:w-auto";
 
 /**
- * /get-found/book: where a qualified website lead lands after the pop-up. The
+ * /website/book: where a qualified website lead lands after the pop-up. The
  * video they clicked on, then the calendar.
  *
  * The chosen time goes to the team's Discord, who confirm it on WhatsApp. It
@@ -21,7 +21,7 @@ const BUTTON = "mt-6 inline-flex w-full items-center justify-center gap-2 rounde
  * website-leads-dashboard-brief.md for the proper booking type.
  */
 export default function WebsiteBooking() {
-  usePageMeta({ title: "Watch the video and book your call | EstateKit", description: "Pick a time for your website call.", path: "/get-found/book", noindex: true });
+  usePageMeta({ title: "Watch the video and book your call | EstateKit", description: "Pick a time for your website call.", path: "/website/book", noindex: true });
   const [lead] = useState(readWebsiteLead);
   const [slots, setSlots] = useState(null);
   const [date, setDate] = useState(null);
@@ -69,7 +69,7 @@ export default function WebsiteBooking() {
         <main className="mx-auto max-w-xl px-6 py-24 text-center">
           <h1 className="text-3xl font-black leading-tight [text-wrap:balance]">Answer a few quick questions first</h1>
           <p className="mt-4 text-lg text-slate-700">Then you can watch the video and pick a time.</p>
-          <Link to="/get-found" className={BUTTON}>Go to the questions <FiArrowRight size={20} aria-hidden="true" /></Link>
+          <Link to="/website" className={BUTTON}>Go to the questions <FiArrowRight size={20} aria-hidden="true" /></Link>
         </main>
       ) : (
         <main>

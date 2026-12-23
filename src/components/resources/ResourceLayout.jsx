@@ -57,7 +57,7 @@ export default function ResourceLayout({ children }) {
           <Link to="/" className="hover:text-brand">Home</Link>
           <Link to="/resources" className="hover:text-brand">Resources</Link>
           <Link to="/areas" className="hover:text-brand">Areas</Link>
-          <Link to="/get-found" className="hover:text-brand">Agent websites</Link>
+          <Link to="/website" className="hover:text-brand">Agent websites</Link>
           <Link to="/results" className="hover:text-brand">Results</Link>
         </nav>
         <p className="mt-4 text-xs text-slate-400">

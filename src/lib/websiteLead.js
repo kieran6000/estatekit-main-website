@@ -1,5 +1,5 @@
 /**
- * Carries a website lead from the pop-up on /get-found to /get-found/book.
+ * Carries a website lead from the pop-up on /website to /website/book.
  * Kept in this tab's storage, not the URL, so names and numbers never reach
  * the pixel. Separate from rememberedLead.js, which feeds the seller ads pages.
  */

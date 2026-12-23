@@ -10,8 +10,8 @@ export function VslFrame({ children, className = "" }) {
 }
 
 /**
- * The video on /get-found, paused on a blurred, slowly moving website. A click
- * opens the questions; the video itself plays on /get-found/book.
+ * The video on /website, paused on a blurred, slowly moving website. A click
+ * opens the questions; the video itself plays on /website/book.
  */
 export default function VslPreview({ onClick }) {
   return (

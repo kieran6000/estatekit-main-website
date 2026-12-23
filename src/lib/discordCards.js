@@ -45,8 +45,9 @@ const PAGE_NAMES = {
   "/training/thank-you": "Training thank you",
   "/juani-results": "Juani results",
   "/sakhile-results": "Sakhile results",
-  "/get-found": "Agent websites",
-  "/get-found/book": "Agent websites (book)",
+  "/website": "Agent websites",
+  "/grow": "Agent websites (ads)",
+  "/website/book": "Agent websites (book)",
 };
 
 function pagePath() {

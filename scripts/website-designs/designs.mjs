@@ -1,5 +1,5 @@
 /**
- * The sample agent websites shown on /get-found. Each is a full page in
+ * The sample agent websites shown on /website. Each is a full page in
  * the template's section order, with its own hero, fonts and colours. The
  * agents, reviews and sales are made up. Rendered to images by render.mjs.
  */

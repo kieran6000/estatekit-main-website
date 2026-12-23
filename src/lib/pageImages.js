@@ -1,5 +1,5 @@
 /**
- * Optional images for /get-found. Drop files into assets/get-found/ with the
+ * Optional images for /website. Drop files into assets/get-found/ with the
  * names listed in assets/get-found/README.md and they appear with no code
  * change. A section whose image is missing simply doesn't render.
  */
